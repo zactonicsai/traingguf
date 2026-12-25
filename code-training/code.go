@@ -10,6 +10,11 @@ package main
 // for every text in a request, which is how the program writes new code
 // (writer.go). A piece has one blank for the text and can have blanks for
 // numbers, such as how many times to print it.
+//
+// A helper is a declaration without labels. A helper function that gives
+// back a result can have "test:" lines, each a call and the result it must
+// give: area(3, 4) = 12. They are run when training, and they go into the
+// test program of every program that uses the helper (tests.go).
 
 import (
 	"bytes"
@@ -37,8 +42,20 @@ type example struct {
 }
 
 // code is everything needed to write programs.
+// A check is one "test:" line of a helper function: a call, and the result
+// it must give.
+type check struct {
+	call string // Go source, such as area(3, 4)
+	want string // Go source, such as 12
+}
+
 type code struct {
-	decls    []string // each declaration in the examples file, ready to paste into a program
+	decls    []string   // each declaration in the examples file, ready to paste into a program
+	names    []string   // the name of each declaration
+	checks   [][]check  // the test lines of each declaration
+	needsOf  [][]int    // for each declaration, the others it uses; only known while training
+	linesOf  [][]string // and the import lines for all of that
+	noTests  bool       // the model file is from before test programs were written
 	examples []example
 	funcs    int // the first funcs examples are functions to choose from; the rest are pieces
 
@@ -84,6 +101,7 @@ func parseSource(name string, src []byte) (*code, error) {
 	var nodes []ast.Decl
 	owner := map[any]int{} // what an identifier refers to -> index of its declaration
 	seenLabel := map[string]string{}
+	seenTest := map[string]string{}
 	for _, d := range file.Decls {
 		at := len(nodes)
 		var doc *ast.CommentGroup
@@ -117,11 +135,13 @@ func parseSource(name string, src []byte) (*code, error) {
 		}
 		start := offset(d.Pos())
 		body := strings.TrimRight(string(src[start:end]), " \t")
+		c.names, c.checks = append(c.names, declName(d)), append(c.checks, nil)
 		if doc == nil {
 			c.decls = append(c.decls, body)
 			continue
 		}
-		kept, labels, input, output, blankLines, pieceLine := splitDoc(string(src[offset(doc.Pos()):offset(doc.End())]))
+		lines := splitDoc(string(src[offset(doc.Pos()):offset(doc.End())]))
+		kept, labels, input, output, blankLines, pieceLine := lines.kept, lines.labels, lines.input, lines.output, lines.blanks, lines.piece
 		if kept != "" {
 			start -= len(kept) + 1
 			body = kept + "\n" + body
@@ -131,7 +151,19 @@ func parseSource(name string, src []byte) (*code, error) {
 			if len(input)+len(output)+len(blankLines)+len(pieceLine) > 0 {
 				return nil, fmt.Errorf("%s: %s has input, output, blank or piece lines but no label lines", name, declName(d))
 			}
+			if len(lines.tests) > 0 {
+				if c.checks[at], err = parseChecks(fn, declName(d), lines.tests); err != nil {
+					return nil, fmt.Errorf("%s: %v", name, err)
+				}
+				if other, used := seenTest[testName(declName(d))]; used || testName(declName(d)) == "TestProgram" {
+					return nil, fmt.Errorf("%s: the tests of %s would be named %s, and that name is taken%s; give the function another name", name, declName(d), testName(declName(d)), other)
+				}
+				seenTest[testName(declName(d))] = " by " + declName(d)
+			}
 			continue
+		}
+		if len(lines.tests) > 0 {
+			return nil, fmt.Errorf("%s: %s has test lines, but they belong on helper functions that give back a result. An example function is checked with its input and output lines", name, declName(d))
 		}
 
 		if fn == nil {
@@ -149,8 +181,14 @@ func parseSource(name string, src []byte) (*code, error) {
 			if len(words(label)) == 0 {
 				return nil, fmt.Errorf("%s: %s has an empty label", name, ex.name)
 			}
-			if len(labelWords(label)) == 0 {
-				return nil, fmt.Errorf("%s: the label %q of %s has no word that votes; joining words such as \"the\" and text in quotes do not count", name, label, ex.name)
+			// A function's label votes with its words, a piece's label also
+			// with how many numbers it has.
+			voting := functionWords(label)
+			if len(pieceLine) > 0 {
+				voting = pieceWords(label)
+			}
+			if len(voting) == 0 {
+				return nil, fmt.Errorf("%s: the label %q of %s has no word that votes; joining words such as \"the\", numbers and text in quotes do not count", name, label, ex.name)
 			}
 			key := strings.Join(words(label), " ")
 			switch other, used := seenLabel[key]; {
@@ -220,11 +258,12 @@ func parseSource(name string, src []byte) (*code, error) {
 		})
 	}
 
-	// Follow those references, so each example knows everything it needs.
-	for e := range c.examples {
-		ex := &c.examples[e]
-		seen, lines := map[int]bool{ex.decl: true}, map[string]bool{}
-		for todo := []int{ex.decl}; len(todo) > 0; {
+	// Follow those references, so each declaration knows everything it
+	// needs: the helpers for their tests, the examples for their programs.
+	c.needsOf, c.linesOf = make([][]int, len(nodes)), make([][]string, len(nodes))
+	for d := range nodes {
+		seen, lines := map[int]bool{d: true}, map[string]bool{}
+		for todo := []int{d}; len(todo) > 0; {
 			i := todo[len(todo)-1]
 			todo = todo[:len(todo)-1]
 			for line := range pkgs[i] {
@@ -237,12 +276,16 @@ func parseSource(name string, src []byte) (*code, error) {
 				}
 			}
 		}
-		delete(seen, ex.decl)
+		delete(seen, d)
 		for j := range seen {
-			ex.needs = append(ex.needs, j)
+			c.needsOf[d] = append(c.needsOf[d], j)
 		}
-		sort.Ints(ex.needs)
-		ex.imports = sortedImports(lines)
+		sort.Ints(c.needsOf[d])
+		c.linesOf[d] = sortedImports(lines)
+	}
+	for e := range c.examples {
+		ex := &c.examples[e]
+		ex.needs, ex.imports = c.needsOf[ex.decl], c.linesOf[ex.decl]
 	}
 	return c, nil
 }
@@ -264,9 +307,17 @@ func declName(d ast.Decl) string {
 	return "a declaration"
 }
 
+// docLines is a comment taken apart: the text to keep in programs, and the
+// values of its label, input, output, blank, piece and test lines.
+type docLines struct {
+	kept                                        string
+	labels, input, output, blanks, piece, tests []string
+}
+
 // splitDoc separates a comment into the lines to keep in programs and the
-// values of its label, input, output, blank and piece lines.
-func splitDoc(doc string) (kept string, labels, input, output, blanks, piece []string) {
+// values of its special lines.
+func splitDoc(doc string) (out docLines) {
+	labels, input, output, blanks, piece := &out.labels, &out.input, &out.output, &out.blanks, &out.piece
 	blank := func(line string) bool { return strings.TrimSpace(line) == "//" }
 	var lines []string
 	for _, line := range strings.Split(doc, "\n") {
@@ -274,15 +325,17 @@ func splitDoc(doc string) (kept string, labels, input, output, blanks, piece []s
 		value = strings.TrimSpace(value)
 		switch {
 		case found && key == "label":
-			labels = append(labels, value)
+			*labels = append(*labels, value)
 		case found && key == "input":
-			input = append(input, value)
+			*input = append(*input, value)
 		case found && key == "output":
-			output = append(output, value)
+			*output = append(*output, value)
 		case found && key == "blank":
-			blanks = append(blanks, value)
+			*blanks = append(*blanks, value)
 		case found && key == "piece":
-			piece = append(piece, value)
+			*piece = append(*piece, value)
+		case found && key == "test":
+			out.tests = append(out.tests, value)
 		case blank(line) && (len(lines) == 0 || blank(lines[len(lines)-1])):
 			// no blank comment lines at the start or twice in a row
 		default:
@@ -292,7 +345,8 @@ func splitDoc(doc string) (kept string, labels, input, output, blanks, piece []s
 	for len(lines) > 0 && blank(lines[len(lines)-1]) {
 		lines = lines[:len(lines)-1]
 	}
-	return strings.Join(lines, "\n"), labels, input, output, blanks, piece
+	out.kept = strings.Join(lines, "\n")
+	return out
 }
 
 // sortedImports orders import lines by package path, as gofmt does.

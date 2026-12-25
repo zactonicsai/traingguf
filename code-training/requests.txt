@@ -102,3 +102,80 @@ countUp	count up the numbers
 countWords	count the words
 reverseText	show the word in reverse
 sayHello	hello world program
+
+# 42 requests for the 14 math functions, written before those functions had
+# labels. About a dozen labels were changed or added after looking at the
+# misses here and in the 96 requests above.
+subtractTwoNumbers	take one number away from another
+subtractTwoNumbers	what is the difference between two numbers
+subtractTwoNumbers	subtract two numbers that I type in
+multiplyTwoNumbers	multiply two numbers together
+multiplyTwoNumbers	ask for two numbers and show the product
+multiplyTwoNumbers	times two numbers I give you
+divideTwoNumbers	divide one number by another
+divideTwoNumbers	share a number of sweets between some children
+divideTwoNumbers	ask for two numbers and print the quotient and what is left over
+findLargest	which of three numbers is the biggest
+findLargest	ask for three numbers and print the largest one
+findLargest	find the maximum of the numbers I type
+averageOfThree	work out the average of three test scores
+averageOfThree	ask for three numbers and show their mean
+averageOfThree	average my three grades
+rectangleArea	how big is a rectangle
+rectangleArea	ask for the width and the height and print the area
+rectangleArea	area and perimeter of a room
+squareNumber	ask for a number and print its square
+squareNumber	square a number
+squareNumber	multiply a number by itself
+factorialOf	print the factorial of a number
+factorialOf	ask for a number and work out its factorial
+factorialOf	what is 5 factorial
+checkPrime	is a number prime
+checkPrime	ask for a number and tell me whether it is a prime number
+checkPrime	prime number checker
+countDown	count down from 10 to 1
+countDown	print a countdown before liftoff
+countDown	count backwards from 20
+changeDue	how much change do I get at the shop
+changeDue	ask for the price and the money paid and print the change
+changeDue	work out the change from a 20 dollar bill
+gradeLetter	turn a test score into a letter grade
+gradeLetter	ask for my score and tell me my grade
+gradeLetter	what grade is 85 out of 100
+checkLeapYear	is it a leap year
+checkLeapYear	ask for a year and say whether it is a leap year
+checkLeapYear	leap year checker
+sumUpTo	add up all the numbers from 1 to 100
+sumUpTo	what is the sum of the numbers up to 50
+sumUpTo	total of the numbers from 1 to 10
+
+# 28 more, written at the same time and scored once, after the labels were
+# final. Nothing was changed for them.
+subtractTwoNumbers	find the difference of two numbers I enter
+subtractTwoNumbers	minus one number from another
+multiplyTwoNumbers	show the product of two numbers the user types
+multiplyTwoNumbers	program to multiply two numbers
+divideTwoNumbers	do a division and show the remainder
+divideTwoNumbers	how many times does one number go into another
+findLargest	tell me the largest of three numbers
+findLargest	pick the biggest number
+averageOfThree	find the average of my three scores
+averageOfThree	mean of three test results
+rectangleArea	calculate the area of a rectangle from its width and height
+rectangleArea	perimeter of a rectangle
+squareNumber	print the square of a number the user types
+squareNumber	number squared calculator
+factorialOf	factorial calculator
+factorialOf	ask for a number and show its factorial
+checkPrime	check if a number is prime
+checkPrime	tell me whether the number is a prime
+countDown	count down from 5
+countDown	do a countdown from 10 to 1
+changeDue	calculate the change after paying
+changeDue	give change for a price
+gradeLetter	print the letter grade for a score
+gradeLetter	school grade from a test score
+checkLeapYear	check if a year is a leap year
+checkLeapYear	tell me whether this year is a leap year
+sumUpTo	add up the numbers from 1 to 50
+sumUpTo	sum the numbers from 1 to 20

@@ -1,7 +1,10 @@
 @echo off
-rem run.bat                             chat: describe a program, see it, run it
-rem run.bat "request" ["request" ...]   write one program, save it as generated\main.go, run it
+rem run.bat                             chat: describe a program, see it, test it, run it
+rem run.bat "request" ["request" ...]   write one program and its test program, save both in
+rem                                     the generated folder, run the tests, run the program
+rem run.bat build "request" [...]       the same, but stop after the tests (nothing is typed in)
 rem run.bat write "request" [...]       only print the program:  run.bat write "say hello" > hello.go
+rem run.bat tests "request" [...]       only print its test program
 rem run.bat words [word ...]            list the word families the model knows, or look words up
 setlocal
 cd /d "%~dp0"
@@ -20,6 +23,8 @@ if errorlevel 1 exit /b 1
 
 if "%~1"=="" goto chat
 if /i "%~1"=="write" goto write
+if /i "%~1"=="tests" goto write
+if /i "%~1"=="build" goto write
 if /i "%~1"=="words" goto write
 codegen.exe run %*
 exit /b %errorlevel%

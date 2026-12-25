@@ -6,7 +6,9 @@
 //
 //	codegen train                        learn from the examples, write code-model.gguf
 //	codegen write "request" [...]        print the program
-//	codegen run "request" [...]          print it, save it as generated/main.go, run it
+//	codegen tests "request" [...]        print the test program for it
+//	codegen build "request" [...]        save both in the generated folder and run the tests
+//	codegen run "request" [...]          print the program, save both, run the tests, run the program
 //	codegen chat                         ask for one program after another
 //	codegen score                        test the model on requests.txt and new-code.txt
 //	codegen words [word ...]             list the word families the model knows
@@ -15,8 +17,9 @@
 // matcher.go picks the function, families.go decides which spellings count
 // as the same word, code.go writes the program, blanks.go fills in numbers
 // and text from the request, writer.go writes new code for text in quotes
-// (with numbers, and calls to helpers that take inputs), check.go proves
-// the programs work, gguf.go stores it all in a file Ollama can load.
+// (with numbers, and calls to helpers that take inputs), tests.go writes a
+// test program for every program, check.go proves the programs work,
+// gguf.go stores it all in a file Ollama can load.
 package main
 
 import (
@@ -36,12 +39,16 @@ const (
 	requestsFile = "requests.txt"
 	newCodeFile  = "new-code.txt"
 	savedProgram = "generated/main.go"
+	savedTest    = "generated/main_test.go"
+	savedModule  = "generated/go.mod"
 )
 
 const usage = `usage:
   codegen train                        learn from ` + examplesFile + `, write ` + modelFile + `
   codegen write "request" [...]        print the program
-  codegen run "request" [...]          print it, save it as ` + savedProgram + `, run it
+  codegen tests "request" [...]        print the test program for it
+  codegen build "request" [...]        save both in the generated folder and run the tests
+  codegen run "request" [...]          print the program, save both, run the tests, run the program
   codegen chat                         ask for one program after another
   codegen score                        test the model on ` + requestsFile + ` and ` + newCodeFile + `
   codegen words [word ...]             list the word families the model knows
@@ -62,9 +69,13 @@ func run(args []string) error {
 	case args[0] == "train" && len(rest) == 0:
 		return runTrain(examplesFile, familiesFile, modelFile)
 	case args[0] == "write" && len(rest) > 0:
-		return runWrite(modelFile, rest, false)
+		return runWrite(modelFile, rest, "write")
+	case args[0] == "tests" && len(rest) > 0:
+		return runWrite(modelFile, rest, "tests")
+	case args[0] == "build" && len(rest) > 0:
+		return runWrite(modelFile, rest, "build")
 	case args[0] == "run" && len(rest) > 0:
-		return runWrite(modelFile, rest, true)
+		return runWrite(modelFile, rest, "run")
 	case args[0] == "chat" && len(rest) == 0:
 		return runChat(modelFile)
 	case args[0] == "score" && len(rest) == 0:
@@ -94,10 +105,18 @@ func runTrain(examplesPath, familiesPath, modelPath string) error {
 		blanks += len(ex.blanks)
 	}
 	labels, pieces := len(data)+len(c.pieceData), len(c.examples)-c.funcs
+	tests := ""
+	if tested := c.tested(); len(tested) > 0 {
+		lines := 0
+		for _, d := range tested {
+			lines += len(c.checks[d])
+		}
+		tests = fmt.Sprintf(", %d test lines", lines)
+	}
 	if pieces > 0 {
-		fmt.Printf("%d example functions and %d pieces, %d labels, %d blanks\n", c.funcs, pieces, labels, blanks)
+		fmt.Printf("%d example functions and %d pieces, %d labels, %d blanks%s\n", c.funcs, pieces, labels, blanks, tests)
 	} else {
-		fmt.Printf("%d example functions, %d labels, %d blanks\n", c.funcs, labels, blanks)
+		fmt.Printf("%d example functions, %d labels, %d blanks%s\n", c.funcs, labels, blanks, tests)
 	}
 	fmt.Printf("%d word families, known in %d spellings\n", len(m.vocab), len(m.index))
 	if err := c.verify(os.Stdout); err != nil {
@@ -109,6 +128,9 @@ func runTrain(examplesPath, familiesPath, modelPath string) error {
 	}
 	if pieces > 0 {
 		fmt.Println("the pieces also run together in one main, each of them twice")
+	}
+	if tests != "" {
+		fmt.Println("every helper function gives the results its test lines say")
 	}
 
 	m.train(data)
@@ -148,14 +170,14 @@ func prepare(c *code, families [][]string) (*matcher, []sample) {
 	if c.funcs < len(c.examples) {
 		c.pieceVote, c.pieceData = prepareVote(c.examples[c.funcs:], families, pieceWords)
 	}
-	return prepareVote(c.examples[:c.funcs], families, labelWords)
+	return prepareVote(c.examples[:c.funcs], families, functionWords)
 }
 
 // prepareVote builds an untrained matcher over the given examples from their
 // labels. It gets one row of points per word family, named after the family,
 // and knows every spelling in it. wordsOf gives the words of a label that
-// vote: joining words and text in quotes are left out, and for the pieces
-// every number counts as the same word.
+// vote: joining words and text in quotes are left out. Among the functions
+// the numbers are left out too, and among the pieces they are counted.
 func prepareVote(examples []example, families [][]string, wordsOf func(string) []string) (*matcher, []sample) {
 	seen := map[string]bool{}
 	var written []string
@@ -217,18 +239,19 @@ func (m *matcher) choose(request string) (int, []float64, error) {
 	return m.pick(rest)
 }
 
-// build turns requests into one program. A request is either handed to the
-// chooser, which picks one function and fills its blanks from the numbers
-// and quoted text of the request, or to the writer, which writes new code
-// from the texts in quotes.
-func build(m *matcher, c *code, requests []string, log io.Writer) (string, error) {
+// plan turns requests into the steps of one program. A request is either
+// handed to the chooser, which picks one function and fills its blanks from
+// the numbers and quoted text of the request, or to the writer, which writes
+// new code from the texts in quotes. The program and its test program are
+// both written from these steps.
+func plan(m *matcher, c *code, requests []string, log io.Writer) ([]step, error) {
 	var steps []step
 	values := map[int][]string{}
 	for _, request := range requests {
 		if c.wantsNewCode(m, request) {
 			written, listed, err := c.newCode(request)
 			if err != nil {
-				return "", err
+				return nil, err
 			}
 			fmt.Fprintf(log, "%q -> new code, one piece for each text: %s\n", request, strings.Join(listed, ", "))
 			steps = append(steps, written...)
@@ -236,7 +259,7 @@ func build(m *matcher, c *code, requests []string, log io.Writer) (string, error
 		}
 		class, p, err := m.choose(request)
 		if err != nil {
-			return "", fmt.Errorf("I don't know how to write %q yet: %v. Add an example to %s and train again", request, err, examplesFile)
+			return nil, fmt.Errorf("I don't know how to write %q yet: %v. Add an example to %s and train again", request, err, examplesFile)
 		}
 		second := (class + 1) % len(p)
 		for i := range p {
@@ -248,10 +271,10 @@ func build(m *matcher, c *code, requests []string, log io.Writer) (string, error
 			request, c.examples[class].name, 100*p[class], c.examples[second].name, 100*p[second])
 		filled, note, err := c.fill(class, request)
 		if err != nil {
-			return "", err
+			return nil, err
 		}
 		if earlier, used := values[class]; used && strings.Join(earlier, "\n") != strings.Join(filled, "\n") {
-			return "", fmt.Errorf("one program can use %s with one set of values, but %q asks for different ones", c.examples[class].name, request)
+			return nil, fmt.Errorf("one program can use %s with one set of values, but %q asks for different ones", c.examples[class].name, request)
 		}
 		values[class] = filled
 		if note != "" {
@@ -259,38 +282,97 @@ func build(m *matcher, c *code, requests []string, log io.Writer) (string, error
 		}
 		steps = append(steps, step{class, filled})
 	}
+	return steps, nil
+}
+
+// build turns requests into one program.
+func build(m *matcher, c *code, requests []string, log io.Writer) (string, error) {
+	steps, err := plan(m, c, requests, log)
+	if err != nil {
+		return "", err
+	}
 	return c.write(steps), nil
 }
 
-func runWrite(modelPath string, requests []string, alsoRun bool) error {
+func runWrite(modelPath string, requests []string, mode string) error {
 	m, c, err := readModel(modelPath)
 	if err != nil {
 		return err
 	}
-	text, err := build(m, c, requests, os.Stderr)
+	steps, err := plan(m, c, requests, os.Stderr)
 	if err != nil {
 		return err
 	}
-	fmt.Print(text)
-	if !alsoRun {
-		return nil
+	text, test := c.write(steps), ""
+	if !c.noTests {
+		test = c.writeTest(steps)
 	}
-	return saveAndRun(text)
+	switch mode {
+	case "write":
+		fmt.Print(text)
+		return nil
+	case "tests":
+		if c.noTests {
+			return errNoTests
+		}
+		fmt.Print(test)
+		return nil
+	case "build":
+		if c.noTests {
+			return errNoTests
+		}
+		return saveAndRun(text, test, c.testNames(steps), false)
+	}
+	fmt.Print(text)
+	return saveAndRun(text, test, c.testNames(steps), true)
 }
 
-// saveAndRun writes the program to generated/main.go and runs it with the
-// keyboard and screen attached.
-func saveAndRun(text string) error {
-	path := filepath.FromSlash(savedProgram)
-	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
-		return err
+var errNoTests = errors.New("this model file was made before test programs were written; run train again")
+
+// saveAndRun saves a program and its test program in the generated folder,
+// runs the tests, and then, if they pass and it is asked to, the program.
+// A model file from an older version has no test program; its program is
+// run as before.
+func saveAndRun(text, test string, tests []string, runIt bool) error {
+	files := map[string]string{savedProgram: text}
+	saved := savedProgram
+	if test != "" {
+		files[savedTest], files[savedModule] = test, "module generated\n\ngo 1.21\n"
+		saved += " and " + savedTest
+	} else {
+		// An older test program would not belong to this program.
+		os.Remove(filepath.FromSlash(savedTest))
 	}
-	if err := os.WriteFile(path, []byte(text), 0o644); err != nil {
-		return err
+	for name, content := range files {
+		path := filepath.FromSlash(name)
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			return err
+		}
+		if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
+			return err
+		}
 	}
-	fmt.Printf("\n--- saved as %s; running it now ---\n", savedProgram)
-	cmd := exec.Command("go", "run", path)
-	cmd.Env = append(os.Environ(), "GOFLAGS=")
+	fmt.Printf("\n--- saved as %s ---\n", saved)
+	dir := filepath.Dir(filepath.FromSlash(savedProgram))
+	if test == "" {
+		fmt.Println("--- no test program: this model file is from an older version; run train again to get one ---")
+	} else {
+		cmd := exec.Command("go", "test", "-count=1", ".")
+		cmd.Dir = dir
+		cmd.Env = append(os.Environ(), "GOFLAGS=", "GOWORK=off")
+		if out, err := cmd.CombinedOutput(); err != nil {
+			fmt.Printf("--- a test FAILED, so the program was not run ---\n%s", out)
+			return fmt.Errorf("the test program found a problem. %s shows what it expected", savedTest)
+		}
+		fmt.Printf("--- its tests pass: %s ---\n", strings.Join(tests, ", "))
+	}
+	if !runIt {
+		return nil
+	}
+	fmt.Println("--- running it now ---")
+	cmd := exec.Command("go", "run", filepath.Base(savedProgram))
+	cmd.Dir = dir
+	cmd.Env = append(os.Environ(), "GOFLAGS=", "GOWORK=off")
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = os.Stdin, os.Stdout, os.Stderr
 	if err := cmd.Run(); err != nil {
 		return fmt.Errorf("running %s: %w", savedProgram, err)
@@ -312,18 +394,22 @@ func runChat(modelPath string) error {
 		if !ok || request == "" {
 			return nil
 		}
-		text, err := build(m, c, []string{request}, os.Stdout)
+		steps, err := plan(m, c, []string{request}, os.Stdout)
 		if err != nil {
 			fmt.Println(err)
 			continue
 		}
-		fmt.Printf("\n%s\nRun it now? [Y/n] ", text)
+		text, test := c.write(steps), ""
+		if !c.noTests {
+			test = c.writeTest(steps)
+		}
+		fmt.Printf("\n%s\nTest it and run it now? [Y/n] ", text)
 		answer, ok := readLine()
 		if !ok {
 			return nil
 		}
 		if answer = strings.ToLower(answer); answer == "" || answer == "y" || answer == "yes" {
-			if err := saveAndRun(text); err != nil {
+			if err := saveAndRun(text, test, c.testNames(steps), true); err != nil {
 				fmt.Println(err)
 			}
 		}

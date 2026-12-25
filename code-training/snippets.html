@@ -15,7 +15,7 @@
   <header class="flex flex-wrap items-end justify-between gap-4">
     <div class="max-w-2xl">
       <h1 class="text-2xl font-semibold tracking-tight">Function snippets</h1>
-      <p class="mt-1 text-sm text-slate-600">The examples that teach the code writer. Each one is a Go function plus the requests that should produce it. Edit them here, export <span class="code">functions.go</span>, then train. Nothing is uploaded.</p>
+      <p class="mt-1 text-sm text-slate-600">The examples that teach the code writer. Each one is a Go function plus the requests that should produce it. Edit them here, export <span class="code">functions.go</span>, then train. Every program you try here comes with its test program. Nothing is uploaded.</p>
     </div>
     <div class="flex flex-wrap gap-2">
       <input id="file" type="file" accept=".go,text/plain" class="hidden">
@@ -35,6 +35,10 @@
       </div>
       <ul id="list" class="mt-2 max-h-72 overflow-y-auto border-t border-slate-200 lg:max-h-none lg:overflow-visible"></ul>
       <button id="addBtn" type="button" class="mt-3 w-full rounded border border-dashed border-slate-400 px-3 py-2 text-sm font-medium hover:bg-white">Add a function</button>
+      <label for="templateSelect" class="mt-3 block text-sm font-medium">Add from a template</label>
+      <select id="templateSelect" class="mt-1 w-full rounded border border-slate-300 bg-white px-2 py-2 text-sm">
+        <option value="">Choose a template</option>
+      </select>
       <ul id="problems" class="mt-4 space-y-2 text-sm"></ul>
     </nav>
 
@@ -75,7 +79,7 @@
   <div class="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2">
     <section class="min-w-0">
       <h2 class="text-lg font-semibold">Try a request</h2>
-      <p class="mt-1 text-sm text-slate-600">Trains on the examples in this page, the same way <span class="code">train</span> does, and shows the program you would get. A number in digits goes into the function's blanks: try <span class="code">count to 20 from 5</span>. Text in double quotes is written as new code: try <span class="code">ask "Your name?" and say "Hello," with the answer</span>, or with a number, <span class="code">count "sheep" 5 times</span>. Add a step to put a second function in the same program.</p>
+      <p class="mt-1 text-sm text-slate-600">Trains on the examples in this page, the same way <span class="code">train</span> does, and shows the program you would get. A number in digits goes into the function's blanks: try <span class="code">count to 20 from 5</span>. Text in double quotes is written as new code: try <span class="code">ask "Your name?" and say "Hello," with the answer</span>, or with numbers, <span class="code">count "sheep" 5 times</span> and <span class="code">show "Area:" the area of 6 by 4</span>. Under the program you get its test program. Add a step to put a second function in the same program.</p>
       <form id="tryForm" class="mt-3">
         <div id="steps" class="space-y-2"></div>
         <div class="mt-2 flex gap-2">
@@ -124,7 +128,7 @@
     <p class="mt-1 leading-7 text-slate-700">Name the function for its job, verb first, as in <span class="code">countWords</span>, and start its comment with that name. Write it as <span class="code">func name()</span> with nothing in the brackets: it asks the user for what it needs. Shared code, such as reading a line from the keyboard, belongs in the base helpers.</p>
 
     <h3 class="mt-8 font-semibold">Give every function a check</h3>
-    <p class="mt-1 leading-7 text-slate-700">Training runs each program before it accepts it. The <span class="code">input:</span> lines are typed in, one per line, and each <span class="code">output:</span> line must then appear in what the program prints, in order. When the output changes from run to run, such as a date, check the part that stays the same.</p>
+    <p class="mt-1 leading-7 text-slate-700">Training runs each program before it accepts it. The <span class="code">input:</span> lines are typed in, one per line, and each <span class="code">output:</span> line must then appear in what the program prints, in order. When the output changes from run to run, such as a date, check the part that stays the same. The same lines are used again in the test program that is written with every program.</p>
     <pre class="code mt-2 overflow-x-auto border-l-2 border-teal-600 bg-white px-3 py-2 text-[13px] leading-6 text-teal-800">// input: 3
 // input: 4
 // output: 3 + 4 = 7</pre>
@@ -149,13 +153,13 @@ evening</pre>
     <p class="mt-2 leading-7 text-slate-700">A number blank takes 0 to 1000 unless you set <span class="code">min</span> and <span class="code">max</span>. Text can be 60 characters long. Training runs the function with every number at its smallest and at its largest, and with awkward text, before it accepts the blank. Leave a value alone when a number in the request could mean two things: in "show the 5 times table up to 12", is 5 the table or the last row? That is why <span class="code">printTimesTable</span> has no blank and asks for its number when it runs.</p>
 
     <h3 class="mt-8 font-semibold">Joining words do not vote</h3>
-    <p class="mt-1 leading-7 text-slate-700">Small words such as a, the, to, for, and, is and it are left out of the vote. They are in the labels of most functions, so they say little about which one is wanted, and they used to outvote the word that mattered: "a calculator that adds" picked the hello function because of the "a". A label needs at least one word that is not a joining word.</p>
+    <p class="mt-1 leading-7 text-slate-700">Small words such as a, the, to, for, and, is and it are left out of the vote. They are in the labels of most functions, so they say little about which one is wanted, and they used to outvote the word that mattered: "a calculator that adds" picked the hello function because of the "a". Numbers do not vote among the functions either. The 10 in <span class="code">count from 1 to 10</span> shows where a request carries its own number, and it must not make every request with a 10 in it look like counting. A label needs at least one word that is neither a joining word nor a number.</p>
 
     <h3 class="mt-8 font-semibold">Let the labels show which word comes before a number</h3>
     <p class="mt-1 leading-7 text-slate-700">Word order decides where a number goes. Write the function's own numbers into a label, as in <span class="code">count from 1 to 10</span>. The trainer then knows that the first blank follows "from" and the second follows "to". A request can give them in any order: "count to 20 from 5" counts from 5 to 20, and "count from 5" changes only the start.</p>
 
     <h3 class="mt-8 font-semibold">Pieces: let it write new code</h3>
-    <p class="mt-1 leading-7 text-slate-700">A piece is a tiny function with one blank for text and the line <span class="code">piece: yes</span>. It is never handed back as a function. Its lines are written straight into main, once for every text in double quotes in a request, in the order of the request. The sample has seven. Three take a text only: print it, ask it as a question, print it with the last answer. Four take a number as well.</p>
+    <p class="mt-1 leading-7 text-slate-700">A piece is a tiny function with one blank for text and the line <span class="code">piece: yes</span>. It is never handed back as a function. Its lines are written straight into main, once for every text in double quotes in a request, in the order of the request. The sample has eighteen. Three take a text only: print it, ask it as a question, print it with the last answer. Four take a number as well, and eleven print the result of a calculation.</p>
     <pre class="code mt-2 overflow-x-auto border-l-2 border-teal-600 bg-white px-3 py-2 text-[13px] leading-6 text-teal-800">// piece: yes
 // label: ask "What is your name?"
 // label: ask the user "What is your name?"
@@ -173,8 +177,43 @@ evening</pre>
 func sayTextTimes() {
 	sayTimes("Hello", 3)
 }</pre>
-    <p class="mt-2 leading-7 text-slate-700">To the vote among the pieces every number is the same word. One label with a 3 in it teaches the piece for 2, 50 and 1000 too, and the number of the request goes into the blank. A piece's line can be a call to a base helper that takes inputs. <span class="code">sayTimes(text string, times int)</span> is such a helper, so <span class="code">say "Hi" 5 times</span> is written as <span class="code">sayTimes("Hi", 5)</span> and the helper comes along. Use this for anything that needs more than one line, such as a loop: a piece itself must stay free of new variables.</p>
+    <p class="mt-2 leading-7 text-slate-700">The vote among the pieces does not see which number stands next to a text. It sees how many numbers there are. One label with a 3 in it teaches the piece for 2, 50 and 1000 too, and the number of the request goes into the blank. A number from two to ten can also be written as a word: <span class="code">say "Hi" three times</span>. A piece's line can be a call to a base helper that takes inputs. <span class="code">sayTimes(text string, times int)</span> is such a helper, so <span class="code">say "Hi" 5 times</span> is written as <span class="code">sayTimes("Hi", 5)</span> and the helper comes along. Use this for anything that needs more than one line, such as a loop: a piece itself must stay free of new variables.</p>
     <p class="mt-2 leading-7 text-slate-700">Give the pieces with a number a word the plain pieces do not have, such as "times" or "count". A request that only adds a number, as in <span class="code">print "Total:" 5</span>, needs a piece of its own. When a request has a number and its piece has no blank for one, nothing is written and the message says why.</p>
+
+    <h3 class="mt-8 font-semibold">Helpers that work something out, and their test lines</h3>
+    <p class="mt-1 leading-7 text-slate-700">A helper that gives back a result can be checked on its own, with <span class="code">test:</span> lines. Each one is a call, an equals sign and the result the call must give. Training runs every test line and stops at the first result that is different.</p>
+    <pre class="code mt-2 overflow-x-auto border-l-2 border-teal-600 bg-white px-3 py-2 text-[13px] leading-6 text-teal-800">// area returns the area of a rectangle.
+//
+// test: area(3, 4) = 12
+// test: area(5, 1) = 5
+// test: area(0, 9) = 0
+func area(width, height int) int {
+	return width * height
+}</pre>
+    <p class="mt-2 leading-7 text-slate-700">Keep the working-out in a helper like this one, and the asking and printing in the function that uses it. The part that can be wrong then has a check of its own. Pick inputs that could go wrong: 0, a negative number, the smallest and the largest that make sense. Write each line the way gofmt would, with one space after each comma and one on each side of the equals sign. Test lines belong on helpers only. A function with labels is checked by its input and output lines. The sample has seventeen helpers with test lines, from <span class="code">add</span> to <span class="code">letterGrade</span>. You find them under <em>Base helpers</em>.</p>
+
+    <h3 class="mt-8 font-semibold">Pieces that print a result</h3>
+    <p class="mt-1 leading-7 text-slate-700">A piece's line can call such a helper and print what it gives back. The sample has eleven: sum, difference, product, quotient, square, power, factorial, area, largest, average and percent. <span class="code">show "Area:" the area of 6 by 4</span> is written as <span class="code">fmt.Println("Area:", area(6, 4))</span>, and the helper comes along.</p>
+    <pre class="code mt-2 overflow-x-auto border-l-2 border-teal-600 bg-white px-3 py-2 text-[13px] leading-6 text-teal-800">// piece: yes
+// label: print "Area:" of a 3 by 4 rectangle
+// label: show "Area:" the area 3 by 4
+// blank: "Area:"
+// blank: 3
+// blank: 4
+// output: Area:
+// output: 12
+func sayTextArea() {
+	fmt.Println("Area:", area(3, 4))
+}</pre>
+    <p class="mt-2 leading-7 text-slate-700">Write the piece's own numbers into every label. The vote counts them, so a piece that takes two numbers is not taken for a piece that takes one. Write the text and the result as two output lines. The next section says why.</p>
+
+    <h3 class="mt-8 font-semibold">A test program for every program</h3>
+    <p class="mt-1 leading-7 text-slate-700">Every program comes with a second file, <span class="code">main_test.go</span>. Its <span class="code">TestProgram</span> builds the program, types in the input lines and looks for the output lines in what the program prints. Each helper the program uses that has test lines gets a test of its own, such as <span class="code">TestArea</span>. On this page the test program is shown under the program. <span class="code">run.sh build "find the area of a rectangle"</span> saves both files in the <span class="code">generated</span> folder and runs the tests. <span class="code">run.sh</span> with a request also runs the program, after its tests have passed.</p>
+    <p class="mt-2 leading-7 text-slate-700">When a request puts its own values into the blanks, the output changes with them. An output line is kept for such a program only when it shows one of the blanks' own values and has no other number in it. The request's value is then put in its place: for "count to 20", the line <span class="code">10</span> of <span class="code">countUp</span> becomes <span class="code">20</span>. The <span class="code">12</span> of the area above is a number the helper works out. It is only true for 3 by 4, so it is left out for other numbers, and the helper's test lines cover that part. Training runs every example with its blanks at both ends of their range and stops when a line that is kept is not printed.</p>
+    <p class="mt-2 leading-7 text-slate-700">If a result can be one of the inputs, as with the larger of two numbers, leave it out of the output lines. A line whose only number is a blank's value is taken to be that blank.</p>
+
+    <h3 class="mt-8 font-semibold">Start from a template</h3>
+    <p class="mt-1 leading-7 text-slate-700"><em>Add from a template</em>, under the list of functions, has eight ready examples: a function that prints, a helper with test lines, a function that asks and answers, a function with a blank, a piece, a piece with a number, a piece that prints a result, and two pieces that ask for a number and work with it. Each adds its code, labels and check to this page, with the helper it needs. Change the names and the words to make it yours. They are the blocks of <span class="code">TEMPLATES.md</span> in this folder.</p>
 
     <h3 class="mt-8 font-semibold">Test with requests you did not train on</h3>
     <p class="mt-1 leading-7 text-slate-700">Keep a list of requests in <span class="code">requests.txt</span> that are not labels, and look at the score after every change. When a request fails, add a label that says it differently. Copying the test request into the labels makes the score look better without making the model better. The writer has a list of its own, <span class="code">new-code.txt</span>: each line names the pieces a request should be written with, and their values.</p>
@@ -183,7 +222,7 @@ func sayTextTimes() {
     <p class="mt-1 leading-7 text-slate-700">Labels and code are stored inside the model file as plain text. Anyone who has the file can read them.</p>
 
     <h3 class="mt-8 font-semibold">What labels cannot fix</h3>
-    <p class="mt-1 leading-7 text-slate-700">The choice between your functions still comes from single words: the vote does not look at the order of the words, and it ignores any word it has not seen. A blank lets a request change a number or a text and nothing else: "count to 20" works, "count to 20 in steps of 2" does not. New code is made of your pieces only, one piece per text, and the pieces are chosen by a word vote too: a request for something no piece does still gets the closest piece. Inside Ollama and llama.cpp the answer is one stored program, so blanks are not filled and no new code is written there. <span class="code">run.sh</span> and this page do both. For how full-size models get past these limits, read <span class="code">TUTORIAL.md</span> in this folder.</p>
+    <p class="mt-1 leading-7 text-slate-700">The choice between your functions still comes from single words: the vote does not look at the order of the words, and it ignores any word it has not seen. A blank lets a request change a number or a text and nothing else: "count to 20" works, "count to 20 in steps of 2" does not. New code is made of your pieces only, one piece per text, and the pieces are chosen by a word vote too: a request for something no piece does still gets the closest piece. A test program checks what the training data promises: the output lines of the examples and the test lines of the helpers. When the vote picks the wrong function, that program still passes its own tests, so read what was picked. Inside Ollama and llama.cpp the answer is one stored program, so blanks are not filled, no new code is written and no test program comes with it there. <span class="code">run.sh</span> and this page do all three. For how full-size models get past these limits, read <span class="code">TUTORIAL.md</span> in this folder.</p>
   </article>
 </main>
 
@@ -231,9 +270,9 @@ function probabilities(m, feats) {
 // per function and familyLines the lines of the families file. The matcher
 // has one row of points per word family and knows every spelling in it.
 // wordsOf gives the words of a label that vote: joining words and text in
-// quotes are left out, and for the pieces every number counts as the same
-// word.
-function newMatcher(labelSets, familyLines = [], wordsOf = labelWords) {
+// quotes are left out. Among the functions the numbers are left out too;
+// among the pieces they are counted.
+function newMatcher(labelSets, familyLines = [], wordsOf = functionWords) {
   const written = [...new Set(labelSets.flat().flatMap(wordsOf))];
   const family = buildFamilies(familyLines, written);
   const vocab = [...new Set(written.map(w => family.get(w)))];
@@ -245,7 +284,7 @@ function newMatcher(labelSets, familyLines = [], wordsOf = labelWords) {
   return { vocab, index, data, classes: labelSets.length, weights: new Float32Array(labelSets.length * vocab.length) };
 }
 
-function trainMatcher(labelSets, familyLines = [], wordsOf = labelWords) {
+function trainMatcher(labelSets, familyLines = [], wordsOf = functionWords) {
   const m = newMatcher(labelSets, familyLines, wordsOf);
   const { data } = m, size = m.vocab.length;
 
@@ -307,15 +346,39 @@ const voteWords = text => words(text).filter(w => !JOINING.has(w));
 // will carry its own text, so it is left out.
 const labelWords = label => voteWords(quotedIn(label).rest);
 
-// To the vote among the pieces every number looks the same: "3 times" and
-// "50 times" are the same words, so a label with one number in it teaches
-// the piece for all numbers.
-const ANY_NUMBER = '0';
-const numbersAsOne = ws => ws.map(w => wholeNumber(w) !== null ? ANY_NUMBER : w);
+// The words of a label that vote among the functions: the voting words
+// outside the quotes, without the numbers. A number in a label shows where a
+// request will carry its own, so it is no sign of what is asked for: "count
+// from 1 to 10" must not make every request with a 10 in it look like
+// counting.
+const functionWords = label => labelWords(label).filter(w => wholeNumber(w) === null);
+
+// howMany is the word that stands for the numbers next to a text in the vote
+// among the pieces. That vote does not see which numbers they are. It sees
+// how many there are: "3 times" and "50 times" are the same words, and
+// "2 plus 3" has two numbers where "3 times" has one. So a label with the
+// piece's own numbers in it teaches the piece for all numbers, and a piece
+// that takes two numbers is not taken for one that takes one.
+const howMany = count => '#' + count;
+
+// isHowMany returns how many numbers a howMany word stands for, or null.
+const isHowMany = word => word.startsWith('#') ? wholeNumber(word.slice(1)) : null;
+
+// numbersNextToText says in words what a howMany word stands for.
+const numbersNextToText = count => count === 1 ? 'one number next to a text' : count + ' numbers next to a text';
+
+// countNumbers returns the words without the numbers, and at the end the
+// word that says how many numbers there were.
+function countNumbers(ws) {
+  const out = ws.filter(w => wholeNumber(w) === null);
+  if (out.length < ws.length) out.push(howMany(ws.length - out.length));
+  return out;
+}
 const numbersIn = ws => ws.filter(w => wholeNumber(w) !== null);
 
-// The words of a label that vote among the pieces.
-const pieceWords = label => numbersAsOne(labelWords(label));
+// The words of a label that vote among the pieces: the voting words outside
+// the quotes, with the numbers counted.
+const pieceWords = label => countNumbers(labelWords(label));
 
 // The u of "qu" is not a vowel: quit doubles its t like any short word.
 const isVowel = (w, i) => 'aeiou'.includes(w[i]) && !(w[i] === 'u' && i > 0 && w[i - 1] === 'q');
@@ -603,15 +666,26 @@ function placeValues(name, source, blanks, ws, quoted) {
 const DIVIDERS = new Set(['then', 'and', ',', ';', '.']);
 
 // pickPiece runs the vote among the pieces on some words of a request.
-const pickPiece = (vote, ws) => pickWords(vote, numbersAsOne(ws));
+const pickPiece = (vote, ws) => pickWords(vote, countNumbers(ws));
 
-// counted reads the word after a number in its plural when that is the
-// spelling the pieces know: "1 time" is read like "1 times".
+// The numbers that can be written as a word next to a text. "one" is not
+// among them: it is too often no number, as in "each one".
+const SPELLED = new Map([['two', '2'], ['three', '3'], ['four', '4'], ['five', '5'], ['six', '6'], ['seven', '7'], ['eight', '8'], ['nine', '9'], ['ten', '10']]);
+
+// counted gets the words around a text ready for the writer. A number from
+// two to ten that is written as a word is read as that number. The word
+// after a number is read in its plural when that is the spelling the pieces
+// know, and "one" in front of such a word is read as 1: "1 time" and "one
+// time" are read like "1 times".
 function counted(vote, ws) {
+  ws.forEach((w, i) => { if (SPELLED.has(w)) ws[i] = SPELLED.get(w); });
   for (let i = 1; i < ws.length; i++) {
-    if (wholeNumber(ws[i - 1]) === null || vote.index.has(ws[i])) continue;
+    if ((wholeNumber(ws[i - 1]) === null && ws[i - 1] !== 'one') || vote.index.has(ws[i])) continue;
     const plural = forms(ws[i]);
-    if (plural.length && vote.index.has(plural[0])) ws[i] = plural[0];
+    if (plural.length && vote.index.has(plural[0])) {
+      ws[i] = plural[0];
+      if (ws[i - 1] === 'one') ws[i - 1] = '1';
+    }
   }
   return ws;
 }
@@ -641,8 +715,9 @@ function wantsNewCode(m, vote, request) {
 // { piece, values } per text, and listed names each piece with its values.
 //
 // The words around a text decide: those after the last divider in front of
-// it, and those behind it up to the next divider. To the vote every number
-// is the same word; the number itself goes into the piece's blank.
+// it, and those behind it up to the next divider. The vote sees how many
+// numbers stand there, not which; the numbers themselves go into the piece's
+// blanks.
 function newCode(vote, pieces, request) {
   const { texts, gaps } = textsIn(request);
   const around = texts.map(() => []);
@@ -801,10 +876,10 @@ function parseDecls(text) {
 }
 
 // splitDoc separates a comment into the lines to keep in programs and the
-// values of its label, input, output, blank and piece lines.
+// values of its label, input, output, blank, piece and test lines.
 function splitDoc(doc) {
   const isBlank = l => l.trim() === '//';
-  const kept = [], labels = [], input = [], output = [], blanks = [], piece = [];
+  const kept = [], labels = [], input = [], output = [], blanks = [], piece = [], tests = [];
   for (const line of doc) {
     const body = line.replace(/^\/\//, '').trim();
     const at = body.indexOf(':');
@@ -814,24 +889,316 @@ function splitDoc(doc) {
     else if (at >= 0 && key === 'output') output.push(value);
     else if (at >= 0 && key === 'blank') blanks.push(value);
     else if (at >= 0 && key === 'piece') piece.push(value);
+    else if (at >= 0 && key === 'test') tests.push(value);
     else if (isBlank(line) && (!kept.length || isBlank(kept[kept.length - 1]))) continue;
     else kept.push(line);
   }
   while (kept.length && isBlank(kept[kept.length - 1])) kept.pop();
-  return { kept, labels, input, output, blanks, piece };
+  return { kept, labels, input, output, blanks, piece, tests };
 }
 
 // parseFile reads an examples file into base helpers and labeled functions.
+// A helper keeps its whole comment, test lines included. A test line on a
+// labeled function stays in its comment, where findProblems reports it.
 function parseFile(text) {
   const { decls, imports, problems } = parseDecls(text);
   const helpers = [], examples = [];
   for (const d of decls) {
-    const { kept, labels, input, output, blanks, piece } = splitDoc(d.doc);
-    if (d.kind === 'func' && labels.length) examples.push({ code: [...kept, ...d.body].join('\n'), labels, input, output, blanks, piece: piece.length > 0 });
+    const { kept, labels, input, output, blanks, piece, tests } = splitDoc(d.doc);
+    if (d.kind === 'func' && labels.length) examples.push({ code: [...kept, ...tests.map(t => '// test: ' + t), ...d.body].join('\n'), labels, input, output, blanks, piece: piece.length > 0 });
     else helpers.push([...d.doc, ...d.body].join('\n'));
   }
   return { helpers: helpers.join('\n\n'), examples, imports, problems };
 }
+
+// ---------- test lines and test programs (tests.go) ----------
+
+// skipText returns the place of the quote mark that ends the text or the
+// character that starts at i.
+function skipText(s, i) {
+  const mark = s[i];
+  for (i++; i < s.length && s[i] !== mark; i++) if (s[i] === '\\') i++;
+  return i;
+}
+
+// splitTop cuts a list at its commas that are not inside brackets or a text.
+function splitTop(list) {
+  const parts = [];
+  let depth = 0, start = 0;
+  for (let i = 0; i < list.length; i++) {
+    const ch = list[i];
+    if (ch === '"' || ch === "'") i = skipText(list, i);
+    else if ('([{'.includes(ch)) depth++;
+    else if (')]}'.includes(ch)) depth--;
+    else if (ch === ',' && depth === 0) { parts.push(list.slice(start, i)); start = i + 1; }
+  }
+  parts.push(list.slice(start));
+  return parts.map(part => part.trim());
+}
+
+// closing returns the place of the bracket that closes the one at open.
+function closing(s, open) {
+  let depth = 0;
+  for (let i = open; i < s.length; i++) {
+    const ch = s[i];
+    if (ch === '"' || ch === "'") i = skipText(s, i);
+    else if ('([{'.includes(ch)) depth++;
+    else if (')]}'.includes(ch) && --depth === 0) return i;
+  }
+  return -1;
+}
+
+// signature reads the first line of a function: how many inputs it takes
+// (-1 when it takes any number, as with "values ...int") and how many
+// results it gives back.
+function signature(body) {
+  const bare = blank(body.join('\n')).bare;
+  let open = bare.indexOf('(');
+  const types = bare.indexOf('[');
+  if (types >= 0 && types < open) open = bare.indexOf('(', closing(bare, types)); // func name[T any](...)
+  const close = open < 0 ? -1 : closing(bare, open);
+  if (close < 0) return { inputs: 0, results: 0 };
+  const count = list => list.trim() === '' ? [] : splitTop(list).filter(Boolean);
+  const inputs = count(bare.slice(open + 1, close));
+  const rest = bare.slice(close + 1, bare.indexOf('{', close) < 0 ? bare.length : bare.indexOf('{', close)).trim();
+  const results = rest === '' ? 0 : rest.startsWith('(') ? count(rest.slice(1, closing(rest, 0))).length : 1;
+  return { inputs: inputs.some(input => input.includes('...')) ? -1 : inputs.length, results };
+}
+
+// equalsSign finds the equals sign of a test line that is not inside
+// brackets or a text, and is not part of ==, !=, <=, >= or :=.
+function equalsSign(line) {
+  let depth = 0;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"' || ch === "'") i = skipText(line, i);
+    else if ('([{'.includes(ch)) depth++;
+    else if (')]}'.includes(ch)) depth--;
+    else if ('=!<>:+-*/%&|^'.includes(ch) && line[i + 1] === '=') i++;
+    else if (ch === '=' && depth === 0) return i;
+  }
+  return -1;
+}
+
+// parseChecks reads the "test:" lines of a helper function. Each line is a
+// call of that function, an equals sign and the result: area(3, 4) = 12. It
+// returns { checks } with one { call, want } per line, or { problem }.
+//
+// Training checks the lines with the Go compiler. This page only checks
+// their shape, so a line it accepts can still be refused there.
+function parseChecks(name, body, lines) {
+  const { inputs, results } = signature(body);
+  if (results !== 1) return { problem: `${name} has test lines, so it must give back exactly one result` };
+  const checks = [];
+  for (const line of lines) {
+    const shown = JSON.stringify(line);
+    const bad = { problem: `test line ${shown} of ${name}: write a call of ${name}, an equals sign and the result, such as ${name}(3, 4) = 12` };
+    const at = /[`\t]/.test(line) ? -1 : equalsSign(line);
+    if (at < 0) return bad;
+    const call = line.slice(0, at).trim(), want = line.slice(at + 1).trim();
+    const open = call.indexOf('(');
+    if (!want || open < 1 || !call.endsWith(')')) return bad;
+    if (call.slice(0, open) !== name || closing(call, open) !== call.length - 1) {
+      return { problem: `test line ${shown} of ${name}: the call on the left must be a call of ${name}` };
+    }
+    const given = call.slice(open + 1, -1).trim() === '' ? [] : splitTop(call.slice(open + 1, -1));
+    if (given.includes('')) return bad;
+    if (inputs >= 0 && given.length !== inputs) {
+      return { problem: `test line ${shown}: ${name} takes ${inputs === 1 ? '1 input' : inputs + ' inputs'}, and this call gives it ${given.length}` };
+    }
+    // One spelling for every test line, the one gofmt gives, so this page
+    // writes the same test program as the Go program.
+    const tidy = `${name}(${given.join(', ')}) = ${want}`;
+    if (tidy !== line.trim()) return { problem: `test line ${shown} of ${name}: write it as ${JSON.stringify(tidy)}, with the spaces gofmt would use` };
+    checks.push({ call: `${name}(${given.join(', ')})`, want });
+  }
+  return { checks };
+}
+
+// testName returns the name of the test for a helper: area -> TestArea.
+function testName(name) {
+  const first = [...name][0] || '', upper = first.toUpperCase();
+  return 'Test' + ([...upper].length === 1 ? upper : first) + name.slice(first.length);
+}
+
+// goUnquote reads a Go text in double quotes: "a \"b\"" is a "b".
+function goUnquote(literal) {
+  const bytes = [], simple = { a: 7, b: 8, f: 12, n: 10, r: 13, t: 9, v: 11, '\\': 92, '"': 34 };
+  const put = text => bytes.push(...new TextEncoder().encode(text));
+  const body = literal.slice(1, -1);
+  try {
+    for (let i = 0; i < body.length; i++) {
+      if (body[i] !== '\\') {
+        const ch = String.fromCodePoint(body.codePointAt(i));
+        put(ch);
+        i += ch.length - 1;
+        continue;
+      }
+      const c = body[++i];
+      if (c in simple) bytes.push(simple[c]);
+      else if (c === 'x') { bytes.push(parseInt(body.substr(i + 1, 2), 16)); i += 2; }
+      else if (c === 'u') { put(String.fromCodePoint(parseInt(body.substr(i + 1, 4), 16))); i += 4; }
+      else if (c === 'U') { put(String.fromCodePoint(parseInt(body.substr(i + 1, 8), 16))); i += 8; }
+      else { bytes.push(parseInt(body.substr(i, 3), 8) & 255); i += 2; }
+    }
+    return new TextDecoder().decode(new Uint8Array(bytes));
+  } catch {
+    return body;
+  }
+}
+
+// carryLine rewrites one output line for a program whose blanks hold other
+// values than the example's own. texts has { old, now } for each text blank
+// and numbers gives, for each number blank's own number, the number that is
+// there now. It returns the new line, or null when the line does not carry
+// over: it shows none of the blanks' values, or it has a number that the
+// function worked out, which is only true for the example as written.
+function carryLine(line, texts, numbers) {
+  let out = '', shows = false;
+  scan:
+  for (let i = 0; i < line.length;) {
+    for (const t of texts) {
+      if (t.old !== '' && line.startsWith(t.old, i)) {
+        out += t.now;
+        i += t.old.length;
+        shows = true;
+        continue scan;
+      }
+    }
+    if (line[i] < '0' || line[i] > '9') { out += line[i++]; continue; }
+    let end = i;
+    while (end < line.length && line[end] >= '0' && line[end] <= '9') end++;
+    const n = wholeNumber(line.slice(i, end));
+    if (!numbers.has(n)) return null;
+    out += numbers.get(n);
+    i = end;
+    shows = true;
+  }
+  return shows ? out : null;
+}
+
+// expected returns the lines to look for in the output of example e when
+// its blanks are set to values: the new source text for each blank, or ''
+// where the blank keeps its own. As written, those are the example's output
+// lines. With other values, they are the output lines that carry over, with
+// the new values in them.
+function expected(plan, e, values) {
+  const source = plan.units[plan.ofExample[e]].text, texts = [], numbers = new Map();
+  let changed = false;
+  plan.blanks[e].forEach((b, i) => {
+    const was = source.substr(b.at, b.size), now = values && values[i] ? values[i] : was;
+    if (now !== was) changed = true;
+    if (b.text) texts.push({ old: goUnquote(was), now: goUnquote(now) });
+    else numbers.set(wholeNumber(was), now);
+  });
+  if (!changed) return plan.outputs[e];
+  // A longer text is looked for first, in case one text is the start of another.
+  texts.sort((a, b) => b.old.length - a.old.length);
+  const out = [];
+  for (const line of plan.outputs[e]) {
+    const carried = carryLine(line, texts, numbers);
+    // Two lines that have become the same line only need printing once.
+    if (carried !== null && out[out.length - 1] !== carried) out.push(carried);
+  }
+  return out;
+}
+
+// script returns what the test of a program does: the lines it types into
+// the program, and the lines the program must then print, in that order.
+function script(plan, steps) {
+  const typed = [], want = [];
+  for (const s of steps) {
+    const { e, values } = typeof s === 'number' ? { e: s, values: null } : s;
+    typed.push(...plan.inputs[e]);
+    want.push(...expected(plan, e, values));
+  }
+  return { typed, want };
+}
+
+// quoteLine writes one line of text as a Go string.
+const quoteLine = text => '"' + text.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\t/g, '\\t') + '"';
+
+// list writes a list of texts as Go source, one to a line.
+const list = (name, lines) => lines.length
+  ? `\t${name} := []string{\n${lines.map(line => `\t\t${quoteLine(line)},\n`).join('')}\t}\n`
+  : `\t${name} := []string{}\n`;
+
+// helperTest writes the test function for one helper from its test lines.
+function helperTest(name, checks) {
+  const test = testName(name);
+  let out = `\n// ${test} checks ${name} with the examples from the training data.\nfunc ${test}(t *testing.T) {\n`;
+  for (const k of checks) {
+    const message = k.call.replace(/%/g, '%%') + ' = %v, want ' + k.want.replace(/%/g, '%%');
+    out += `\tif got := ${k.call}; got != ${k.want} {\n\t\tt.Errorf(${quoteLine(message)}, got)\n\t}\n`;
+  }
+  return out + '}\n';
+}
+
+const TEST_PROGRAM_HEAD = String.raw`package main
+
+import (
+	"context"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+)
+
+// TestProgram builds the program, types the input lines into it and checks
+// that it prints the output lines, in this order.
+func TestProgram(t *testing.T) {
+`;
+
+const TEST_PROGRAM_BODY = String.raw`
+	exe := filepath.Join(t.TempDir(), "program.exe")
+	if out, err := exec.Command("go", "build", "-o", exe, ".").CombinedOutput(); err != nil {
+		t.Fatalf("the program does not build: %v\n%s", err, out)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	run := exec.CommandContext(ctx, exe)
+	run.Stdin = strings.NewReader(strings.Join(append(typed, ""), "\n"))
+	out, err := run.CombinedOutput()
+	if ctx.Err() != nil {
+		t.Fatalf("the program was still running after 10 seconds. It printed:\n%s", out)
+	}
+	if err != nil {
+		t.Fatalf("the program stopped with an error: %v. It printed:\n%s", err, out)
+	}
+	printed := strings.ReplaceAll(string(out), "\r\n", "\n")
+	rest := printed
+	for _, line := range want {
+		at := strings.Index(rest, line)
+		if at < 0 {
+			t.Fatalf("the program should print %q, but it printed:\n%s", line, printed)
+		}
+		rest = rest[at+len(line):]
+	}
+}
+`;
+
+// testedHelpers lists the helpers of a program that have test lines, in the
+// order of the file.
+function testedHelpers(plan, steps) {
+  const used = new Set();
+  for (const s of steps) for (const u of plan.needs[typeof s === 'number' ? s : s.e]) used.add(u);
+  return plan.units.map((_, u) => u).filter(u => used.has(u) && plan.units[u].checks.length);
+}
+
+// testProgram writes the test program for the program that program() gives
+// for the same steps: main_test.go for main.go.
+function testProgram(plan, steps) {
+  const { typed, want } = script(plan, steps);
+  let out = TEST_PROGRAM_HEAD + '\t// The lines typed into the program, and the lines it must then print.\n' + list('typed', typed);
+  if (!want.length) out += '\t// No output line of the training data is known to hold for these values,\n\t// so this test only checks that the program runs to its end.\n';
+  out += list('want', want) + TEST_PROGRAM_BODY;
+  for (const u of testedHelpers(plan, steps)) out += helperTest(plan.units[u].names[0], plan.units[u].checks);
+  return out;
+}
+
+// testNames lists the tests that testProgram writes for the steps.
+const testNames = (plan, steps) => ['TestProgram', ...testedHelpers(plan, steps).map(u => testName(plan.units[u].names[0]))];
 
 // inspect checks the code of one example and finds its function name.
 function inspect(code) {
@@ -866,13 +1233,19 @@ const sortImports = lines => [...lines].sort((a, b) => {
 // program needs. data is { helpers, examples, imports }.
 function buildPlan(data) {
   const importMap = new Map([...Object.entries(STANDARD), ...data.imports]);
-  const units = parseDecls(data.helpers).decls.map(d => ({ names: d.names, text: [...d.doc, ...d.body].join('\n') }));
+  // A helper goes into programs without its test lines. They become checks:
+  // the tests of every program that uses the helper.
+  const units = parseDecls(data.helpers).decls.map(d => {
+    const { kept, tests } = splitDoc(d.doc);
+    const made = d.kind === 'func' && tests.length ? parseChecks(d.names[0] || '', d.body, tests) : {};
+    return { names: d.names, text: [...kept, ...d.body].join('\n'), checks: made.checks || [] };
+  });
   const names = [], ofExample = [];
   for (const ex of data.examples) {
     const name = inspect(ex.code).name;
     names.push(name);
     ofExample.push(units.length);
-    units.push({ names: name ? [name] : [], text: ex.code.replace(/\s+$/, '') });
+    units.push({ names: name ? [name] : [], text: ex.code.replace(/\s+$/, ''), checks: [] });
   }
   const owner = new Map();
   units.forEach((u, i) => u.names.forEach(n => owner.has(n) || owner.set(n, i)));
@@ -899,7 +1272,11 @@ function buildPlan(data) {
   // answers of the small vote that writes new code.
   const pieces = data.examples.map(ex => !!ex.piece);
   const funcIds = pieces.flatMap((isPiece, e) => isPiece ? [] : [e]), pieceIds = pieces.flatMap((isPiece, e) => isPiece ? [e] : []);
-  return { units, names, ofExample, needs, blanks, pieces, funcIds, pieceIds };
+  // The check of each example, for the test programs: the lines typed in and
+  // the lines to look for, as training reads them from the file.
+  const inputs = data.examples.map(ex => ex.input.map(line => line.trim()));
+  const outputs = data.examples.map(ex => ex.output.map(line => line.trim()));
+  return { units, names, ofExample, needs, blanks, pieces, funcIds, pieceIds, inputs, outputs };
 }
 
 // program writes a complete Go program. steps are example numbers, or
@@ -937,7 +1314,7 @@ function program(plan, steps) {
 // pieces, the small vote among the pieces.
 function trainModels(data, plan, familyLines) {
   const sets = ids => ids.map(e => usableLabels(data.examples[e].labels));
-  return { m: trainMatcher(sets(plan.funcIds), familyLines), vote: plan.pieceIds.length ? trainMatcher(sets(plan.pieceIds), familyLines, pieceWords) : null };
+  return { m: trainMatcher(sets(plan.funcIds), familyLines, functionWords), vote: plan.pieceIds.length ? trainMatcher(sets(plan.pieceIds), familyLines, pieceWords) : null };
 }
 
 // piecesOf lists the pieces of a plan the way newCode wants them.
@@ -946,7 +1323,8 @@ const piecesOf = plan => plan.pieceIds.map(e => ({ name: plan.names[e], source: 
 // writeProgram turns requests into one program, as "write" does. A request
 // goes to the chooser, which picks one function and fills its blanks, or to
 // the writer, which writes new code from the texts in quotes. It returns
-// { text, notes } or { problem }.
+// { text, test, tests, notes, steps } or { problem }: text is the program,
+// test its test program, and tests the names of the tests in it.
 function writeProgram(model, plan, requests) {
   const steps = [], notes = [], values = new Map();
   for (const request of requests) {
@@ -970,7 +1348,7 @@ function writeProgram(model, plan, requests) {
     steps.push({ e, values: filled.values });
     notes.push({ request, found, blanks: filled.note });
   }
-  return { text: program(plan, steps), notes, steps };
+  return { text: program(plan, steps), test: testProgram(plan, steps), tests: testNames(plan, steps), notes, steps };
 }
 
 const FILE_HEADER = `// Training data for the code writer.
@@ -997,6 +1375,11 @@ const FILE_HEADER = `// Training data for the code writer.
 //
 // Declarations without labels are the base helpers. They are added to a
 // program only when a chosen function uses them.
+//
+// A helper that gives back a result can have "test:" lines. Each one is a
+// call and the result it must give: area(3, 4) = 12. Training runs them.
+// They also go into the test program that is written for every program:
+// main_test.go, next to main.go.
 //
 // Your editor may mark these functions as unused. That is expected: the
 // trainer copies them into programs.
@@ -1034,9 +1417,27 @@ function findProblems(data, plan) {
   parseFamilies(data.families || '').problems.forEach(text => problems.push({ at: -1, text }));
   const helperCheck = parseDecls(data.helpers);
   helperCheck.problems.forEach(p => problems.push({ at: -1, text: 'Base helpers, ' + p[0].toLowerCase() + p.slice(1) }));
+  const seenTest = new Map();
   helperCheck.decls.forEach(d => {
     if (d.kind === 'func' && !d.names.length) problems.push({ at: -1, text: 'Base helpers: methods are not supported; use plain functions.' });
     if (d.names.includes('main') || d.names.includes('init')) problems.push({ at: -1, text: 'Base helpers: remove func main; it is written for you.' });
+    const name = d.names[0] || 'a declaration', lines = splitDoc(d.doc);
+    if (lines.labels.length) {
+      problems.push({ at: -1, text: d.kind === 'func'
+        ? `Base helpers: ${name} has label lines, so it is an example and not a helper. Take it out of the helpers and use "Add a function" for it.`
+        : `Base helpers: label lines belong on functions, not on ${name}.` });
+    } else if (lines.input.length + lines.output.length + lines.blanks.length + lines.piece.length) {
+      problems.push({ at: -1, text: `Base helpers: ${name} has input, output, blank or piece lines but no label lines.` });
+    }
+    if (!lines.tests.length) return;
+    // A helper's test lines become a test in every program that uses it.
+    const made = d.kind === 'func' ? parseChecks(name, d.body, lines.tests) : { problem: `test lines belong on functions, not on ${name}` };
+    if (made.problem) return problems.push({ at: -1, text: `Base helpers: ${made.problem}.` });
+    const test = testName(name);
+    if (test === 'TestProgram' || seenTest.has(test)) {
+      problems.push({ at: -1, text: `Base helpers: the tests of ${name} would be named ${test}, and that name is taken${seenTest.has(test) ? ' by ' + seenTest.get(test) : ''}. Give the function another name.` });
+    }
+    seenTest.set(test, name);
   });
   if (data.examples.filter(ex => !ex.piece).length < 2) problems.push({ at: -1, text: 'Training needs at least 2 functions that are not pieces.' });
   const helperNames = new Set(helperCheck.decls.flatMap(d => d.names));
@@ -1047,6 +1448,10 @@ function findProblems(data, plan) {
     if (info.problem) problems.push({ at: i, text: info.problem });
     else if (seenName.has(info.name) || helperNames.has(info.name)) problems.push({ at: i, text: `There are two declarations named ${info.name}.` });
     seenName.set(info.name, i);
+    const above = ex.code.split('\n');
+    if (splitDoc(above.slice(0, Math.max(above.findIndex(line => !line.startsWith('//')), 0))).tests.length) {
+      problems.push({ at: i, text: `${name} has test lines, but they belong on helper functions that give back a result. An example function is checked with its input and output lines.` });
+    }
     const labels = usableLabels(ex.labels);
     if (!labels.length) problems.push({ at: i, text: `${name} needs at least one label.` });
     else if (labels.length < 3) hints.push({ at: i, text: `${name} has ${labels.length} label${labels.length === 1 ? '' : 's'}. Four to six work better.` });
@@ -1071,8 +1476,10 @@ function findProblems(data, plan) {
         }
       }
     }
+    // A function's label votes with its words, a piece's label also with
+    // how many numbers it has.
     for (const label of labels) {
-      if (!labelWords(label).length) problems.push({ at: i, text: `The label "${label}" of ${name} has no word that votes. Joining words such as "the" and text in quotes do not count.` });
+      if (!(ex.piece ? pieceWords(label) : functionWords(label)).length) problems.push({ at: i, text: `The label "${label}" of ${name} has no word that votes. Joining words such as "the", numbers and text in quotes do not count.` });
     }
   });
   return { problems, hints };
@@ -1104,6 +1511,11 @@ const SAMPLE = String.raw`// Training data for the code writer.
 //
 // Declarations without labels are the base helpers. They are added to a
 // program only when a chosen function uses them.
+//
+// A helper that gives back a result can have "test:" lines. Each one is a
+// call and the result it must give: area(3, 4) = 12. Training runs them.
+// They also go into the test program that is written for every program:
+// main_test.go, next to main.go.
 //
 // Your editor may mark these functions as unused. That is expected: the
 // trainer copies them into programs.
@@ -1161,6 +1573,210 @@ func sayCounted(text string, times int) {
 	for count := 1; count <= times; count++ {
 		fmt.Println(count, text)
 	}
+}
+
+// add returns the sum of two whole numbers.
+//
+// test: add(2, 3) = 5
+// test: add(0, 0) = 0
+// test: add(-4, 9) = 5
+func add(a, b int) int {
+	return a + b
+}
+
+// subtract takes the second number away from the first.
+//
+// test: subtract(10, 3) = 7
+// test: subtract(3, 10) = -7
+// test: subtract(5, 5) = 0
+func subtract(a, b int) int {
+	return a - b
+}
+
+// multiply returns the product of two whole numbers.
+//
+// test: multiply(4, 5) = 20
+// test: multiply(7, 0) = 0
+// test: multiply(-3, 6) = -18
+func multiply(a, b int) int {
+	return a * b
+}
+
+// divide returns how many times the second number fits into the first.
+// The second number must not be 0.
+//
+// test: divide(20, 4) = 5
+// test: divide(7, 2) = 3
+// test: divide(0, 9) = 0
+func divide(a, b int) int {
+	return a / b
+}
+
+// remainder returns what is left over when the first number is divided by
+// the second. The second number must not be 0.
+//
+// test: remainder(7, 2) = 1
+// test: remainder(20, 4) = 0
+// test: remainder(3, 10) = 3
+func remainder(a, b int) int {
+	return a % b
+}
+
+// square returns a number multiplied by itself.
+//
+// test: square(7) = 49
+// test: square(0) = 0
+// test: square(-3) = 9
+func square(n int) int {
+	return n * n
+}
+
+// power multiplies a number by itself: power(2, 3) is 2 x 2 x 2.
+//
+// test: power(2, 10) = 1024
+// test: power(10, 3) = 1000
+// test: power(3, 1) = 3
+// test: power(5, 0) = 1
+func power(base, exponent int) int {
+	result := 1
+	for step := 0; step < exponent; step++ {
+		result *= base
+	}
+	return result
+}
+
+// factorial multiplies the whole numbers from 1 up to a number:
+// factorial(4) is 1 x 2 x 3 x 4.
+//
+// test: factorial(5) = 120
+// test: factorial(1) = 1
+// test: factorial(0) = 1
+// test: factorial(10) = 3628800
+func factorial(n int) int {
+	result := 1
+	for number := 2; number <= n; number++ {
+		result *= number
+	}
+	return result
+}
+
+// largest returns the bigger of two whole numbers.
+//
+// test: largest(3, 9) = 9
+// test: largest(9, 3) = 9
+// test: largest(-2, -8) = -2
+// test: largest(4, 4) = 4
+func largest(a, b int) int {
+	if a > b {
+		return a
+	}
+	return b
+}
+
+// average returns the mean of three whole numbers.
+//
+// test: average(4, 8, 9) = 7
+// test: average(70, 80, 90) = 80
+// test: average(1, 2, 6) = 3
+// test: average(0, 0, 0) = 0
+func average(a, b, c int) float64 {
+	return float64(a+b+c) / 3
+}
+
+// area returns the area of a rectangle.
+//
+// test: area(3, 4) = 12
+// test: area(5, 1) = 5
+// test: area(0, 9) = 0
+func area(width, height int) int {
+	return width * height
+}
+
+// perimeter returns the distance around a rectangle.
+//
+// test: perimeter(3, 4) = 14
+// test: perimeter(1, 1) = 4
+// test: perimeter(10, 0) = 20
+func perimeter(width, height int) int {
+	return 2 * (width + height)
+}
+
+// percentOf returns a percentage of an amount: percentOf(20, 50) is 20
+// percent of 50.
+//
+// test: percentOf(20, 50) = 10
+// test: percentOf(50, 9) = 4.5
+// test: percentOf(100, 7) = 7
+// test: percentOf(0, 80) = 0
+func percentOf(percent, amount float64) float64 {
+	return percent * amount / 100
+}
+
+// sumBetween adds the whole numbers from a first number up to a last
+// number.
+//
+// test: sumBetween(1, 10) = 55
+// test: sumBetween(1, 100) = 5050
+// test: sumBetween(5, 5) = 5
+// test: sumBetween(3, 2) = 0
+func sumBetween(first, last int) int {
+	total := 0
+	for number := first; number <= last; number++ {
+		total += number
+	}
+	return total
+}
+
+// isPrime reports whether a number is prime: it can be divided by 1 and by
+// itself, and by nothing else.
+//
+// test: isPrime(7) = true
+// test: isPrime(9) = false
+// test: isPrime(2) = true
+// test: isPrime(1) = false
+// test: isPrime(97) = true
+func isPrime(n int) bool {
+	if n < 2 {
+		return false
+	}
+	for divisor := 2; divisor*divisor <= n; divisor++ {
+		if n%divisor == 0 {
+			return false
+		}
+	}
+	return true
+}
+
+// isLeapYear reports whether a year has 366 days.
+//
+// test: isLeapYear(2024) = true
+// test: isLeapYear(2023) = false
+// test: isLeapYear(1900) = false
+// test: isLeapYear(2000) = true
+func isLeapYear(year int) bool {
+	return year%4 == 0 && (year%100 != 0 || year%400 == 0)
+}
+
+// letterGrade turns a score out of 100 into a letter.
+//
+// test: letterGrade(95) = "A"
+// test: letterGrade(90) = "A"
+// test: letterGrade(85) = "B"
+// test: letterGrade(72) = "C"
+// test: letterGrade(65) = "D"
+// test: letterGrade(40) = "F"
+func letterGrade(score int) string {
+	switch {
+	case score >= 90:
+		return "A"
+	case score >= 80:
+		return "B"
+	case score >= 70:
+		return "C"
+	case score >= 60:
+		return "D"
+	}
+	return "F"
 }
 
 // sayHello prints a greeting.
@@ -1260,6 +1876,7 @@ func addTwoNumbers() {
 // label: show the multiplication table for a number
 // label: multiply a number by 1 to 10
 // label: print a times table
+// label: times table up to ten
 // input: 7
 // output: 7 x 1 = 7
 // output: 7 x 10 = 70
@@ -1352,6 +1969,249 @@ func echoUntilQuit() {
 		}
 		fmt.Println("You typed:", line)
 	}
+}
+
+// subtractTwoNumbers asks for two whole numbers and prints the difference.
+//
+// label: ask for two numbers and print the difference
+// label: subtract one number from another
+// label: take a number away from another number
+// label: difference between two numbers
+// label: subtracting numbers
+// input: 10
+// input: 3
+// output: 10 - 3 = 7
+func subtractTwoNumbers() {
+	first := askNumber("First number: ")
+	second := askNumber("Number to take away: ")
+	fmt.Printf("%d - %d = %d\n", first, second, subtract(first, second))
+}
+
+// multiplyTwoNumbers asks for two whole numbers and prints their product.
+//
+// label: ask for two numbers and print their product
+// label: multiply two numbers typed by the user
+// label: read two numbers and show the product
+// label: product of two numbers
+// label: the product of two numbers typed in
+// input: 6
+// input: 7
+// output: 6 x 7 = 42
+func multiplyTwoNumbers() {
+	first := askNumber("First number: ")
+	second := askNumber("Second number: ")
+	fmt.Printf("%d x %d = %d\n", first, second, multiply(first, second))
+}
+
+// divideTwoNumbers asks for two whole numbers and prints how many times the
+// second fits into the first, and what is left over.
+//
+// label: ask for two numbers and divide the first by the second
+// label: divide one number by another
+// label: division with a remainder
+// label: share a number equally between people
+// label: quotient and remainder of two numbers
+// input: 17
+// input: 5
+// output: 17 divided by 5 is 3, with 2 left over
+func divideTwoNumbers() {
+	total := askNumber("Number to divide: ")
+	parts := askNumber("Divide it by: ")
+	if parts == 0 {
+		fmt.Println("A number cannot be divided by 0.")
+		return
+	}
+	fmt.Printf("%d divided by %d is %d, with %d left over\n", total, parts, divide(total, parts), remainder(total, parts))
+}
+
+// findLargest asks for three whole numbers and prints the largest.
+//
+// label: ask for three numbers and print the largest
+// label: find the biggest of three numbers
+// label: pick the largest of three numbers
+// label: maximum of three numbers
+// label: show the highest number the user types
+// input: 4
+// input: 9
+// input: 2
+// output: The largest is 9
+func findLargest() {
+	first := askNumber("First number: ")
+	second := askNumber("Second number: ")
+	third := askNumber("Third number: ")
+	fmt.Println("The largest is", largest(largest(first, second), third))
+}
+
+// averageOfThree asks for three scores and prints their average.
+//
+// label: ask for three numbers and print the average
+// label: average of three test scores
+// label: work out the mean of three numbers
+// label: find my average grade
+// label: the mean of my scores
+// input: 70
+// input: 80
+// input: 90
+// output: The average is 80.0
+func averageOfThree() {
+	first := askNumber("First score: ")
+	second := askNumber("Second score: ")
+	third := askNumber("Third score: ")
+	fmt.Printf("The average is %.1f\n", average(first, second, third))
+}
+
+// rectangleArea asks for the sides of a rectangle and prints its area and
+// the distance around it.
+//
+// label: ask for the width and height and print the area
+// label: area of a rectangle
+// label: work out the area and perimeter of a room
+// label: how big is a rectangle
+// label: rectangle calculator
+// input: 3
+// input: 4
+// output: Area: 12
+// output: Perimeter: 14
+func rectangleArea() {
+	width := askNumber("Width: ")
+	height := askNumber("Height: ")
+	fmt.Println("Area:", area(width, height))
+	fmt.Println("Perimeter:", perimeter(width, height))
+}
+
+// squareNumber asks for a whole number and prints its square.
+//
+// label: ask for a number and print its square
+// label: square a number
+// label: the square of a number
+// label: multiply a number by itself
+// label: what is a number squared
+// input: 7
+// output: 7 squared is 49
+func squareNumber() {
+	number := askNumber("Type a whole number: ")
+	fmt.Printf("%d squared is %d\n", number, square(number))
+}
+
+// factorialOf asks for a whole number and prints its factorial.
+//
+// label: ask for a number and print its factorial
+// label: factorial of a number
+// label: work out a factorial
+// label: find the factorial of a whole number
+// input: 5
+// output: 5! = 120
+func factorialOf() {
+	number := askNumber("Type a whole number from 0 to 20: ")
+	if number < 0 || number > 20 {
+		fmt.Println("That number is outside 0 to 20.")
+		return
+	}
+	fmt.Printf("%d! = %d\n", number, factorial(number))
+}
+
+// checkPrime asks for a whole number and says whether it is a prime number.
+//
+// label: ask for a number and say if it is prime
+// label: check whether a number is a prime number
+// label: is the number prime
+// label: prime number checker
+// input: 7
+// output: 7 is a prime number.
+func checkPrime() {
+	number := askNumber("Type a whole number: ")
+	if isPrime(number) {
+		fmt.Println(number, "is a prime number.")
+	} else {
+		fmt.Println(number, "is not a prime number.")
+	}
+}
+
+// countDown prints the whole numbers from a first number down to a last
+// number, one per line.
+//
+// label: count down from 10 to 1
+// label: print a countdown from 10 to 1
+// label: count down to 1
+// label: countdown
+// label: counting down
+// label: count backwards from 10 to 1
+// blank: 1
+// blank: 10
+// output: 10
+// output: 1
+func countDown() {
+	for number := 10; number >= 1; number-- {
+		fmt.Println(number)
+	}
+}
+
+// changeDue asks what something costs and how much was paid, and prints the
+// change.
+//
+// label: ask for the price and the money paid and print the change
+// label: work out the change at the shop
+// label: how much change do I get back
+// label: change from a purchase
+// label: shop till that gives change
+// input: 13
+// input: 20
+// output: Your change is 7
+func changeDue() {
+	price := askNumber("Price: ")
+	paid := askNumber("Money paid: ")
+	if paid < price {
+		fmt.Println("That is not enough money. You still owe", subtract(price, paid))
+		return
+	}
+	fmt.Println("Your change is", subtract(paid, price))
+}
+
+// gradeLetter asks for a test score and prints the letter grade.
+//
+// label: ask for a test score and print the letter grade
+// label: turn a score into a grade
+// label: what grade is my score
+// label: letter grade for a test
+// label: grade calculator for school
+// input: 85
+// output: Your grade is B
+func gradeLetter() {
+	score := askNumber("Score out of 100: ")
+	fmt.Println("Your grade is", letterGrade(score))
+}
+
+// checkLeapYear asks for a year and says whether it is a leap year.
+//
+// label: ask for a year and say if it is a leap year
+// label: check whether a year is a leap year
+// label: is it a leap year
+// label: leap year checker
+// input: 2024
+// output: 2024 is a leap year.
+func checkLeapYear() {
+	year := askNumber("Year: ")
+	if isLeapYear(year) {
+		fmt.Println(year, "is a leap year.")
+	} else {
+		fmt.Println(year, "is not a leap year.")
+	}
+}
+
+// sumUpTo adds the whole numbers from a first number up to a last number
+// and prints the total.
+//
+// label: sum of all the numbers from 1 to 100
+// label: total of all the numbers 1 to 100
+// label: add every number from 1 to 100
+// label: all the numbers from 1 to 100 added up
+// blank: 1
+// blank: 100
+// output: from 1 to 100
+// output: add up to 5050
+func sumUpTo() {
+	first, last := 1, 100
+	fmt.Println("The numbers from", first, "to", last, "add up to", sumBetween(first, last))
 }
 
 // sayText prints one line of text.
@@ -1474,6 +2334,193 @@ func sayTextNumber() {
 func sayAnswerTimes() {
 	sayTimes("Hello,"+" "+answer, 3)
 }
+
+// sayTextSum prints a text and the sum of two numbers from the request.
+// Its line calls add, a helper that gives back a result.
+//
+// piece: yes
+// label: print "Sum:" 2 plus 3
+// label: say "Sum:" and add 2 and 3
+// label: show "Sum:" 2 + 3
+// label: print "Sum:" the sum of 2 and 3
+// label: write "Sum:" and add 2 to 3
+// blank: "Sum:"
+// blank: 2 max 1000000
+// blank: 3 max 1000000
+// output: Sum:
+// output: 5
+func sayTextSum() {
+	fmt.Println("Sum:", add(2, 3))
+}
+
+// sayTextDifference prints a text and the first number of the request with
+// the second taken away.
+//
+// piece: yes
+// label: print "Left:" 10 minus 3
+// label: say "Left:" and subtract 3 from 10
+// label: show "Left:" 10 - 3
+// label: print "Left:" the difference between 10 and 3
+// label: say "Left:" 10 take away 3
+// blank: "Left:"
+// blank: 10 max 1000000
+// blank: 3 max 1000000
+// output: Left:
+// output: 7
+func sayTextDifference() {
+	fmt.Println("Left:", subtract(10, 3))
+}
+
+// sayTextProduct prints a text and two numbers of the request multiplied.
+//
+// piece: yes
+// label: print "Product:" 4 x 5
+// label: say "Product:" and multiply 4 by 5
+// label: show "Product:" the product of 4 and 5
+// label: print "Product:" 4 multiplied by 5
+// label: write "Product:" 4 times 5
+// blank: "Product:"
+// blank: 4
+// blank: 5
+// output: Product:
+// output: 20
+func sayTextProduct() {
+	fmt.Println("Product:", multiply(4, 5))
+}
+
+// sayTextQuotient prints a text and how many times the second number of the
+// request fits into the first.
+//
+// piece: yes
+// label: print "Each:" 20 divided by 4
+// label: say "Each:" and divide 20 by 4
+// label: show "Each:" 20 shared between 4
+// label: print "Each:" the quotient of 20 and 4
+// blank: "Each:"
+// blank: 20 max 1000000
+// blank: 4 min 1
+// output: Each:
+// output: 5
+func sayTextQuotient() {
+	fmt.Println("Each:", divide(20, 4))
+}
+
+// sayTextSquare prints a text and the square of a number from the request.
+//
+// piece: yes
+// label: print "Square:" 7 squared
+// label: say "Square:" and square 7
+// label: show "Square:" the square of 7
+// label: print "Square:" 7 multiplied by itself
+// blank: "Square:"
+// blank: 7
+// output: Square:
+// output: 49
+func sayTextSquare() {
+	fmt.Println("Square:", square(7))
+}
+
+// sayTextPower prints a text and one number of the request raised to the
+// power of another.
+//
+// piece: yes
+// label: print "Power:" 2 to the power of 10
+// label: say "Power:" 2 raised to the power 10
+// label: show "Power:" 2 to the power 10
+// label: print "Power:" and raise 2 to the power of 10
+// blank: "Power:"
+// blank: 2 max 10
+// blank: 10 max 10
+// output: Power:
+// output: 1024
+func sayTextPower() {
+	fmt.Println("Power:", power(2, 10))
+}
+
+// sayTextFactorial prints a text and the factorial of a number from the
+// request.
+//
+// piece: yes
+// label: print "Ways:" the factorial of 5
+// label: say "Ways:" 5 factorial
+// label: show "Ways:" and work out the factorial of 5
+// label: print "Ways:" factorial 5
+// blank: "Ways:"
+// blank: 5 max 20
+// output: Ways:
+// output: 120
+func sayTextFactorial() {
+	fmt.Println("Ways:", factorial(5))
+}
+
+// sayTextArea prints a text and the area of a rectangle whose sides are in
+// the request.
+//
+// piece: yes
+// label: print "Area:" of a 3 by 4 rectangle
+// label: say "Area:" and the area of a room 3 by 4
+// label: show "Area:" the area 3 by 4
+// label: print "Area:" for a rectangle 3 wide and 4 high
+// blank: "Area:"
+// blank: 3
+// blank: 4
+// output: Area:
+// output: 12
+func sayTextArea() {
+	fmt.Println("Area:", area(3, 4))
+}
+
+// sayTextLargest prints a text and the bigger of two numbers from the
+// request. The result is one of the two numbers, so it is not in an output
+// line: the test lines of largest check it.
+//
+// piece: yes
+// label: print "Biggest:" of 3 and 9
+// label: say "Biggest:" the larger of 3 and 9
+// label: show "Biggest:" the largest of 3 and 9
+// label: print "Biggest:" the maximum of 3 and 9
+// blank: "Biggest:"
+// blank: 3 max 1000000
+// blank: 9 max 1000000
+// output: Biggest:
+func sayTextLargest() {
+	fmt.Println("Biggest:", largest(3, 9))
+}
+
+// sayTextAverage prints a text and the average of three numbers from the
+// request.
+//
+// piece: yes
+// label: print "Average:" of 4 8 and 9
+// label: say "Average:" the average of 4 and 8 and 9
+// label: show "Average:" the mean of 4 8 9
+// label: print "Average:" and work out the average of 4 8 and 9
+// blank: "Average:"
+// blank: 4
+// blank: 8
+// blank: 9
+// output: Average:
+// output: 7
+func sayTextAverage() {
+	fmt.Println("Average:", average(4, 8, 9))
+}
+
+// sayTextPercent prints a text and a percentage of an amount. Both numbers
+// come from the request.
+//
+// piece: yes
+// label: print "Tip:" 20 percent of 50
+// label: say "Tip:" and work out 20 percent of 50
+// label: show "Tip:" 20 % of 50
+// label: print "Tip:" 20 per cent of 50
+// blank: "Tip:"
+// blank: 20 max 100
+// blank: 50 max 1000000
+// output: Tip:
+// output: 10
+func sayTextPercent() {
+	fmt.Println("Tip:", percentOf(20, 50))
+}
 `;
 
 const SAMPLE_FAMILIES = String.raw`# Word families: the words on one line count as the same word.
@@ -1506,6 +2553,151 @@ multiply times multiplication
 # even numbers, so it stays on its own.
 evening
 `;
+
+// The templates of TEMPLATES.md. Each adds one example to the page, with the
+// helper it needs.
+const TEMPLATES = [
+  { title: "A function that prints", go: String.raw`// sayGoodbye prints a goodbye.
+//
+// label: say goodbye
+// label: print a goodbye message
+// label: wave the user off
+// label: farewell
+// output: Goodbye!
+func sayGoodbye() {
+	fmt.Println("Goodbye!")
+}
+` },
+  { title: "A helper with test lines", go: String.raw`// double returns twice a whole number.
+//
+// test: double(4) = 8
+// test: double(0) = 0
+// test: double(-3) = -6
+func double(n int) int {
+	return 2 * n
+}
+` },
+  { title: "A function that asks and answers", go: String.raw`// double returns twice a whole number.
+//
+// test: double(4) = 8
+// test: double(0) = 0
+// test: double(-3) = -6
+func double(n int) int {
+	return 2 * n
+}
+
+// doubleNumber asks for a whole number and prints twice that number.
+//
+// label: ask for a number and print twice as much
+// label: double a number
+// label: make a number twice as big
+// label: doubling calculator
+// input: 21
+// output: Twice 21 is 42
+func doubleNumber() {
+	number := askNumber("Type a whole number: ")
+	fmt.Println("Twice", number, "is", double(number))
+}
+` },
+  { title: "A function with a blank", go: String.raw`// printDashes prints a line of dashes.
+//
+// label: print a line of 20 dashes
+// label: draw a row of 20 dashes
+// label: make a divider 20 dashes wide
+// blank: 20 min 1 max 60
+// output: --------------------
+func printDashes() {
+	fmt.Println(strings.Repeat("-", 20))
+}
+` },
+  { title: "A piece", go: String.raw`// sayTextLoud prints a text in capital letters.
+//
+// piece: yes
+// label: shout "Hello"
+// label: print "Hello" in capital letters
+// label: say "Hello" loudly
+// blank: "Hello"
+// output: HELLO
+func sayTextLoud() {
+	fmt.Println(strings.ToUpper("Hello"))
+}
+` },
+  { title: "A piece with a number", go: String.raw`// sayUnderlined prints a text with a line of dashes under it.
+func sayUnderlined(text string, width int) {
+	fmt.Println(text)
+	fmt.Println(strings.Repeat("-", width))
+}
+
+// sayTextUnderlined prints a text with a line of dashes under it. The text
+// and the number of dashes come from the request.
+//
+// piece: yes
+// label: underline "Hello" with 5 dashes
+// label: print "Hello" with a line of 5 dashes
+// label: say "Hello" and put 5 dashes under it
+// blank: "Hello"
+// blank: 5 min 1 max 60
+// output: Hello
+// output: -----
+func sayTextUnderlined() {
+	sayUnderlined("Hello", 5)
+}
+` },
+  { title: "A piece that prints a result", go: String.raw`// double returns twice a whole number.
+//
+// test: double(4) = 8
+// test: double(0) = 0
+// test: double(-3) = -6
+func double(n int) int {
+	return 2 * n
+}
+
+// sayTextDouble prints a text and twice a number from the request.
+//
+// piece: yes
+// label: print "Twice:" 4 doubled
+// label: say "Twice:" and double 4
+// label: show "Twice:" the double of 4
+// blank: "Twice:"
+// blank: 4
+// output: Twice:
+// output: 8
+func sayTextDouble() {
+	fmt.Println("Twice:", double(4))
+}
+` },
+  { title: "Pieces that use a typed number", go: String.raw`// typedNumber holds the last whole number the user typed when a piece
+// asked for one.
+var typedNumber int
+
+// askNumberText asks a question until the user types a whole number, and
+// remembers it.
+//
+// piece: yes
+// label: ask for the number "How many?"
+// label: ask for a whole number with "How many?"
+// label: read a number after asking "How many?"
+// blank: "How many?"
+// input: 6
+// output: How many?
+func askNumberText() {
+	typedNumber = askNumber("How many?" + " ")
+}
+
+// sayNumberSquared prints a text and the square of the number the user
+// typed.
+//
+// piece: yes
+// label: say "Squared:" with the number squared
+// label: print "Squared:" and the typed number squared
+// label: show "Squared:" the square of the typed number
+// blank: "Squared:"
+// output: Squared:
+func sayNumberSquared() {
+	fmt.Println("Squared:", square(typedNumber))
+}
+` },
+];
 
 const NEW_FUNCTION = `// newFunction says what it does in one sentence.
 func newFunction() {
@@ -1578,17 +2770,18 @@ function lookUp() {
   const pieces = state.pieceTable;
   $('famResult').replaceChildren(...ws.map(w => {
     const p = el('p', 'mt-1');
-    // To the pieces every number is the same word.
-    const pieceWord = wholeNumber(w) !== null ? ANY_NUMBER : w;
-    const ofFunctions = table.index.has(w), ofPieces = !!pieces && pieces.index.has(pieceWord);
+    // The pieces count the numbers next to a text. They do not see which numbers they are.
+    const isNumber = wholeNumber(w) !== null;
+    const ofFunctions = table.index.has(w), ofPieces = !!pieces && pieces.index.has(isNumber ? howMany(1) : w);
     if (!ofFunctions && !ofPieces) {
       p.append(el('span', 'code', w), ' is not a word the model knows.');
+      if (pieces && SPELLED.has(w)) p.append(` Next to a text in quotes it is read as the number ${SPELLED.get(w)}.`);
       return p;
     }
-    const from = ofFunctions ? table : pieces, id = from.index.get(ofFunctions ? w : pieceWord);
-    if (from.vocab[id] === ANY_NUMBER && !ofFunctions) {
-      p.append(el('span', 'code', w), ' is a number. To the pieces every number is the same word.');
+    if (isNumber && !ofFunctions) {
+      p.append(el('span', 'code', w), ' is a number. The pieces see how many numbers stand next to a text, not which numbers they are. The functions do not vote on numbers.');
     } else {
+      const from = ofFunctions ? table : pieces, id = from.index.get(w);
       const others = [...from.index].filter(([spelling, i]) => i === id && spelling !== from.vocab[id]).map(([spelling]) => spelling).sort();
       p.append(el('span', 'code', w), ' is in the family ', el('strong', 'code font-semibold text-slate-900', from.vocab[id]),
         others.length ? ', with ' : '.', el('span', 'code text-slate-600', others.join(' ')));
@@ -1741,7 +2934,7 @@ function renderEditor() {
 
   if (state.selected === 'helpers') {
     editor.replaceChildren(
-      heading('Base helpers', 'Code the functions share, such as reading a line from the keyboard. A helper is added to a program only when a chosen function uses it. Helpers have no labels.'),
+      heading('Base helpers', 'Code the functions share, such as reading a line from the keyboard or working out an area. A helper is added to a program only when a chosen function uses it. Helpers have no labels. A helper that gives back a result can have test lines in its comment, such as // test: area(3, 4) = 12. They become a test in the test program of every program that uses the helper.'),
       codeBox(state.helpers, 'Base helpers code', value => { state.helpers = value; changed(); }),
       el('p', 'mt-1 text-xs text-slate-500', 'Tab indents. Press Esc, then Tab, to leave the box.'));
     return;
@@ -1787,6 +2980,37 @@ $('addBtn').onclick = () => {
   changed();
   renderEditor();
   $('editor').querySelector('input').focus();
+};
+
+// A template adds its example and, when the helper it needs is not there
+// yet, that helper too.
+TEMPLATES.forEach((t, i) => {
+  const option = el('option', '', t.title);
+  option.value = String(i);
+  $('templateSelect').append(option);
+});
+$('templateSelect').onchange = () => {
+  const t = TEMPLATES[$('templateSelect').value];
+  $('templateSelect').value = '';
+  if (!t) return;
+  const parsed = parseFile(t.go);
+  const taken = new Set([...parseDecls(state.helpers).decls.flatMap(d => d.names), ...state.plan.names]);
+  const clash = parsed.examples.map(ex => inspect(ex.code).name).find(name => taken.has(name));
+  if (clash) return say(`There is already a declaration named ${clash}. Rename or delete it, then add the template again.`, true);
+  const helpers = parseDecls(parsed.helpers).decls.filter(d => !d.names.some(name => taken.has(name)));
+  if (!helpers.length && !parsed.examples.length) return say(`The helper of this template is already in the base helpers.`, true);
+  if (helpers.length) state.helpers = [state.helpers.trim(), ...helpers.map(d => [...d.doc, ...d.body].join('\n'))].filter(Boolean).join('\n\n');
+  // A function goes in front of the pieces, a piece at the end.
+  state.selected = 'helpers';
+  for (const ex of parsed.examples) {
+    const firstPiece = state.examples.findIndex(other => other.piece);
+    state.selected = ex.piece || firstPiece < 0 ? state.examples.length : firstPiece;
+    state.examples.splice(state.selected, 0, ex);
+  }
+  changed();
+  renderEditor();
+  const added = [...helpers.flatMap(d => d.names), ...parsed.examples.map(ex => inspect(ex.code).name)];
+  say(`Added ${added.join(' and ')} from the template "${t.title}". Change the name, the labels and the code to make it yours.`);
 };
 
 $('deleteBtn').onclick = () => {
@@ -1895,22 +3119,34 @@ $('tryForm').onsubmit = e => {
     if (blanks) note.append(el('span', 'code block text-[13px] text-teal-800', blanks));
     return note;
   });
-  const text = written.text;
-  const pre = el('pre', 'code mt-3 max-h-[32rem] overflow-auto rounded border border-slate-300 bg-white p-3 text-[13px] leading-6', text);
-  pre.tabIndex = 0;
-  pre.setAttribute('aria-label', 'The program');
-  const copy = el('button', 'rounded border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-100', 'Copy the program');
-  copy.type = 'button';
-  copy.onclick = async () => {
-    try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; }
-    catch { copy.textContent = 'Select the text and copy it'; }
+  // A box with one file, a button to copy it and a link to save it.
+  const fileBox = (text, fileName, what, height) => {
+    const pre = el('pre', `code mt-3 ${height} overflow-auto rounded border border-slate-300 bg-white p-3 text-[13px] leading-6`, text);
+    pre.tabIndex = 0;
+    pre.setAttribute('aria-label', what[0].toUpperCase() + what.slice(1));
+    const copy = el('button', 'rounded border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-100', 'Copy ' + what);
+    copy.type = 'button';
+    copy.onclick = async () => {
+      try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; }
+      catch { copy.textContent = 'Select the text and copy it'; }
+    };
+    const save = el('a', 'rounded border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-100', 'Download ' + fileName);
+    save.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+    save.download = fileName;
+    const actions = el('div', 'mt-2 flex flex-wrap gap-2');
+    actions.append(copy, save);
+    return [pre, actions];
   };
-  const save = el('a', 'rounded border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-100', 'Download main.go');
-  save.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
-  save.download = 'main.go';
-  const actions = el('div', 'mt-2 flex flex-wrap gap-2');
-  actions.append(copy, save);
-  result.replaceChildren(...notes, pre, actions, el('p', 'mt-2 text-xs text-slate-500', 'This page cannot compile Go. Training does that, and runs each function\'s check.'));
+  const tests = el('p', 'mt-1 text-slate-700', 'It has ');
+  written.tests.forEach((name, i) => tests.append(i ? (i === written.tests.length - 1 ? ' and ' : ', ') : '', el('span', 'code', name)));
+  tests.append(written.tests.length > 1
+    ? '. TestProgram runs the program and looks for the output lines of the examples. The others check the helpers the program uses, with their test lines.'
+    : '. It runs the program and looks for the output lines of the examples.');
+  const how = el('p', 'mt-2 text-xs text-slate-500');
+  how.append('This page cannot compile Go. To run the tests, save both files in an empty folder, run ', el('span', 'code', 'go mod init generated'), ' there once, then ', el('span', 'code', 'go test'), '. ',
+    el('span', 'code', 'run.sh build'), ' with the same request does all of that for you.');
+  result.replaceChildren(...notes, ...fileBox(written.text, 'main.go', 'the program', 'max-h-[32rem]'),
+    el('h3', 'mt-6 font-semibold', 'Its test program'), tests, ...fileBox(written.test, 'main_test.go', 'the test program', 'max-h-80'), how);
 };
 
 $('checkBtn').onclick = () => {
@@ -1939,6 +3175,10 @@ $('checkBtn').onclick = () => {
 };
 
 window.addEventListener('beforeunload', e => { if (state.dirty) e.preventDefault(); });
+
+// On a narrow screen the code samples of the guide scroll sideways. The keyboard
+// must be able to reach them to scroll.
+document.querySelectorAll('article pre').forEach(pre => { pre.tabIndex = 0; });
 
 setData(parseFile(SAMPLE), 'functions.go');
 </script>

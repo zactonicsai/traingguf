@@ -23,7 +23,7 @@ fi
 go_ok || { echo "Go 1.21 or later is needed. Install it from https://go.dev/dl/ and run setup again."; exit 1; }
 echo "OK: $(go version)"
 
-echo "Building and testing (this compiles and runs the example programs)..."
+echo "Building and testing (this compiles and runs the example programs and their tests; the first time it can take a minute or two)..."
 go vet .
 go test -count=1 .
 go build -o codegen .

@@ -22,7 +22,7 @@ goto fail
 
 :build
 go version
-echo Building and testing (this compiles and runs the example programs)...
+echo Building and testing: this compiles and runs the example programs and their tests. The first time it can take a minute or two...
 go vet .
 if errorlevel 1 goto fail
 go test -count=1 .

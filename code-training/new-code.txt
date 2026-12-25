@@ -73,6 +73,72 @@ sayTextNumber "Milk:" 2, sayTextNumber "Bread:" 1	print "Milk:" 2, "Bread:" 1
 sayTextTimes "Shh" 3	write "Shh" 3 times over
 sayText "Thanks for playing"	display the message "Thanks for playing"
 
+# 38 requests for the 11 pieces that work something out, written before those
+# pieces had labels.
+sayTextSum "Total:" 12 30	print "Total:" 12 plus 30
+sayTextSum "Sum:" 7 8	say "Sum:" and add 7 and 8
+sayTextSum "Apples:" 4 9	show "Apples:" 4 + 9
+sayTextDifference "Left:" 20 6	print "Left:" 20 minus 6
+sayTextDifference "Change:" 50 35	say "Change:" and subtract 35 from 50
+sayTextDifference "Gap:" 9 4	show "Gap:" the difference between 9 and 4
+sayTextProduct "Seats:" 6 8	print "Seats:" 6 times 8
+sayTextProduct "Cost:" 3 25	say "Cost:" and multiply 3 by 25
+sayTextProduct "Product:" 7 7	show "Product:" the product of 7 and 7
+sayTextQuotient "Each:" 24 6	print "Each:" 24 divided by 6
+sayTextQuotient "Per row:" 30 5	say "Per row:" and divide 30 by 5
+sayTextQuotient "Share:" 18 3	show "Share:" 18 shared between 3
+sayTextSquare "Square:" 9	print "Square:" 9 squared
+sayTextSquare "Tiles:" 12	say "Tiles:" and the square of 12
+sayTextSquare "Answer:" 5	show "Answer:" and square 5
+sayTextPower "Result:" 2 8	print "Result:" 2 to the power of 8
+sayTextPower "Big:" 3 4	say "Big:" 3 raised to the power 4
+sayTextPower "Bytes:" 2 10	show "Bytes:" and the power 2 to 10
+sayTextFactorial "Ways:" 6	print "Ways:" the factorial of 6
+sayTextFactorial "Orders:" 4	say "Orders:" 4 factorial
+sayTextFactorial "Answer:" 10	show "Answer:" and work out the factorial of 10
+sayTextArea "Area:" 5 6	print "Area:" of a 5 by 6 rectangle
+sayTextArea "Floor:" 4 3	say "Floor:" and the area of a room 4 by 3
+sayTextArea "Garden:" 10 12	show "Garden:" the area 10 by 12
+sayTextLargest "Biggest:" 14 9	print "Biggest:" of 14 and 9
+sayTextLargest "Winner:" 3 7	say "Winner:" the larger of 3 and 7
+sayTextLargest "Top score:" 88 92	show "Top score:" the largest of 88 and 92
+sayTextAverage "Average:" 4 8 9	print "Average:" of 4, 8 and 9
+sayTextAverage "Mean score:" 70 80 90	say "Mean score:" the average of 70, 80 and 90
+sayTextAverage "Typical:" 2 4 6	show "Typical:" the mean of 2 4 6
+sayTextPercent "Tip:" 15 40	print "Tip:" 15 percent of 40
+sayTextPercent "Off:" 20 50	say "Off:" and work out 20 percent of 50
+sayTextPercent "Tax:" 8 200	show "Tax:" 8 % of 200
+sayText "Shopping list", sayTextSum "Items:" 3 4	say "Shopping list" then print "Items:" 3 plus 4
+askText "Name?", sayAnswer "Hello,", sayTextProduct "Legs:" 4 2	ask "Name?" then say "Hello," with the answer then print "Legs:" 4 times 2
+sayTextArea "Room:" 3 4, sayTextTimes "Done" 2	print "Room:" the area 3 by 4 and say "Done" 2 times
+sayTextSum "A:" 1 2, sayTextSum "B:" 3 4	print "A:" 1 plus 2 and "B:" 3 plus 4
+sayTextNumber "Year:" 2026, sayTextSquare "Square:" 4	print "Year:" 2026 then show "Square:" 4 squared
+
+# 22 more, written at the same time and scored once, after the labels were
+# final. Nothing was changed for them.
+sayTextSum "Bill:" 15 27	print "Bill:" 15 plus 27
+sayTextSum "Players:" 6 5	show "Players:" the sum of 6 and 5
+sayTextDifference "Remaining:" 100 45	print "Remaining:" 100 minus 45
+sayTextDifference "Short by:" 30 12	say "Short by:" 30 take away 12
+sayTextProduct "Eggs:" 12 3	print "Eggs:" 12 x 3
+sayTextProduct "Tiles:" 8 9	show "Tiles:" 8 multiplied by 9
+sayTextQuotient "Teams:" 28 4	print "Teams:" 28 divided by 4
+sayTextQuotient "Slices each:" 16 8	say "Slices each:" and divide 16 by 8
+sayTextSquare "Squares:" 8	print "Squares:" the square of 8
+sayTextSquare "Board:" 11	say "Board:" 11 squared
+sayTextPower "Cubed:" 4 3	print "Cubed:" 4 to the power of 3
+sayTextPower "Grows to:" 2 6	say "Grows to:" 2 raised to the power 6
+sayTextFactorial "Line-ups:" 7	print "Line-ups:" the factorial of 7
+sayTextFactorial "Seating:" 3	show "Seating:" 3 factorial
+sayTextArea "Wall:" 8 3	print "Wall:" the area of a wall 8 by 3
+sayTextArea "Field:" 50 30	say "Field:" of a 50 by 30 rectangle
+sayTextLargest "Best:" 41 57	print "Best:" the largest of 41 and 57
+sayTextLargest "Taller:" 150 162	say "Taller:" the larger of 150 and 162
+sayTextAverage "Class mean:" 60 75 90	print "Class mean:" the average of 60 75 and 90
+sayTextAverage "Middle:" 3 6 9	show "Middle:" the mean of 3 and 6 and 9
+sayTextPercent "Discount:" 25 80	print "Discount:" 25 percent of 80
+sayTextPercent "Sales tax:" 6 150	say "Sales tax:" and work out 6 percent of 150
+
 # This one is not written as new code yet. "text" is a word that only the
 # stored functions know, so the request goes to the chooser. The README shows
 # how one more label teaches it: see "Teach it a new line".

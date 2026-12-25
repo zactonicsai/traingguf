@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
-# ./run.sh                             chat: describe a program, see it, run it
-# ./run.sh "request" ["request" ...]   write one program, save it as generated/main.go, run it
+# ./run.sh                             chat: describe a program, see it, test it, run it
+# ./run.sh "request" ["request" ...]   write one program and its test program, save both in
+#                                      the generated folder, run the tests, run the program
+# ./run.sh build "request" [...]       the same, but stop after the tests (nothing is typed in)
 # ./run.sh write "request" [...]       only print the program:  ./run.sh write "say hello" > hello.go
+# ./run.sh tests "request" [...]       only print its test program
 # ./run.sh words [word ...]            list the word families the model knows, or look words up
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -12,6 +15,6 @@ go build -o codegen .
 
 case "${1:-}" in
   "")    ./codegen chat ;;
-  write|words) ./codegen "$@" ;;
+  write|tests|build|words) ./codegen "$@" ;;
   *)     ./codegen run "$@" ;;
 esac

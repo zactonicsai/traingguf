@@ -20,7 +20,9 @@ package main
 //
 // The pieces for writing new code, and the small vote that chooses among
 // them, are stored as plain entries next to the rest. Ollama does not use
-// them: new code is written by this program.
+// them: new code is written by this program. The same goes for what the
+// test programs are made of: the input and output lines of every example
+// and the test lines of the helper functions.
 
 import (
 	"bytes"
@@ -217,6 +219,29 @@ func encode(m *matcher, c *code) []byte {
 	w.kv("codegen.declarations", c.decls)
 	w.kv("codegen.blanks", blanks)
 	w.kv("codegen.blank_cues", cues)
+	// For the test programs: what is typed into each example and what it
+	// must print, one line each, and each helper's name and test lines.
+	typed, printed := make([]string, len(names)), make([]string, len(names))
+	for i, ex := range c.examples {
+		for _, line := range ex.input {
+			typed[i] += line + "\n"
+		}
+		for _, line := range ex.output {
+			printed[i] += line + "\n"
+		}
+	}
+	tests := make([]string, len(c.decls))
+	for d := range c.decls {
+		if d < len(c.checks) && len(c.checks[d]) > 0 {
+			tests[d] = c.names[d] + "\n"
+			for _, k := range c.checks[d] {
+				tests[d] += k.call + "\t" + k.want + "\n"
+			}
+		}
+	}
+	w.kv("codegen.inputs", typed)
+	w.kv("codegen.outputs", printed)
+	w.kv("codegen.tests", tests)
 	w.kv("codegen.function_count", uint32(nc))
 	w.kv("codegen.word_count", uint32(nv))
 	w.kv("codegen.spelling_family", familyOf)
@@ -453,8 +478,40 @@ func readModel(path string) (*matcher, *code, error) {
 	}
 
 	c := &code{decls: decls, funcs: funcs}
+	typed, _ := meta["codegen.inputs"].([]string)
+	printed, _ := meta["codegen.outputs"].([]string)
+	tests, _ := meta["codegen.tests"].([]string)
+	if c.noTests = typed == nil || printed == nil || tests == nil; !c.noTests {
+		if len(typed) != len(names) || len(printed) != len(names) || len(tests) != len(decls) {
+			return nil, nil, wrong
+		}
+		c.names, c.checks = make([]string, len(decls)), make([][]check, len(decls))
+		for d, text := range tests {
+			lines := strings.Split(strings.TrimSuffix(text, "\n"), "\n")
+			if text == "" {
+				continue
+			}
+			c.names[d] = lines[0]
+			for _, line := range lines[1:] {
+				call, want, ok := strings.Cut(line, "\t")
+				if !ok {
+					return nil, nil, wrong
+				}
+				c.checks[d] = append(c.checks[d], check{call, want})
+			}
+		}
+	}
+	lines := func(text string) []string {
+		if text == "" {
+			return nil
+		}
+		return strings.Split(strings.TrimSuffix(text, "\n"), "\n")
+	}
 	for i, name := range names {
 		ex := example{name: name, piece: i >= funcs}
+		if !c.noTests {
+			ex.input, ex.output = lines(typed[i]), lines(printed[i])
+		}
 		for j, field := range strings.Fields(parts[i]) {
 			d, err := strconv.Atoi(field)
 			if err != nil || d < 0 || d >= len(decls) {

@@ -20,6 +20,7 @@ import (
 	"fmt"
 	"os"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -72,25 +73,60 @@ func labelWords(label string) []string {
 	return voteWords(rest)
 }
 
-// anyNumber is how every number looks to the vote among the pieces. To that
-// vote "3 times" and "50 times" are the same words, so a label with one
-// number in it teaches the piece for all numbers.
-const anyNumber = "0"
-
-// pieceWords returns the words of a label that vote among the pieces: the
-// voting words outside the quotes, with every number written as anyNumber.
-func pieceWords(label string) []string {
-	return numbersAsOne(labelWords(label))
+// functionWords returns the words of a label that vote among the functions:
+// the voting words outside the quotes, without the numbers. A number in a
+// label shows where a request will carry its own, so it is no sign of what
+// is asked for: "count from 1 to 10" must not make every request with a 10
+// in it look like counting.
+func functionWords(label string) []string {
+	var out []string
+	for _, w := range labelWords(label) {
+		if _, isNumber := wholeNumber(w); !isNumber {
+			out = append(out, w)
+		}
+	}
+	return out
 }
 
-// numbersAsOne returns the words with every number written as anyNumber.
-func numbersAsOne(ws []string) []string {
-	out := make([]string, len(ws))
-	for i, w := range ws {
+// howMany is the word that stands for the numbers next to a text in the
+// vote among the pieces. That vote does not see which numbers they are. It
+// sees how many there are: "3 times" and "50 times" are the same words, and
+// "2 plus 3" has two numbers where "3 times" has one. So a label with the
+// piece's own numbers in it teaches the piece for all numbers, and a piece
+// that takes two numbers is not taken for one that takes one.
+func howMany(count int) string {
+	return "#" + strconv.Itoa(count)
+}
+
+// isHowMany reports whether a word of the vote among the pieces is one made
+// by howMany, and for how many numbers.
+func isHowMany(word string) (int, bool) {
+	if !strings.HasPrefix(word, "#") {
+		return 0, false
+	}
+	return wholeNumber(word[1:])
+}
+
+// pieceWords returns the words of a label that vote among the pieces: the
+// voting words outside the quotes, with the numbers counted.
+func pieceWords(label string) []string {
+	return countNumbers(labelWords(label))
+}
+
+// countNumbers returns the words without the numbers, and at the end the
+// word that says how many numbers there were.
+func countNumbers(ws []string) []string {
+	out := make([]string, 0, len(ws)+1)
+	count := 0
+	for _, w := range ws {
 		if _, isNumber := wholeNumber(w); isNumber {
-			w = anyNumber
+			count++
+		} else {
+			out = append(out, w)
 		}
-		out[i] = w
+	}
+	if count > 0 {
+		out = append(out, howMany(count))
 	}
 	return out
 }
@@ -104,6 +140,14 @@ func numbersIn(ws []string) []string {
 		}
 	}
 	return out
+}
+
+// numbersNextToText says in words what a howMany word stands for.
+func numbersNextToText(count int) string {
+	if count == 1 {
+		return "one number next to a text"
+	}
+	return strconv.Itoa(count) + " numbers next to a text"
 }
 
 // forms returns the regular -s, -ed and -ing spellings of a word, by the
@@ -316,8 +360,8 @@ func runWords(modelPath string, ask []string) error {
 						also = append(also, spelling)
 					}
 				}
-				if name == anyNumber {
-					also = []string{"(stands for any number)"}
+				if count, counts := isHowMany(name); counts {
+					also = []string{"(stands for " + numbersNextToText(count) + ")"}
 				}
 				fmt.Printf("%-14s %s\n", name, strings.Join(also, " "))
 			}
@@ -342,9 +386,10 @@ func runWords(modelPath string, ask []string) error {
 		for _, w := range words(text) {
 			id, ofFunctions := m.index[w]
 			pid, ofPieces := 0, false
+			_, isNumber := wholeNumber(w)
 			if v := c.pieceVote; v != nil {
-				if _, isNumber := wholeNumber(w); isNumber {
-					pid, ofPieces = v.index[anyNumber] // to the pieces every number is the same word
+				if isNumber {
+					_, ofPieces = v.index[howMany(1)] // the pieces count the numbers next to a text
 				} else {
 					pid, ofPieces = v.index[w]
 				}
@@ -352,6 +397,8 @@ func runWords(modelPath string, ask []string) error {
 			switch {
 			case ofFunctions:
 				show(id)
+			case ofPieces && isNumber:
+				fmt.Printf("%-14s (a number: the pieces see how many numbers stand next to a text, not which)\n", w)
 			case ofPieces:
 				v := c.pieceVote
 				var also []string
@@ -360,12 +407,12 @@ func runWords(modelPath string, ask []string) error {
 						also = append(also, spelling)
 					}
 				}
-				if v.vocab[pid] == anyNumber {
-					also = []string{"(stands for any number)"}
-				}
 				fmt.Printf("%-14s %s\n", v.vocab[pid], strings.Join(also, " "))
 			default:
 				fmt.Printf("%-14s (not a word the model knows)\n", w)
+				if digits, ok := spelled[w]; ok && c.pieceVote != nil {
+					fmt.Printf("%-14s next to a text in quotes it is read as the number %s\n", "", digits)
+				}
 				continue
 			}
 			if c.pieceVote != nil {
@@ -376,6 +423,9 @@ func runWords(modelPath string, ask []string) error {
 					users = "the pieces"
 				}
 				fmt.Printf("%-14s used by: %s\n", "", users)
+				if digits, ok := spelled[w]; ok {
+					fmt.Printf("%-14s next to a text in quotes it is read as the number %s\n", "", digits)
+				}
 			}
 		}
 	}

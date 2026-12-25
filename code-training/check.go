@@ -7,6 +7,11 @@ package main
 // text, so a filled-in program is not a leap of faith. The pieces are also
 // run together in one main, each of them twice, because that is how the
 // writer uses them.
+//
+// Two more things are proved here for the test programs (tests.go). Every
+// helper function with "test:" lines is run against them. And the output
+// lines that carry over to a filled-in program are looked for in what the
+// example prints with its blanks at both ends of their range.
 
 import (
 	"context"
@@ -18,6 +23,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"runtime"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -60,8 +66,8 @@ func (c *code) verify(log io.Writer) error {
 	// All the pieces in one main, twice over, with awkward text.
 	together := try{ex: -1, name: "p00_piecesTogether"}
 	var typed []string
+	var steps []step
 	if c.funcs < len(c.examples) {
-		var steps []step
 		for round := 0; round < 2; round++ {
 			for e := c.funcs; e < len(c.examples); e++ {
 				steps = append(steps, step{e, c.examples[e].edgeValues()[round]})
@@ -70,6 +76,13 @@ func (c *code) verify(log io.Writer) error {
 		}
 		tries = append(tries, together)
 		files[filepath.Join(together.name, "main.go")] = c.write(steps)
+	}
+	// The helper functions that have test lines, with their tests.
+	const helpers = "helpers"
+	var testLine map[int]string
+	if len(c.tested()) > 0 {
+		program, tests, lineOf := c.helperProgram()
+		files[filepath.Join(helpers, "main.go")], files[filepath.Join(helpers, "main_test.go")], testLine = program, tests, lineOf
 	}
 	bin := filepath.Join(dir, "bin")
 	if err := os.Mkdir(bin, 0o755); err != nil {
@@ -91,11 +104,43 @@ func (c *code) verify(log io.Writer) error {
 		cmd.Dir = dir
 		cmd.Env = append(os.Environ(), "GOFLAGS=", "GOWORK=off")
 		if out, err := cmd.CombinedOutput(); err != nil {
+			if found := helperLine.FindStringSubmatch(string(out)); found != nil {
+				n, _ := strconv.Atoi(found[1])
+				return fmt.Errorf("a test line does not fit its function:\n  %s: %s\nA test line is a call of the function and the result it must give, such as area(3, 4) = 12", testLine[n], strings.TrimSpace(found[2]))
+			}
 			hint := ""
 			if strings.Contains(string(out), together.name) {
 				hint = "\nThe pieces must work together in one main, each of them twice. A piece that makes a variable with := cannot run twice; set a variable declared outside it with = instead."
 			}
 			return fmt.Errorf("a program does not compile:\n%s%s\nTo see the line in the examples file, run: go vet ./examples", readable(string(out)), hint)
+		}
+	}
+
+	// The test lines of the helper functions.
+	if tested := c.tested(); len(tested) > 0 {
+		count := 0
+		for _, d := range tested {
+			count += len(c.checks[d])
+		}
+		fmt.Fprintf(log, "checking %d test lines of %d helper functions: running them...\n", count, len(tested))
+		ctx, cancel := context.WithTimeout(context.Background(), 12*checkTimeout)
+		cmd := exec.CommandContext(ctx, "go", "test", "-count=1", "./"+helpers)
+		cmd.Dir = dir
+		cmd.Env = append(os.Environ(), "GOFLAGS=", "GOWORK=off")
+		out, err := cmd.CombinedOutput()
+		timedOut := ctx.Err() != nil
+		cancel()
+		switch failed := failedCheck.FindAllStringSubmatch(string(out), -1); {
+		case timedOut:
+			return fmt.Errorf("the test lines of the helper functions were still running after %v; check for a loop that never ends", 12*checkTimeout)
+		case len(failed) > 0:
+			var lines []string
+			for _, f := range failed {
+				lines = append(lines, "  "+f[1])
+			}
+			return fmt.Errorf("a helper function does not give the result its test line says:\n%s\nFix the function, or the test line, in the examples file", strings.Join(lines, "\n"))
+		case err != nil:
+			return fmt.Errorf("the test lines of the helper functions could not be run (%v):\n%s", err, tail(string(out)))
 		}
 	}
 
@@ -130,7 +175,24 @@ func (c *code) verify(log io.Writer) error {
 		case err != nil:
 			return fmt.Errorf("%s stopped with an error (%v). It printed:\n%s", who, err, tail(printed))
 		case t.values != nil || t.ex < 0:
-			continue // the output lines describe the example as written
+			// The output lines describe the example as written. With other
+			// values, the lines that carry over must still be printed: a test
+			// program will look for them.
+			var want []string
+			if t.ex < 0 {
+				_, want = c.script(steps)
+			} else {
+				want = c.expected(t.ex, t.values)
+			}
+			rest := printed
+			for _, line := range want {
+				at := strings.Index(rest, line)
+				if at < 0 {
+					return fmt.Errorf("%s should print %q, but it printed:\n%s\nAn output line that shows a blank's own value, and no other number, is used for every value a request can put into the blank. Make it true for these values too: change the line (the first or the last line the function prints works well), narrow the min and max of the blank, or take the line out", who, line, tail(printed))
+				}
+				rest = rest[at+len(line):]
+			}
+			continue
 		}
 		typed, rest := "with nothing typed in", printed
 		if len(ex.input) > 0 {
@@ -152,6 +214,8 @@ func (c *code) verify(log io.Writer) error {
 }
 
 var (
+	helperLine  = regexp.MustCompile(`(?m)^(?:vet: )?(?:\./)?helpers[/\\]main_test\.go:(\d+):(?:\d+:)?(.*)$`)
+	failedCheck = regexp.MustCompile(`(?m)^\s+main_test\.go:\d+: (.*)$`)
 	packageLine = regexp.MustCompile(`(?m)^# .*\n`)
 	programPath = regexp.MustCompile(`(?:\./)?p\d+_(\w+)(-\w+)?[/\\]main\.go:(\d+):(?:\d+:)?`)
 )

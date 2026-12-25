@@ -127,7 +127,7 @@
 <!-- ============================ Welcome ============================ -->
 <main id="welcome" class="mx-auto flex min-h-screen max-w-xl flex-col px-5 pb-10 pt-4">
   <div class="flex justify-end">
-    <a class="btn px-3" href="#13" data-github>
+    <a class="btn px-3" href="#14" data-github>
       <img class="github-mark" src="https://cdn.jsdelivr.net/npm/@primer/octicons@19/build/svg/mark-github-16.svg" alt="" width="18" height="18" onerror="this.remove()">
       <span>GitHub</span>
     </a>
@@ -143,11 +143,11 @@
     <li>Teach a model to write small programs from your example functions</li>
     <li>The math behind it, one small step at a time</li>
     <li>How to label, test and tune your own examples</li>
-    <li>Five upgrades, from word families to writing new code</li>
+    <li>Nine upgrades, from word families to a test for every program</li>
     <li>How your model differs from the big ones, such as Claude and Gemini</li>
     <li>Running it locally, then a quiz and a certificate at 75%</li>
   </ul>
-  <p class="mt-3 text-soft">About 45 minutes. It reads well on a phone.</p>
+  <p class="mt-3 text-soft">About 50 minutes. It reads well on a phone.</p>
 
   <h2 class="mt-8 text-lg font-bold">Choose your look</h2>
   <div data-widget="theme" class="mt-2"></div>
@@ -165,7 +165,7 @@
       <button type="button" class="btn px-3" data-pop="contents">Contents</button>
       <h1 class="sr-only sm:not-sr-only sm:ml-1 sm:min-w-0 sm:flex-1 sm:truncate sm:font-bold">Tiny models tutorial</h1>
       <span class="flex-1 sm:hidden"></span>
-      <a class="btn px-3" href="#13" data-github>
+      <a class="btn px-3" href="#14" data-github>
         <img class="github-mark" src="https://cdn.jsdelivr.net/npm/@primer/octicons@19/build/svg/mark-github-16.svg" alt="" width="18" height="18" onerror="this.remove()">
         <span>GitHub</span>
       </a>
@@ -230,7 +230,7 @@ question	How do I reset my password?</pre>
       </div>
 
       <h3>Do it for real</h3>
-      <p>These three commands do the same thing on your computer. You type them in a <button type="button" class="term" data-pop="terminal">terminal</button>. <a href="#11">Chapter 11</a> goes through it step by step.</p>
+      <p>These three commands do the same thing on your computer. You type them in a <button type="button" class="term" data-pop="terminal">terminal</button>. <a href="#12">Chapter 12</a> goes through it step by step.</p>
       <div data-widget="os" class="mt-3"></div>
       <div data-os="unix"><pre class="cmd">bash setup.sh
 bash run.sh train
@@ -331,7 +331,7 @@ negative	awful mess</pre>
 
       <div class="try">
         <h3>Try it</h3>
-        <p class="mt-2 text-soft">This page trained the code model on the 12 sample functions. Describe a program.</p>
+        <p class="mt-2 text-soft">This page trained the code model on the 26 sample functions. Describe a program.</p>
         <label class="mt-3 block font-bold" for="ask-code">Your request</label>
         <input id="ask-code" class="field mt-1" autocomplete="off">
         <div id="ask-chips" class="mt-2 flex flex-wrap gap-2"></div>
@@ -418,7 +418,7 @@ negative	awful mess</pre>
       <h2 tabindex="-1">Tune it: test, fix, repeat</h2>
       <p class="lead">You improve a model the same way every time: test it, read the misses, fix the examples, train again.</p>
 
-      <p>Keep a <button type="button" class="term" data-pop="test-list">test list</button>: requests, each with the answer it should get. The model never trains on this list. In this project the lists are <code>test.txt</code> for sentences, <code>requests.txt</code> for choosing a function, and <code>new-code.txt</code> for the new code of chapter 10.</p>
+      <p>Keep a <button type="button" class="term" data-pop="test-list">test list</button>: requests, each with the answer it should get. The model never trains on this list. In this project the lists are <code>test.txt</code> for sentences, <code>requests.txt</code> for choosing a function, and <code>new-code.txt</code> for the new code of chapters 10 and 11.</p>
       <ol>
         <li>Run the test.</li>
         <li>Read the ones it got wrong.</li>
@@ -458,7 +458,7 @@ negative	awful mess</pre>
       <h2 tabindex="-1">Two upgrades: word families and blanks</h2>
       <p class="lead">Labels can only do so much. Two small additions close the model's two biggest gaps, and both still run on any laptop.</p>
 
-      <p>The lab showed the first gap. The plain model matches exact words, so it knew "repeat" and did not know "repeats".</p>
+      <p>The lab showed the first gap. The plain model matches exact words, so it knew "add" and did not know "adds".</p>
       <p>The second gap is details. Ask the plain model to "count to 20" and it hands back the function that counts to ten.</p>
 
       <h3>Upgrade 1: word families</h3>
@@ -490,7 +490,7 @@ hello hi</pre>
         <div id="fam-switch" class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Which model to test"></div>
         <div id="fam-tests" class="mt-3" aria-live="polite"></div>
       </div>
-      <p>Look at the middle step. Word forms fix two tests and break one: "times" looks like "time" with an s, so a request for a times table now picks the clock. One line in the families file puts "times" with "multiply" instead, and another says that "flip" means "reverse".</p>
+      <p>Look at the middle step. Word forms fix one test and break another: "times" looks like "time" with an s, so a request about the 7 times table now picks the clock. Three lines in the families file do the rest. One puts "times" with "multiply". One says that "flip" means "reverse". One puts "repeat" and "echo" in the same family, and that gives "repeats" enough votes to win.</p>
       <p>Those lines were written after seeing the tests fail. That is tuning to the test list, the thing chapter 8 warned about, so nine out of nine here proves less than it seems. Fresh requests are the real check.</p>
       <button type="button" class="more" data-pop="rules-wrong">More: when the spelling rules get it wrong</button>
       <button type="button" class="more" data-pop="backfire">More: how a family can backfire</button>
@@ -531,13 +531,15 @@ hello hi</pre>
       <p class="lead">Four more upgrades. Small words stop voting, the order of words starts to count, the program learns to write code that is not stored anywhere, and that new code learns to use a number from your request.</p>
 
       <h3>Upgrade 3: joining words stop voting</h3>
-      <p>After chapter 9 the model passed every test. Then someone typed "a calculator that adds", with one small word in front, and it picked the hello function.</p>
-      <p>The "a" did it. That word is in the labels of nine of the twelve functions, and in none of the labels for adding. So the model had learned that "a" means: not the adding function. That vote was stronger than the vote of "adds".</p>
+      <p>After chapter 9 the model passed every test. Then someone typed "a calculator that adds", with one small word in front, and it picked the hello function. The sample had twelve functions then.</p>
+      <p>The "a" did it. That word was in the labels of nine of the twelve functions, and in none of the labels for adding. So the model had learned that "a" means: not the adding function. That vote was stronger than the vote of "adds".</p>
       <p>Words such as a, the, to, for, and, is and it only join other words together. They say almost nothing about what you want. The trainer now leaves them out of the vote, in the labels and in your request.</p>
+      <p>Numbers are left out of this vote too. The 10 in the label "count from 1 to 10" shows where your own number will go. It is no sign that you want to count.</p>
+      <p>The sample has 26 functions now, and the small words would still pull the same way. The box shows both votes: the old one, where every word votes, and the one that is used now.</p>
 
       <div class="try">
         <h3>Which words vote?</h3>
-        <p class="mt-2 text-soft">Type a request to see what happens to each of its words.</p>
+        <p class="mt-2 text-soft">Type a request to see what happens to each of its words. The old vote gets the second example wrong.</p>
         <label class="mt-3 block font-bold" for="ask-vote">Your request</label>
         <input id="ask-vote" class="field mt-1" autocomplete="off">
         <div id="vote-chips" class="mt-2 flex flex-wrap gap-2"></div>
@@ -564,9 +566,9 @@ hello hi</pre>
 
       <h3>Upgrade 5: writing something new</h3>
       <p>Until now every program came out of the model file whole. The model could choose, but it could not write. Now the project can write a little: programs that print texts and ask questions, as many as you like.</p>
-      <p>It does this with <strong>pieces</strong>. A piece is a tiny example with one blank for text and the line <code>// piece: yes</code>. This is one of the seven in the sample:</p>
+      <p>It does this with <strong>pieces</strong>. A piece is a tiny example with one blank for text and the line <code>// piece: yes</code>. This is one of the pieces in the sample:</p>
       <pre id="piece-function" class="cmd" style="tab-size:4"></pre>
-      <p>Three of the seven take a text and nothing else:</p>
+      <p>Three pieces take a text and nothing else:</p>
       <ul>
         <li><code>sayText</code> prints a text.</li>
         <li><code>askText</code> asks a question and remembers the answer.</li>
@@ -594,7 +596,7 @@ hello hi</pre>
       <pre id="helper-function" class="cmd" style="tab-size:4"></pre>
       <p>The second is a piece whose line calls that helper. The piece has two blanks: one for the text, as before, and one for the number.</p>
       <pre id="number-piece" class="cmd" style="tab-size:4"></pre>
-      <p>Every label carries the piece's own number, the 3. To the vote among the pieces, every number is the same word. So one label with a 3 teaches the piece for 2, for 50 and for 1000. The number you typed then goes into the blank.</p>
+      <p>Every label carries the piece's own number, the 3. The vote among the pieces does not see which number it is, only that there is one. So one label with a 3 teaches the piece for 2, for 50 and for 1000. The number you typed then goes into the blank.</p>
       <p>Four pieces in the sample take a number:</p>
       <ul>
         <li><code>sayTextTimes</code> prints a text a number of times.</li>
@@ -621,8 +623,82 @@ hello hi</pre>
     </section>
 
     <!-- 11 -->
-    <section class="chapter" data-title="Run it on your own computer" hidden>
+    <section class="chapter" data-title="Math, and a test for every program" hidden>
       <p class="num" aria-hidden="true">11</p>
+      <h2 tabindex="-1">Math, and a test for every program</h2>
+      <p class="lead">Three more upgrades turn the code writer into a small builder. It gets functions that work things out, new code that prints a result, and a test program for everything it writes.</p>
+
+      <h3>Upgrade 7: helpers that work something out</h3>
+      <p>The sample grew from 12 functions to 26. The new ones do school math: subtract, multiply and divide, find the largest of three numbers, an average, the area of a rectangle, a square, a factorial, the change from a bill, a grade letter, and more.</p>
+      <p>Most of them hand the working-out to a helper that <strong>gives back a result</strong>. Such a helper can carry checks of its own, on lines that start with <code>// test:</code>.</p>
+      <pre id="tested-helper" class="cmd" style="tab-size:4"></pre>
+      <p>Each test line is a call, an equals sign and the result the call must give. Training runs every test line. The sample has 63 of them, for 17 helpers. If <code>area(3, 4)</code> ever gives anything other than 12, training stops and no model is saved.</p>
+
+      <div class="try">
+        <h3>A helper and its test</h3>
+        <p class="mt-2 text-soft">Pick a helper. You see its test lines, and the test that is written from them.</p>
+        <label class="mt-3 block font-bold" for="helper-pick">A helper</label>
+        <select id="helper-pick" class="field mt-1"></select>
+        <div id="helper-result" class="mt-4" aria-live="polite"></div>
+      </div>
+      <button type="button" class="more" data-pop="test-line">More: how to write a good test line</button>
+      <button type="button" class="more" data-pop="failtest">More: what does a failed test line look like?</button>
+
+      <h3>Upgrade 8: new code that prints a result</h3>
+      <p>A piece's line can call such a helper and print what it gives back. Eleven pieces in the sample do that: sum, difference, product, quotient, square, power, factorial, area, largest, average and percent.</p>
+      <pre id="result-piece" class="cmd" style="tab-size:4"></pre>
+      <p>This piece has three blanks: the text and two numbers. To tell it from a piece with one number, the vote among the pieces now <strong>counts the numbers</strong> next to a text. A request with two numbers looks for a piece with two, so <em>print "Sum:" 2 plus 3</em> is not taken for <em>say "Hi" 3 times</em>.</p>
+
+      <div class="try">
+        <h3>New code that works something out</h3>
+        <p class="mt-2 text-soft">Change the numbers or the words. Watch the call in <code>main</code>.</p>
+        <label class="mt-3 block font-bold" for="ask-math">Your request</label>
+        <input id="ask-math" class="field mt-1" autocomplete="off">
+        <div id="math-chips" class="mt-2 flex flex-wrap gap-2"></div>
+        <div id="math-result" class="mt-4" aria-live="polite"></div>
+      </div>
+
+      <p>The call in <code>main</code> was written for you, with your numbers as its inputs. The helper it calls was written by a person and has passed its test lines.</p>
+      <button type="button" class="more" data-pop="count-numbers">More: how numbers are counted, and numbers in words</button>
+
+      <h3>Upgrade 9: a test program for every program</h3>
+      <p>Chapter 6 tested each stored program once, during training. A program with your own numbers or texts in it is new, so it needs a test of its own. Now every program comes with one: a second file, <code>main_test.go</code>, next to <code>main.go</code>.</p>
+      <p>It holds two kinds of tests, and both come from the training data.</p>
+      <ul>
+        <li><strong>TestProgram</strong> builds the program, types in the <code>input:</code> lines of its examples and looks for their <code>output:</code> lines in what it prints.</li>
+        <li><strong>One test for each helper</strong> the program uses that has test lines, such as <code>TestArea</code>.</li>
+      </ul>
+
+      <div class="try">
+        <h3>A program and its tests</h3>
+        <p class="mt-2 text-soft">Ask for any program. You see what its test types in, what it looks for, and the test file.</p>
+        <label class="mt-3 block font-bold" for="ask-test">Your request</label>
+        <input id="ask-test" class="field mt-1" autocomplete="off">
+        <div id="test-chips" class="mt-2 flex flex-wrap gap-2"></div>
+        <div id="test-result" class="mt-4" aria-live="polite"></div>
+      </div>
+
+      <p>Look at "count to 20". The example's own output lines are 1 and 10. Your request changed the 10, so the test looks for 20. Now look at the area with your own numbers, 6 by 4. The test looks for the text only, because the 12 in the example is true for 3 by 4 and for nothing else. The test lines of <code>area</code> cover the working-out.</p>
+      <button type="button" class="more" data-pop="carry">More: which output lines are kept?</button>
+      <button type="button" class="more" data-pop="tests-limit">More: what a passing test does not tell you</button>
+
+      <h3>Build it on your computer</h3>
+      <p>This page cannot run Go, so it shows the test program without running it. On your computer one command writes both files into the <code>generated</code> folder and runs the tests:</p>
+      <div data-os="unix"><pre class="cmd">bash run.sh build "find the area of a rectangle"</pre></div>
+      <div data-os="win"><pre class="cmd">.\run.bat build "find the area of a rectangle"</pre></div>
+      <pre class="cmd whitespace-pre-wrap">--- saved as generated/main.go and generated/main_test.go ---
+--- its tests pass: TestProgram, TestArea, TestPerimeter ---</pre>
+      <p>Without the word <code>build</code>, the program is run as well, after its tests have passed. A failed test stops it there. Try "count from 10 to 1": that puts the 10 where the count starts and the 1 where it ends, so the program prints nothing. Its test looks for a 10, does not find one, and says so.</p>
+      <button type="button" class="more" data-pop="failbuild">More: what a failed test looks like</button>
+
+      <p>To add examples of your own, start from the <a href="code-training/TEMPLATES.md">sample templates</a>, or use "Add from a template" on the <a href="code-training/snippets.html">function snippets page</a>.</p>
+
+      <p class="remember"><strong>Remember:</strong> a helper carries its own test lines, and every program carries its own test program. A passing test means the program does what the training data says. It does not mean the right function was picked.</p>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" data-title="Run it on your own computer" hidden>
+      <p class="num" aria-hidden="true">12</p>
       <h2 tabindex="-1">Run it on your own computer</h2>
       <p class="lead">Everything here runs on an ordinary laptop. No graphics card, no account, no fee.</p>
 
@@ -651,16 +727,19 @@ bash run.sh "ask for a name and say hello"
 bash run.sh "count to 20 from 5"
 bash run.sh 'ask "Your name?" and say "Hello," with the answer'
 bash run.sh 'count "sheep" 5 times'
+bash run.sh 'show "Area:" the area of 6 by 4'
+bash run.sh build "find the area of a rectangle"
 bash run.sh words flipping</pre></div>
       <div data-os="win"><pre class="cmd">cd code-training
 .\setup.bat
 .\train.bat
 .\run.bat "ask for a name and say hello"
 .\run.bat "count to 20 from 5"
+.\run.bat build "find the area of a rectangle"
 .\run.bat words flipping</pre></div>
-      <p>The <code>run</code> lines with a request write the program, save it as <code>generated/main.go</code>, and run it so you can try it. "count to 20 from 5" fills two blanks. The last line shows which word family "flipping" belongs to.</p>
-      <p data-os="unix">The line with the two texts in quotes writes new code. The whole request sits inside single quotes so that the terminal passes the double quotes on.</p>
-      <p data-os="win">To write new code on Windows, start the chat with <code>.\run.bat</code> alone and type the request there, for example: <code>ask "Your name?" and say "Hello," with the answer</code> or <code>count "sheep" 5 times</code></p>
+      <p>The <code>run</code> lines with a request write the program and its test program, save them as <code>generated/main.go</code> and <code>generated/main_test.go</code>, run the tests, and then run the program so you can try it. "count to 20 from 5" fills two blanks. The line with <code>build</code> stops after the tests, so nothing waits for you to type. The last line shows which word family "flipping" belongs to.</p>
+      <p data-os="unix">The three lines with texts in quotes write new code. The whole request sits inside single quotes so that the terminal passes the double quotes on.</p>
+      <p data-os="win">To write new code on Windows, start the chat with <code>.\run.bat</code> alone and type the request there, for example: <code>ask "Your name?" and say "Hello," with the answer</code> or <code>show "Area:" the area of 6 by 4</code></p>
 
       <h3>4. Optional: load it into Ollama</h3>
       <p>Install <button type="button" class="term" data-pop="ollama">Ollama</button>, open it, then run this in the <code>code-training</code> folder:</p>
@@ -674,7 +753,7 @@ ollama run code-writer "count to ten"</pre></div>
       <p>Install <button type="button" class="term" data-pop="llamacpp">llama.cpp</button>. Then start a chat with the model file and type a request. In the <code>code-training</code> folder:</p>
       <pre class="cmd">llama cli -m code-model.gguf</pre>
       <p>For the sentence model, use <code>model.gguf</code> in the main folder. Older versions of llama.cpp call the command <code>llama-cli</code>.</p>
-      <p>The Go program, Ollama and llama.cpp choose the same function for the same request. Three things happen in the Go program only: blanks are filled, text in double quotes is kept out of the vote, and new code is written. Inside Ollama and llama.cpp, "count to 20" gives the function with its own numbers.</p>
+      <p>The Go program, Ollama and llama.cpp choose the same function for the same request. Four things happen in the Go program only: blanks are filled, text in double quotes is kept out of the vote, new code is written, and the test program is written. Inside Ollama and llama.cpp, "count to 20" gives the function with its own numbers.</p>
 
       <button type="button" class="more" data-pop="whylocal">More: why run it locally?</button>
       <button type="button" class="more" data-pop="speed">More: how fast is it on a plain CPU?</button>
@@ -684,9 +763,9 @@ ollama run code-writer "count to ten"</pre></div>
       <p class="remember"><strong>Remember:</strong> locally means on your own machine. It is private, it is free, and the same input always gives the same answer.</p>
     </section>
 
-    <!-- 12 -->
+    <!-- 13 -->
     <section class="chapter" data-title="How the big models learn to code" hidden>
-      <p class="num" aria-hidden="true">12</p>
+      <p class="num" aria-hidden="true">13</p>
       <h2 tabindex="-1">How the big models learn to code</h2>
       <p class="lead">Full-size models are never given the rules of a language. They get a mountain of examples, and a score.</p>
 
@@ -707,6 +786,7 @@ ollama run code-writer "count to ten"</pre></div>
             <tr><th>Request and answer pairs</th><td style="text-align:left">A label above a function</td></tr>
             <tr><th>Learning from running code</th><td style="text-align:left">The input and output lines</td></tr>
             <tr><th>Tests on unseen problems</th><td style="text-align:left">The test list</td></tr>
+            <tr><th>Answers judged by running them</th><td style="text-align:left">The test program that comes with every program</td></tr>
           </tbody>
         </table>
       </div>
@@ -718,8 +798,8 @@ ollama run code-writer "count to ten"</pre></div>
         <table class="votes" style="font-variant-numeric:normal">
           <thead><tr><th>Compare</th><th style="text-align:left">Your code model</th><th style="text-align:left">A big model</th></tr></thead>
           <tbody>
-            <tr><th>What it does</th><td style="text-align:left">Picks 1 of 12 finished functions, or joins a few ready-made pieces</td><td style="text-align:left">Writes its answer one token at a time</td></tr>
-            <tr><th>Numbers it learned</th><td style="text-align:left">1,249</td><td style="text-align:left">Billions</td></tr>
+            <tr><th>What it does</th><td style="text-align:left">Picks 1 of 26 finished functions, or joins a few ready-made pieces</td><td style="text-align:left">Writes its answer one token at a time</td></tr>
+            <tr><th>Numbers it learned</th><td style="text-align:left">5,038</td><td style="text-align:left">Billions</td></tr>
             <tr><th>Word order</th><td style="text-align:left">Used in two small places</td><td style="text-align:left">Used everywhere</td></tr>
             <tr><th>A word it never saw</th><td style="text-align:left">Counts as zero</td><td style="text-align:left">Usually worked out from the words around it</td></tr>
             <tr><th>How it goes wrong</th><td style="text-align:left">Picks the wrong function</td><td style="text-align:left">Can write code that looks right and is not</td></tr>
@@ -727,7 +807,7 @@ ollama run code-writer "count to ten"</pre></div>
           </tbody>
         </table>
       </div>
-      <p>The 1,249 is 86 word families times 12 functions, plus 31 word families times 7 pieces: one number for each pair. The makers of the big models do not publish their exact sizes.</p>
+      <p>The 5,038 is 146 word families times 26 functions, plus 69 word families times 18 pieces: one number for each pair. The makers of the big models do not publish their exact sizes.</p>
       <button type="button" class="more" data-pop="stages">More: how the training differs, stage by stage</button>
       <button type="button" class="more" data-pop="grow">More: eight ways to make yours more like the big ones</button>
       <p>The longer version is in <a href="code-training/TUTORIAL.md">code-training/TUTORIAL.md</a>.</p>
@@ -735,9 +815,9 @@ ollama run code-writer "count to ten"</pre></div>
       <p class="remember"><strong>Remember:</strong> examples plus a score. Nobody writes the rules by hand.</p>
     </section>
 
-    <!-- 13 -->
+    <!-- 14 -->
     <section class="chapter" data-title="The repo, and building your own" hidden>
-      <p class="num" aria-hidden="true">13</p>
+      <p class="num" aria-hidden="true">14</p>
       <h2 tabindex="-1">The repo, and building your own</h2>
       <p class="lead">Everything in this tutorial is one folder of files. Here is the map, and where to go next.</p>
 
@@ -767,17 +847,17 @@ ollama run code-writer "count to ten"</pre></div>
       <p class="remember"><strong>Remember:</strong> start small, measure, then grow.</p>
     </section>
 
-    <!-- 14 -->
+    <!-- 15 -->
     <section class="chapter" data-title="Quiz" hidden>
-      <p class="num" aria-hidden="true">14</p>
+      <p class="num" aria-hidden="true">15</p>
       <h2 tabindex="-1">Quiz</h2>
-      <p class="lead">Twenty questions. Get fifteen or more right, which is 75%, to unlock your certificate.</p>
+      <p class="lead">Twenty-four questions. Get eighteen or more right, which is 75%, to unlock your certificate.</p>
       <div id="quiz" class="mt-6"></div>
     </section>
 
-    <!-- 15 -->
+    <!-- 16 -->
     <section class="chapter" data-title="Certificate" hidden>
-      <p class="num" aria-hidden="true">15</p>
+      <p class="num" aria-hidden="true">16</p>
       <h2 tabindex="-1">Certificate</h2>
       <div id="certificate"></div>
     </section>
@@ -806,7 +886,7 @@ ollama run code-writer "count to ten"</pre></div>
     <h2 id="pop-title" class="text-xl font-bold leading-snug" tabindex="-1"></h2>
     <button id="pop-close" type="button" class="btn px-3">Close</button>
   </div>
-  <div id="pop-body" class="pop-body min-h-0 flex-1 overflow-y-auto px-5 py-4"></div>
+  <div id="pop-body" class="pop-body min-h-0 flex-1 overflow-y-auto px-5 py-4" tabindex="0" role="group" aria-labelledby="pop-title"></div>
   <div id="pop-foot" class="flex items-center gap-3 border-t border-line px-5 py-3">
     <button id="pop-back" type="button" class="btn">Back</button>
     <span id="pop-count" class="flex-1 text-center text-sm text-soft"></span>
@@ -919,7 +999,7 @@ ollama run code-writer "count to ten"</pre></div>
   <p>The code writer starts each program from the same small base: the line <code>package main</code>, a list of the built-in tools the code uses, and a <code>main</code> that runs the chosen function.</p>
 </template>
 <template id="pop-helper" data-title="Helper">
-  <p>A small piece of code that several functions share. The sample has a handful. One of them, <code>ask</code>, prints a question and reads what the user types.</p>
+  <p>A small piece of code that several functions share. The sample has 23. One of them, <code>ask</code>, prints a question and reads what the user types. Another, <code>area</code>, works out the area of a rectangle.</p>
   <p>A helper is added to a program only when the chosen function uses it.</p>
 </template>
 <template id="pop-inputs" data-title="Inputs">
@@ -975,7 +1055,8 @@ func sayTextUnderlined() {
   <div data-step="What it reads">
     <ul>
       <li>Whole numbers in digits, from 0 up: <em>3</em>, <em>50</em>, <em>1000</em>.</li>
-      <li>"1 time" is read like "1 times".</li>
+      <li>The numbers two to ten written as words, next to a text: <em>say "Hi" three times</em>.</li>
+      <li>"1 time" and "one time" are read like "1 times".</li>
       <li>A number belongs to the text it stands next to. In <em>say "A" 2 times and "B" 5 times</em>, A is printed twice and B five times.</li>
       <li>A text with no words of its own is written like the text before it, number and all: <em>print "A" 3 times and "B"</em> prints both three times.</li>
     </ul>
@@ -991,12 +1072,110 @@ func sayTextUnderlined() {
   </div>
   <div data-step="What it misses">
     <ul>
-      <li>Numbers written as words. <em>say "Hi" three times</em> uses the piece's own number, and the note under the request says so. Write <em>3</em>.</li>
+      <li>Numbers above ten written as words. <em>say "Hi" twelve times</em> uses the piece's own number, and the note under the request says so. Write <em>12</em>.</li>
       <li>"twice" and "once". They are not numbers to it.</li>
       <li>A mix that no piece has. <em>ask "Name?" 3 times</em> prints the question three times, because the closest piece is the one that prints.</li>
     </ul>
     <p>The pieces are chosen by a word vote, like the functions. A vote always picks the closest one, so read the line that names the pieces.</p>
   </div>
+</template>
+<template id="pop-test-line" data-title="Writing a test line">
+  <div data-step="The shape">
+    <p>A test line is a call of the helper, an equals sign and the result:</p>
+    <pre class="cmd" style="tab-size:4">// test: area(3, 4) = 12</pre>
+    <p>The result can be a number, a text in double quotes, or <code>true</code> or <code>false</code>.</p>
+    <p>Write the line the way Go code is normally spaced: one space after each comma, and one on each side of the equals sign. If you slip, training shows you the spelling it wants.</p>
+  </div>
+  <div data-step="Which inputs to pick">
+    <p>Pick the inputs that could go wrong. The sample uses these:</p>
+    <ul>
+      <li>Zero: <code>area(0, 9) = 0</code></li>
+      <li>A number below zero: <code>subtract(3, 10) = -7</code></li>
+      <li>Two equal numbers: <code>largest(4, 4) = 4</code></li>
+      <li>The smallest case: <code>power(5, 0) = 1</code></li>
+      <li>A run that is empty: <code>sumBetween(3, 2) = 0</code></li>
+    </ul>
+    <p>Three to six lines for each helper is plenty.</p>
+  </div>
+  <div data-step="Where they belong">
+    <p>Test lines go on helpers: functions with no label lines that give back exactly one result.</p>
+    <p>A function with labels is checked by its <code>input:</code> and <code>output:</code> lines, as in chapter 6. Keep the working-out in a helper and the asking and printing in the function. Then the part that can be wrong has a check of its own.</p>
+  </div>
+</template>
+<template id="pop-failtest" data-title="A failed test line">
+  <p>Suppose someone types a plus where the times sign should be in <code>area</code>. Training prints this and does not save a model:</p>
+  <pre class="cmd whitespace-pre-wrap">error: a helper function does not give the result its test line says:
+  area(3, 4) = 7, want 12
+  area(5, 1) = 6, want 5
+  area(0, 9) = 9, want 0
+Fix the function, or the test line, in the examples file</pre>
+  <p>Each line shows the call, the result the helper gave, and the result the test line wants.</p>
+</template>
+<template id="pop-count-numbers" data-title="Counting numbers">
+  <div data-step="The vote counts them">
+    <p>The vote among the pieces does not see which numbers stand next to a text. It sees how many there are.</p>
+    <ul>
+      <li>One number: <em>say "Hi" 3 times</em></li>
+      <li>Two numbers: <em>print "Sum:" 2 plus 3</em></li>
+      <li>Three numbers: <em>print "Average:" of 4 8 and 9</em></li>
+    </ul>
+    <p>That is why every label of a piece carries the piece's own numbers. They teach the vote how many to expect.</p>
+  </div>
+  <div data-step="Numbers in words">
+    <p>Next to a text, the numbers two to ten can be written as words: <em>say "Hi" three times</em>.</p>
+    <p>"one" counts only in front of a counting word, as in <em>one time</em>. In "each one" it is no number.</p>
+    <p>Anything larger must be in digits: 12, not twelve.</p>
+  </div>
+  <div data-step="Too many numbers">
+    <p>Every number needs a blank to go into. <em>print "Sum:" 2 plus 3 plus 4</em> has three numbers for a piece with two blanks, so nothing is written and the message says why.</p>
+    <p>Among the stored functions, numbers do not vote at all. They only fill blanks.</p>
+  </div>
+</template>
+<template id="pop-carry" data-title="Which output lines are kept?">
+  <div data-step="The problem">
+    <p>The <code>output:</code> lines above an example are true for the example as it is written.</p>
+    <p>A request that changes a blank changes what the program prints. "count to 20" must not be tested for a 10.</p>
+  </div>
+  <div data-step="The rule">
+    <p>An output line is kept when it shows at least one of the blanks' own values, and every number in it is one of those values. Your values are then put in their place.</p>
+    <ul>
+      <li>The counting function has the lines <code>1</code> and <code>10</code>. Both are blanks. "count from 5 to 20" is tested for 5 and 20.</li>
+      <li>The piece that prints a text three times has three lines that say Hello. For <em>say "Hi" 3 times</em> they all become Hi, and the test looks for Hi once.</li>
+    </ul>
+  </div>
+  <div data-step="What is left out">
+    <p>A line with a number that the function works out: the 12 of an area, the 5050 of a sum. It is only true for the example's own numbers.</p>
+    <p>The helper's test lines check that part, with numbers of their own.</p>
+    <p>A line that shows none of the blanks' values is left out as well. Change the rows of the triangle of stars, and its test only checks that the program runs to its end.</p>
+  </div>
+  <div data-step="One trap">
+    <p>If a result can be one of the inputs, leave it out of the output lines. The larger of 3 and 9 is 9, and a line that says 9 would be taken for the blank. A request for the larger of 7 and 2 would then be tested for a 2, and a correct program would fail its test.</p>
+    <p>Training helps, up to a point. It runs every example with all its numbers at their smallest, then at their largest, and stops if a kept line is not printed. That catches a line that is only true for the example's own numbers. It does not catch this one: with both numbers the same, the larger one is that number.</p>
+  </div>
+</template>
+<template id="pop-tests-limit" data-title="What a passing test does not tell you">
+  <ul>
+    <li><strong>Not that the right function was picked.</strong> The tests check what the training data promises. If the vote picks the wrong function, that program still passes its own tests. Read the line that names what was picked.</li>
+    <li><strong>Not every number.</strong> A test line checks a few inputs. The check at both ends of a blank's range checks two.</li>
+    <li><strong>Not your result.</strong> For new code with your own numbers, <code>TestProgram</code> looks for your text. The number next to it is covered by the helper's test lines, which use the example's numbers.</li>
+  </ul>
+  <p>The big models are measured the same way, by running tests. A test can show that code is wrong. It cannot show that code is right in every case.</p>
+</template>
+<template id="pop-failbuild" data-title="A failed test">
+  <p>Ask the project to build "count from 10 to 1":</p>
+  <pre class="cmd whitespace-pre-wrap">"count from 10 to 1" -> countUp, 97% match (next closest: countDown, 3%)
+  blanks: 1 -> 10, 10 -> 1
+
+--- saved as generated/main.go and generated/main_test.go ---
+--- a test FAILED, so the program was not run ---
+--- FAIL: TestProgram (0.22s)
+    main_test.go:42: the program should print "10", but it printed:
+FAIL
+FAIL	generated	0.222s
+FAIL
+error: the test program found a problem. generated/main_test.go shows what it expected</pre>
+  <p>The program counts up from 10 to 1, so it prints nothing. Before there were test programs, it was handed over without a word.</p>
+  <p>The fix is in the request. Ask for "count down from 10 to 1": the sample has a function for that.</p>
 </template>
 <template id="pop-compile" data-title="Compile">
   <p>To turn the code a person writes into a program the computer can run. The Go tool does this.</p>
@@ -1012,7 +1191,7 @@ func sayTextUnderlined() {
 </template>
 
 <template id="pop-small" data-title="How small is small?">
-  <p>The sentence model in this project is an 11 KB file. A single phone photo is hundreds of times bigger. The code model is about 140 KB.</p>
+  <p>The sentence model in this project is an 11 KB file. A single phone photo is hundreds of times bigger. The code model is about 430 KB.</p>
   <p>On a computer with two processor cores and no graphics card, the sentence model trained in under a hundredth of a second and answered in about 5 thousandths of a second.</p>
   <p>The models behind chat assistants are millions of times bigger. That is why they need special hardware, and why these do not.</p>
 </template>
@@ -1064,9 +1243,9 @@ func sayTextUnderlined() {
 </template>
 <template id="pop-notnew" data-title="Can it write new code?">
   <p>Mostly no. It picks the closest function you gave it and hands it back. A request can change a blank, such as the number in "count to 20". Chapter 9 explains blanks.</p>
-  <p>Chapter 10 shows the one kind of new code it can write: programs that print texts and ask questions.</p>
+  <p>Chapters 10 and 11 show the new code it can write: programs that print texts, ask questions and print the result of a calculation.</p>
   <p>Ask for something it has no function for, and you get the nearest match, or "I don't know" when none of your words are known.</p>
-  <p>That limit is also why its programs work: each one was tested before the model was saved. Chapter 12 explains how full-size models write code they were never shown.</p>
+  <p>That limit is also why its programs work: each one was tested before the model was saved. Chapter 13 explains how full-size models write code they were never shown.</p>
 </template>
 <template id="pop-failcheck" data-title="A failed check">
   <p>Suppose someone types a minus where the plus should be in the adding function. Training prints this and does not save a model:</p>
@@ -1075,9 +1254,9 @@ First number: Second number: 3 + 4 = -1</pre>
   <p>The message names the function, what was typed, what was expected, and what the program really printed. Fix the function and train again.</p>
 </template>
 <template id="pop-hints" data-title="A hint">
-  <p>Each failing request uses words the model has never seen. Give the right function a label that contains those words, in your own phrasing.</p>
+  <p>Each failing request has a word the model has never seen: "adds", "flip", "parrot" and "repeats". Give the right function a label that contains such a word, in your own phrasing.</p>
   <ul>
-    <li>For <code>addTwoNumbers</code>: <strong>a calculator for adding numbers</strong></li>
+    <li>For <code>addTwoNumbers</code>: <strong>a machine that adds numbers</strong></li>
     <li>For <code>reverseText</code>: <strong>flip the letters of a word</strong></li>
     <li>For <code>echoUntilQuit</code>: <strong>be a parrot and repeat me</strong></li>
   </ul>
@@ -1135,10 +1314,11 @@ First number: Second number: 3 + 4 = -1</pre>
   <pre class="cmd whitespace-pre-wrap">error: countUp with its blanks set to 0 and 0 stopped with an error</pre>
   <p>A number outside the range never reaches the code. Ask for a triangle with 500 rows, and you are told that the function takes 1 to 40.</p>
   <p>This checks the two ends, not every number in between. It is a strong check, and it is not a proof.</p>
+  <p>Chapter 11 adds one more check: every filled-in program comes with a test program of its own.</p>
 </template>
 <template id="pop-stages" data-title="How the training differs">
   <div data-step="Your model: one short stage">
-    <p>Your model learns from 69 labels that you wrote. Only the tables of points are adjusted: 200 rounds, well under a second.</p>
+    <p>Your model learns from 210 labels that you wrote. Only the tables of points are adjusted: 200 rounds, well under a second.</p>
     <p>The rest of the model file is filled in by the Go program with fixed numbers. None of that is learned.</p>
     <p>Running each program is a gate. A failure stops training, but it teaches the model nothing.</p>
   </div>
@@ -1162,16 +1342,17 @@ First number: Second number: 3 + 4 = -1</pre>
 </template>
 <template id="pop-grow" data-title="Eight ways to grow your model">
   <div data-step="Built into this project">
-    <p>Chapters 9 and 10 showed these.</p>
+    <p>Chapters 9 to 11 showed these.</p>
     <ul>
       <li><strong>1. Word forms and families.</strong> "counting" counts as "count", and "flip" as "reverse". Joining words no longer vote.</li>
       <li><strong>3. Blanks.</strong> A number or quoted text from the request goes into the function, and the word in front of a number says where.</li>
-      <li><strong>A first small writer.</strong> New code for texts in quotes, put together from pieces. A piece can take a number and call a helper with inputs. It is a small step toward number 7.</li>
+      <li><strong>A first small writer.</strong> New code for texts in quotes, put together from pieces. A piece can take numbers, call a helper with inputs and print its result. It is a small step toward number 7.</li>
+      <li><strong>A test with every answer.</strong> Each program comes with a test program. That is the checking half of number 6.</li>
     </ul>
   </div>
   <div data-step="Still instant on any laptop">
     <ul>
-      <li><strong>2. Word pairs.</strong> Count "times table" or "not happy" as one thing in the vote. This was tried on the sample data and not kept: with pairs, the model got 1 or 2 of its 96 test requests wrong. It needs more than the 53 labels that the functions have.</li>
+      <li><strong>2. Word pairs.</strong> Count "times table" or "not happy" as one thing in the vote. This was tried when the sample had 12 functions, and not kept: with pairs, the model got 1 or 2 of its 96 test requests wrong. It needs more labels than the 53 those functions had.</li>
       <li><strong>4. Splitting requests.</strong> Turn "ask my name, then count to ten" into two steps. The program can already put several functions into one <code>main</code>.</li>
     </ul>
   </div>
@@ -1183,10 +1364,10 @@ First number: Second number: 3 + 4 = -1</pre>
   </div>
   <div data-step="The long road">
     <ul>
-      <li><strong>7. A tiny writer of your own.</strong> A model with two to four layers and real attention can train on a laptop. It needs far more than 95 examples.</li>
+      <li><strong>7. A tiny writer of your own.</strong> A model with two to four layers and real attention can train on a laptop. It needs far more than 210 examples.</li>
       <li><strong>8. Learn from a big model.</strong> Have a big model write thousands of request and program pairs. Keep only the ones that pass your checks, and train the small model on those.</li>
     </ul>
-    <p>Steps 5 to 8 are not part of this project. For steps 7 and 8, the list "Learn more and build bigger" in chapter 13 is a place to start.</p>
+    <p>Steps 5 to 8 are not part of this project. For steps 7 and 8, the list "Learn more and build bigger" in chapter 14 is a place to start.</p>
   </div>
 </template>
 <template id="pop-choose-or-write" data-title="Choose or write?">
@@ -1216,21 +1397,21 @@ First number: Second number: 3 + 4 = -1</pre>
     <li>A piece with a number is run with that number at its smallest and at its largest. The helper it calls runs with it.</li>
     <li>All the pieces are run together in one <code>main</code>, each of them twice, because that is how new code uses them.</li>
   </ul>
-  <p>Your exact program is new, so nobody has run it before. It is made only of those checked lines with your texts in them, and <code>run</code> compiles it before running it.</p>
+  <p>Your exact program is new, so nobody has run it before. It is made only of those checked lines with your texts in them, and <code>run</code> tests it before running it. Chapter 11 shows that test.</p>
   <p>A text can be 60 characters long. Quote marks and backslashes inside it are made safe before they go into the code.</p>
 </template>
 <template id="pop-no-pairs" data-title="Why the vote still ignores word order">
   <div data-step="The usual way: word pairs">
     <p>A common way to add word order to a vote is to count pairs of words. "times table" then counts as one thing, and "table times" does not.</p>
-    <p>This was tried on the sample data in two ways: a bonus for each pair, and pairs trained together with the single words.</p>
+    <p>This was tried in two ways when the sample had 12 functions: a bonus for each pair, and pairs trained together with the single words.</p>
   </div>
   <div data-step="What happened">
-    <p>The test list has 96 requests. With single words the model gets all 96 right. With pairs it got 94 or 95.</p>
+    <p>The test list had 96 requests then. With single words the model got all 96 right. With pairs it got 94 or 95.</p>
     <p>The request it lost: "multiplying a number by one through ten" moved from the times table to the counting function.</p>
     <p>Off the test list there was one clear gain: "ask for a sentence" moved to the function that counts words. Losing more than you gain is no upgrade. So pairs were left out of the vote.</p>
   </div>
   <div data-step="Why it does not work here">
-    <p>The model has 53 labels for its functions. They hold 143 different pairs of words, and 129 of those appear only once. A pair seen once teaches very little.</p>
+    <p>The model had 53 labels for its functions. They held 143 different pairs of words, and 129 of those appeared only once. A pair seen once teaches very little.</p>
     <p>A big model reads billions of sentences. Every pair, and every longer run of words, appears many times. That is why word order works for the big models and does not work for a vote this small.</p>
     <p>The same test showed what does work: dropping the joining words fixed "a calculator that adds" and broke nothing.</p>
   </div>
@@ -1243,8 +1424,9 @@ First number: Second number: 3 + 4 = -1</pre>
 <template id="pop-passmark" data-title="What score is good enough?">
   <p>It depends on what a wrong answer costs. For a fun project, most answers right is fine.</p>
   <p>For something people rely on, agree on a pass mark before you start. Write it down, and do not release a change that scores below it.</p>
-  <p>In this project the sample code model gets all 96 of its test requests right with the upgrades from chapters 9 and 10, and 89 of 96 without them. The writer of chapter 10 has a list of its own: 67 of its 68 requests are written as expected. The sample sentence model gets 6 of 9.</p>
-  <p>A perfect score on a short list is not a promise. "flip a coin" is not on the list, and the model is sure it means: reverse a text.</p>
+  <p>In this project the sample code model gets 162 of its 166 test requests right with the upgrades from chapters 9 and 10, and 152 without them. The writer of chapters 10 and 11 has a list of its own: 126 of its 128 requests are written as expected. The sample sentence model gets 6 of 9.</p>
+  <p>Three of the four misses are the same mix-up: a request for the sum of a run of numbers, such as "sum the numbers from 1 to 20", picks the function that adds two numbers. Single words cannot tell those two apart well.</p>
+  <p>A high score on a short list is not a promise. "flip a coin" is not on the list, and the model is sure it means: reverse a text.</p>
 </template>
 <template id="pop-whylocal" data-title="Why run it locally?">
   <ul>
@@ -1259,7 +1441,8 @@ First number: Second number: 3 + 4 = -1</pre>
   <p>Measured on a computer with two processor cores and no graphics card:</p>
   <ul>
     <li>Training the sentence model: under a hundredth of a second</li>
-    <li>Training the code model, which also compiles and runs 40 programs: about 12 seconds the first time, about 4 seconds after that</li>
+    <li>Training the code model, which also compiles and runs 91 programs and 63 test lines: about 30 seconds the first time, about 11 seconds after that</li>
+    <li>Writing a program and its test program: about a hundredth of a second. Saving both and running the tests: about half a second</li>
     <li>One answer through Ollama: about 5 thousandths of a second</li>
     <li>Memory used by llama.cpp with the sentence model loaded: about 23 MB</li>
   </ul>
@@ -1272,6 +1455,8 @@ First number: Second number: 3 + 4 = -1</pre>
     <li><strong>expected label&lt;TAB&gt;sentence.</strong> A line in the training file has no Tab. See chapter 2.</li>
     <li><strong>a program does not compile.</strong> The message names the function and the mistake.</li>
     <li><strong>failed its check.</strong> The program ran but did not print the expected output. The message shows what it printed.</li>
+    <li><strong>a helper function does not give the result its test line says.</strong> The message lists each test line that failed, with the result the helper gave. Fix the helper or the line.</li>
+    <li><strong>a test FAILED, so the program was not run.</strong> The program that was written does not print what its test program looks for. Read the request again: chapter 11 has an example.</li>
     <li><strong>Ollama isn't running.</strong> Open the Ollama app, then try again.</li>
     <li><strong>Ollama still gives the old answers.</strong> Ollama keeps its own copy of the model. Run the ollama-setup script again after every training.</li>
   </ul>
@@ -1349,9 +1534,9 @@ First number: Second number: 3 + 4 = -1</pre>
 </template>
 
 <script type="application/json" id="data-sentences">[["positive","I love this product, it works great"],["positive","The service was fast and friendly"],["positive","Best purchase I have made all year"],["positive","Really happy with the quality"],["positive","Setup was easy and it runs perfectly"],["negative","This broke after two days"],["negative","Terrible support, nobody answered my email"],["negative","I want a refund, it does not work"],["negative","The quality is awful and it feels cheap"],["negative","Very slow and full of problems"],["question","How do I reset my password?"],["question","What time does the store open?"],["question","Where can I download the manual?"],["question","Does this come in other colors?"],["question","Can you tell me how long shipping takes?"]]</script>
-<script type="application/json" id="data-plan">{"units":[{"text":"// keyboard reads what the user types.\nvar keyboard = bufio.NewReader(os.Stdin)","imports":["\"bufio\"","\"os\""]},{"text":"// ask prints a question and returns the line the user types. The program\n// ends if there is nothing left to read.\nfunc ask(question string) string {\n\tfmt.Print(question)\n\tline, err := keyboard.ReadString('\\n')\n\tif err != nil && line == \"\" {\n\t\tfmt.Println()\n\t\tos.Exit(0)\n\t}\n\treturn strings.TrimSpace(line)\n}","imports":["\"fmt\"","\"os\"","\"strings\""]},{"text":"// askNumber asks until the user types a whole number.\nfunc askNumber(question string) int {\n\tfor {\n\t\tnumber, err := strconv.Atoi(ask(question))\n\t\tif err == nil {\n\t\t\treturn number\n\t\t}\n\t\tfmt.Println(\"Please type a whole number, such as 42.\")\n\t}\n}","imports":["\"strconv\"","\"fmt\""]},{"text":"// answer holds the last line the user typed when a piece asked a question.\nvar answer string","imports":[]},{"text":"// sayTimes prints a text a number of times. It has two inputs: the text,\n// and how many times to print it.\nfunc sayTimes(text string, times int) {\n\tfor count := 1; count \u003c= times; count++ {\n\t\tfmt.Println(text)\n\t}\n}","imports":["\"fmt\""]},{"text":"// sayCounted prints a text a number of times and puts the count in front\n// of each line, so the lines start with 1, 2, 3 and so on.\nfunc sayCounted(text string, times int) {\n\tfor count := 1; count \u003c= times; count++ {\n\t\tfmt.Println(count, text)\n\t}\n}","imports":["\"fmt\""]},{"text":"// sayHello prints a greeting.\nfunc sayHello() {\n\tfmt.Println(\"Hello, world!\")\n}","imports":["\"fmt\""]},{"text":"// countUp prints the whole numbers from a first number up to a last\n// number, one per line.\nfunc countUp() {\n\tfor number := 1; number \u003c= 10; number++ {\n\t\tfmt.Println(number)\n\t}\n}","imports":["\"fmt\""]},{"text":"// printTriangle draws a triangle of stars, one more star on each row.\nfunc printTriangle() {\n\tfor row := 1; row \u003c= 5; row++ {\n\t\tfmt.Println(strings.Repeat(\"*\", row))\n\t}\n}","imports":["\"fmt\"","\"strings\""]},{"text":"// showDateAndTime prints today's date and the current time.\nfunc showDateAndTime() {\n\tnow := time.Now()\n\tfmt.Println(\"Today is\", now.Format(\"Monday, 2 January 2006\"))\n\tfmt.Println(\"The time is\", now.Format(\"15:04\"))\n}","imports":["\"time\"","\"fmt\""]},{"text":"// greetByName asks for a name and says hello to that person.\nfunc greetByName() {\n\tname := ask(\"What is your name? \")\n\tfmt.Printf(\"Hello, %s!\\n\", name)\n}","imports":["\"fmt\""]},{"text":"// addTwoNumbers asks for two whole numbers and prints their sum.\nfunc addTwoNumbers() {\n\tfirst := askNumber(\"First number: \")\n\tsecond := askNumber(\"Second number: \")\n\tfmt.Printf(\"%d + %d = %d\\n\", first, second, first+second)\n}","imports":["\"fmt\""]},{"text":"// printTimesTable asks for a number and prints its times table up to 10.\nfunc printTimesTable() {\n\tnumber := askNumber(\"Which times table? \")\n\tfor step := 1; step \u003c= 10; step++ {\n\t\tfmt.Printf(\"%d x %d = %d\\n\", number, step, number*step)\n\t}\n}","imports":["\"fmt\""]},{"text":"// checkEvenOrOdd asks for a whole number and says whether it is even or odd.\nfunc checkEvenOrOdd() {\n\tnumber := askNumber(\"Type a whole number: \")\n\tif number%2 == 0 {\n\t\tfmt.Println(number, \"is even.\")\n\t} else {\n\t\tfmt.Println(number, \"is odd.\")\n\t}\n}","imports":["\"fmt\""]},{"text":"// reverseText asks for some text and prints it backwards.\nfunc reverseText() {\n\tletters := []rune(ask(\"Type some text: \"))\n\tfor left, right := 0, len(letters)-1; left \u003c right; left, right = left+1, right-1 {\n\t\tletters[left], letters[right] = letters[right], letters[left]\n\t}\n\tfmt.Println(string(letters))\n}","imports":["\"fmt\""]},{"text":"// countWords asks for a sentence and prints how many words it has.\nfunc countWords() {\n\tsentence := ask(\"Type a sentence: \")\n\tfmt.Println(\"Number of words:\", len(strings.Fields(sentence)))\n}","imports":["\"fmt\"","\"strings\""]},{"text":"// convertCelsius asks for a temperature in Celsius and prints it in Fahrenheit.\nfunc convertCelsius() {\n\tcelsius, err := strconv.ParseFloat(ask(\"Temperature in Celsius: \"), 64)\n\tif err != nil {\n\t\tfmt.Println(\"That is not a number.\")\n\t\treturn\n\t}\n\tfmt.Printf(\"%.1f°C is %.1f°F\\n\", celsius, celsius*9/5+32)\n}","imports":["\"strconv\"","\"fmt\""]},{"text":"// echoUntilQuit repeats every line the user types until they type quit.\nfunc echoUntilQuit() {\n\tfor {\n\t\tline := ask(\"Type something (or quit): \")\n\t\tif line == \"quit\" {\n\t\t\tfmt.Println(\"Goodbye!\")\n\t\t\treturn\n\t\t}\n\t\tfmt.Println(\"You typed:\", line)\n\t}\n}","imports":["\"fmt\""]},{"text":"// sayText prints one line of text.\nfunc sayText() {\n\tfmt.Println(\"Hello\")\n}","imports":["\"fmt\""]},{"text":"// askText asks a question, waits for the user to type a line, and remembers\n// it as the answer.\nfunc askText() {\n\tanswer = ask(\"What is your name?\" + \" \")\n}","imports":[]},{"text":"// sayAnswer prints a text followed by the last answer the user typed.\nfunc sayAnswer() {\n\tfmt.Println(\"Hello,\", answer)\n}","imports":["\"fmt\""]},{"text":"// sayTextTimes prints a text a number of times. Its line is a call with two\n// inputs, and both come from the request.\nfunc sayTextTimes() {\n\tsayTimes(\"Hello\", 3)\n}","imports":[]},{"text":"// sayTextCounted prints a text a number of times with the count in front of\n// each line.\nfunc sayTextCounted() {\n\tsayCounted(\"Hello\", 3)\n}","imports":[]},{"text":"// sayTextNumber prints a text followed by a number from the request.\nfunc sayTextNumber() {\n\tfmt.Println(\"Total:\", 5)\n}","imports":["\"fmt\""]},{"text":"// sayAnswerTimes prints a text and the last answer the user typed, a number\n// of times. The first input of sayTimes is put together from the text and\n// the answer.\nfunc sayAnswerTimes() {\n\tsayTimes(\"Hello,\"+\" \"+answer, 3)\n}","imports":[]}],"names":["sayHello","countUp","printTriangle","showDateAndTime","greetByName","addTwoNumbers","printTimesTable","checkEvenOrOdd","reverseText","countWords","convertCelsius","echoUntilQuit","sayText","askText","sayAnswer","sayTextTimes","sayTextCounted","sayTextNumber","sayAnswerTimes"],"ofExample":[6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],"needs":[[6],[7],[8],[9],[10,1,0],[11,2,1,0],[12,2,1,0],[13,2,1,0],[14,1,0],[15,1,0],[16,1,0],[17,1,0],[18],[19,3,1,0],[20,3],[21,4],[22,5],[23],[24,4,3]],"blanks":[[{"text":true,"at":62,"size":15,"cues":[]}],[{"text":false,"at":126,"size":1,"min":0,"max":1000,"cues":["from"]},{"text":false,"at":139,"size":2,"min":0,"max":1000,"cues":["to"]}],[{"text":false,"at":116,"size":1,"min":1,"max":40,"cues":[]}],[],[],[],[],[],[],[],[],[],[{"text":true,"at":66,"size":7,"cues":[]}],[{"text":true,"at":129,"size":20,"cues":[]}],[{"text":true,"at":103,"size":8,"cues":[]}],[{"text":true,"at":152,"size":7,"cues":[]},{"text":false,"at":161,"size":1,"min":1,"max":1000,"cues":["line","print","repeat","say","show"]}],[{"text":true,"at":127,"size":7,"cues":[]},{"text":false,"at":136,"size":1,"min":1,"max":1000,"cues":["count","print","say","show"]}],[{"text":true,"at":106,"size":8,"cues":[]},{"text":false,"at":116,"size":1,"min":0,"max":1000000,"cues":["and","by","number","print","value"]}],[{"text":true,"at":201,"size":8,"cues":[]},{"text":false,"at":222,"size":1,"min":1,"max":1000,"cues":["answer","answered"]}]],"pieces":[false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,true,true],"funcIds":[0,1,2,3,4,5,6,7,8,9,10,11],"pieceIds":[12,13,14,15,16,17,18],"pieceList":[{"name":"sayText","labels":["say \"Hello\"","print \"Hello\"","show \"Hello\" on the screen","display the message \"Hello\"","write the line \"Hello\"","tell the user \"Hello\"","echo \"Hello\""],"input":[],"output":["Hello"],"source":"// sayText prints one line of text.\n//\n// piece: yes\n// label: say \"Hello\"\n// label: print \"Hello\"\n// label: show \"Hello\" on the screen\n// label: display the message \"Hello\"\n// label: write the line \"Hello\"\n// label: tell the user \"Hello\"\n// label: echo \"Hello\"\n// blank: \"Hello\"\n// output: Hello\nfunc sayText() {\n\tfmt.Println(\"Hello\")\n}"},{"name":"askText","labels":["ask \"What is your name?\"","ask the user \"What is your name?\"","ask the question \"What is your name?\"","prompt the user with \"What is your name?\"","get the user's reply to \"What is your name?\""],"input":["Ada"],"output":["What is your name?"],"source":"// askText asks a question, waits for the user to type a line, and remembers\n// it as the answer.\n//\n// piece: yes\n// label: ask \"What is your name?\"\n// label: ask the user \"What is your name?\"\n// label: ask the question \"What is your name?\"\n// label: prompt the user with \"What is your name?\"\n// label: get the user's reply to \"What is your name?\"\n// blank: \"What is your name?\"\n// input: Ada\n// output: What is your name?\nfunc askText() {\n\tanswer = ask(\"What is your name?\" + \" \")\n}"},{"name":"sayAnswer","labels":["say \"Hello,\" with the answer","say \"Hello,\" and the answer","print \"Hello,\" and what they answered","show \"Hello,\" followed by the answer","answer back with \"Hello,\""],"input":[],"output":["Hello,"],"source":"// sayAnswer prints a text followed by the last answer the user typed.\n//\n// piece: yes\n// label: say \"Hello,\" with the answer\n// label: say \"Hello,\" and the answer\n// label: print \"Hello,\" and what they answered\n// label: show \"Hello,\" followed by the answer\n// label: answer back with \"Hello,\"\n// blank: \"Hello,\"\n// output: Hello,\nfunc sayAnswer() {\n\tfmt.Println(\"Hello,\", answer)\n}"},{"name":"sayTextTimes","labels":["say \"Hello\" 3 times","print \"Hello\" 3 times","repeat \"Hello\" 3 times","show \"Hello\" 3 times","write the line \"Hello\" 3 times","\"Hello\" 3 times","3 times say \"Hello\""],"input":[],"output":["Hello","Hello","Hello"],"source":"// sayTextTimes prints a text a number of times. Its line is a call with two\n// inputs, and both come from the request.\n//\n// piece: yes\n// label: say \"Hello\" 3 times\n// label: print \"Hello\" 3 times\n// label: repeat \"Hello\" 3 times\n// label: show \"Hello\" 3 times\n// label: write the line \"Hello\" 3 times\n// label: \"Hello\" 3 times\n// label: 3 times say \"Hello\"\n// blank: \"Hello\"\n// blank: 3 min 1\n// output: Hello\n// output: Hello\n// output: Hello\nfunc sayTextTimes() {\n\tsayTimes(\"Hello\", 3)\n}"},{"name":"sayTextCounted","labels":["count \"Hello\" 3 times","say \"Hello\" 3 times with the count","print \"Hello\" 3 times and number each line","number the lines and print \"Hello\" 3 times","show \"Hello\" 3 times with a count in front","print \"Hello\" 3 times and count each one","print \"Hello\" 3 times numbered"],"input":[],"output":["1 Hello","2 Hello","3 Hello"],"source":"// sayTextCounted prints a text a number of times with the count in front of\n// each line.\n//\n// piece: yes\n// label: count \"Hello\" 3 times\n// label: say \"Hello\" 3 times with the count\n// label: print \"Hello\" 3 times and number each line\n// label: number the lines and print \"Hello\" 3 times\n// label: show \"Hello\" 3 times with a count in front\n// label: print \"Hello\" 3 times and count each one\n// label: print \"Hello\" 3 times numbered\n// blank: \"Hello\"\n// blank: 3 min 1\n// output: 1 Hello\n// output: 2 Hello\n// output: 3 Hello\nfunc sayTextCounted() {\n\tsayCounted(\"Hello\", 3)\n}"},{"name":"sayTextNumber","labels":["print \"Total:\" 5","say \"Total:\" and the number 5","show \"Total:\" with the number 5","print \"Total:\" followed by 5","write \"Total:\" then the value 5","display \"Total:\" and 5"],"input":[],"output":["Total: 5"],"source":"// sayTextNumber prints a text followed by a number from the request.\n//\n// piece: yes\n// label: print \"Total:\" 5\n// label: say \"Total:\" and the number 5\n// label: show \"Total:\" with the number 5\n// label: print \"Total:\" followed by 5\n// label: write \"Total:\" then the value 5\n// label: display \"Total:\" and 5\n// blank: \"Total:\"\n// blank: 5 max 1000000\n// output: Total: 5\nfunc sayTextNumber() {\n\tfmt.Println(\"Total:\", 5)\n}"},{"name":"sayAnswerTimes","labels":["say \"Hello,\" with the answer 3 times","say \"Hello,\" and the answer 3 times","print \"Hello,\" and what they answered 3 times","repeat \"Hello,\" with the answer 3 times","show \"Hello,\" followed by the answer 3 times"],"input":[],"output":["Hello,","Hello,","Hello,"],"source":"// sayAnswerTimes prints a text and the last answer the user typed, a number\n// of times. The first input of sayTimes is put together from the text and\n// the answer.\n//\n// piece: yes\n// label: say \"Hello,\" with the answer 3 times\n// label: say \"Hello,\" and the answer 3 times\n// label: print \"Hello,\" and what they answered 3 times\n// label: repeat \"Hello,\" with the answer 3 times\n// label: show \"Hello,\" followed by the answer 3 times\n// blank: \"Hello,\"\n// blank: 3 min 1\n// output: Hello,\n// output: Hello,\n// output: Hello,\nfunc sayAnswerTimes() {\n\tsayTimes(\"Hello,\"+\" \"+answer, 3)\n}"}]}</script>
+<script type="application/json" id="data-plan">{"units":[{"names":["keyboard"],"text":"// keyboard reads what the user types.\nvar keyboard = bufio.NewReader(os.Stdin)","imports":["\"bufio\"","\"os\""],"checks":[]},{"names":["ask"],"text":"// ask prints a question and returns the line the user types. The program\n// ends if there is nothing left to read.\nfunc ask(question string) string {\n\tfmt.Print(question)\n\tline, err := keyboard.ReadString('\\n')\n\tif err != nil && line == \"\" {\n\t\tfmt.Println()\n\t\tos.Exit(0)\n\t}\n\treturn strings.TrimSpace(line)\n}","imports":["\"fmt\"","\"os\"","\"strings\""],"checks":[]},{"names":["askNumber"],"text":"// askNumber asks until the user types a whole number.\nfunc askNumber(question string) int {\n\tfor {\n\t\tnumber, err := strconv.Atoi(ask(question))\n\t\tif err == nil {\n\t\t\treturn number\n\t\t}\n\t\tfmt.Println(\"Please type a whole number, such as 42.\")\n\t}\n}","imports":["\"strconv\"","\"fmt\""],"checks":[]},{"names":["answer"],"text":"// answer holds the last line the user typed when a piece asked a question.\nvar answer string","imports":[],"checks":[]},{"names":["sayTimes"],"text":"// sayTimes prints a text a number of times. It has two inputs: the text,\n// and how many times to print it.\nfunc sayTimes(text string, times int) {\n\tfor count := 1; count \u003c= times; count++ {\n\t\tfmt.Println(text)\n\t}\n}","imports":["\"fmt\""],"checks":[]},{"names":["sayCounted"],"text":"// sayCounted prints a text a number of times and puts the count in front\n// of each line, so the lines start with 1, 2, 3 and so on.\nfunc sayCounted(text string, times int) {\n\tfor count := 1; count \u003c= times; count++ {\n\t\tfmt.Println(count, text)\n\t}\n}","imports":["\"fmt\""],"checks":[]},{"names":["add"],"text":"// add returns the sum of two whole numbers.\nfunc add(a, b int) int {\n\treturn a + b\n}","imports":[],"checks":[{"call":"add(2, 3)","want":"5"},{"call":"add(0, 0)","want":"0"},{"call":"add(-4, 9)","want":"5"}],"source":"// add returns the sum of two whole numbers.\n//\n// test: add(2, 3) = 5\n// test: add(0, 0) = 0\n// test: add(-4, 9) = 5\nfunc add(a, b int) int {\n\treturn a + b\n}"},{"names":["subtract"],"text":"// subtract takes the second number away from the first.\nfunc subtract(a, b int) int {\n\treturn a - b\n}","imports":[],"checks":[{"call":"subtract(10, 3)","want":"7"},{"call":"subtract(3, 10)","want":"-7"},{"call":"subtract(5, 5)","want":"0"}],"source":"// subtract takes the second number away from the first.\n//\n// test: subtract(10, 3) = 7\n// test: subtract(3, 10) = -7\n// test: subtract(5, 5) = 0\nfunc subtract(a, b int) int {\n\treturn a - b\n}"},{"names":["multiply"],"text":"// multiply returns the product of two whole numbers.\nfunc multiply(a, b int) int {\n\treturn a * b\n}","imports":[],"checks":[{"call":"multiply(4, 5)","want":"20"},{"call":"multiply(7, 0)","want":"0"},{"call":"multiply(-3, 6)","want":"-18"}],"source":"// multiply returns the product of two whole numbers.\n//\n// test: multiply(4, 5) = 20\n// test: multiply(7, 0) = 0\n// test: multiply(-3, 6) = -18\nfunc multiply(a, b int) int {\n\treturn a * b\n}"},{"names":["divide"],"text":"// divide returns how many times the second number fits into the first.\n// The second number must not be 0.\nfunc divide(a, b int) int {\n\treturn a / b\n}","imports":[],"checks":[{"call":"divide(20, 4)","want":"5"},{"call":"divide(7, 2)","want":"3"},{"call":"divide(0, 9)","want":"0"}],"source":"// divide returns how many times the second number fits into the first.\n// The second number must not be 0.\n//\n// test: divide(20, 4) = 5\n// test: divide(7, 2) = 3\n// test: divide(0, 9) = 0\nfunc divide(a, b int) int {\n\treturn a / b\n}"},{"names":["remainder"],"text":"// remainder returns what is left over when the first number is divided by\n// the second. The second number must not be 0.\nfunc remainder(a, b int) int {\n\treturn a % b\n}","imports":[],"checks":[{"call":"remainder(7, 2)","want":"1"},{"call":"remainder(20, 4)","want":"0"},{"call":"remainder(3, 10)","want":"3"}],"source":"// remainder returns what is left over when the first number is divided by\n// the second. The second number must not be 0.\n//\n// test: remainder(7, 2) = 1\n// test: remainder(20, 4) = 0\n// test: remainder(3, 10) = 3\nfunc remainder(a, b int) int {\n\treturn a % b\n}"},{"names":["square"],"text":"// square returns a number multiplied by itself.\nfunc square(n int) int {\n\treturn n * n\n}","imports":[],"checks":[{"call":"square(7)","want":"49"},{"call":"square(0)","want":"0"},{"call":"square(-3)","want":"9"}],"source":"// square returns a number multiplied by itself.\n//\n// test: square(7) = 49\n// test: square(0) = 0\n// test: square(-3) = 9\nfunc square(n int) int {\n\treturn n * n\n}"},{"names":["power"],"text":"// power multiplies a number by itself: power(2, 3) is 2 x 2 x 2.\nfunc power(base, exponent int) int {\n\tresult := 1\n\tfor step := 0; step \u003c exponent; step++ {\n\t\tresult *= base\n\t}\n\treturn result\n}","imports":[],"checks":[{"call":"power(2, 10)","want":"1024"},{"call":"power(10, 3)","want":"1000"},{"call":"power(3, 1)","want":"3"},{"call":"power(5, 0)","want":"1"}],"source":"// power multiplies a number by itself: power(2, 3) is 2 x 2 x 2.\n//\n// test: power(2, 10) = 1024\n// test: power(10, 3) = 1000\n// test: power(3, 1) = 3\n// test: power(5, 0) = 1\nfunc power(base, exponent int) int {\n\tresult := 1\n\tfor step := 0; step \u003c exponent; step++ {\n\t\tresult *= base\n\t}\n\treturn result\n}"},{"names":["factorial"],"text":"// factorial multiplies the whole numbers from 1 up to a number:\n// factorial(4) is 1 x 2 x 3 x 4.\nfunc factorial(n int) int {\n\tresult := 1\n\tfor number := 2; number \u003c= n; number++ {\n\t\tresult *= number\n\t}\n\treturn result\n}","imports":[],"checks":[{"call":"factorial(5)","want":"120"},{"call":"factorial(1)","want":"1"},{"call":"factorial(0)","want":"1"},{"call":"factorial(10)","want":"3628800"}],"source":"// factorial multiplies the whole numbers from 1 up to a number:\n// factorial(4) is 1 x 2 x 3 x 4.\n//\n// test: factorial(5) = 120\n// test: factorial(1) = 1\n// test: factorial(0) = 1\n// test: factorial(10) = 3628800\nfunc factorial(n int) int {\n\tresult := 1\n\tfor number := 2; number \u003c= n; number++ {\n\t\tresult *= number\n\t}\n\treturn result\n}"},{"names":["largest"],"text":"// largest returns the bigger of two whole numbers.\nfunc largest(a, b int) int {\n\tif a > b {\n\t\treturn a\n\t}\n\treturn b\n}","imports":[],"checks":[{"call":"largest(3, 9)","want":"9"},{"call":"largest(9, 3)","want":"9"},{"call":"largest(-2, -8)","want":"-2"},{"call":"largest(4, 4)","want":"4"}],"source":"// largest returns the bigger of two whole numbers.\n//\n// test: largest(3, 9) = 9\n// test: largest(9, 3) = 9\n// test: largest(-2, -8) = -2\n// test: largest(4, 4) = 4\nfunc largest(a, b int) int {\n\tif a > b {\n\t\treturn a\n\t}\n\treturn b\n}"},{"names":["average"],"text":"// average returns the mean of three whole numbers.\nfunc average(a, b, c int) float64 {\n\treturn float64(a+b+c) / 3\n}","imports":[],"checks":[{"call":"average(4, 8, 9)","want":"7"},{"call":"average(70, 80, 90)","want":"80"},{"call":"average(1, 2, 6)","want":"3"},{"call":"average(0, 0, 0)","want":"0"}],"source":"// average returns the mean of three whole numbers.\n//\n// test: average(4, 8, 9) = 7\n// test: average(70, 80, 90) = 80\n// test: average(1, 2, 6) = 3\n// test: average(0, 0, 0) = 0\nfunc average(a, b, c int) float64 {\n\treturn float64(a+b+c) / 3\n}"},{"names":["area"],"text":"// area returns the area of a rectangle.\nfunc area(width, height int) int {\n\treturn width * height\n}","imports":[],"checks":[{"call":"area(3, 4)","want":"12"},{"call":"area(5, 1)","want":"5"},{"call":"area(0, 9)","want":"0"}],"source":"// area returns the area of a rectangle.\n//\n// test: area(3, 4) = 12\n// test: area(5, 1) = 5\n// test: area(0, 9) = 0\nfunc area(width, height int) int {\n\treturn width * height\n}"},{"names":["perimeter"],"text":"// perimeter returns the distance around a rectangle.\nfunc perimeter(width, height int) int {\n\treturn 2 * (width + height)\n}","imports":[],"checks":[{"call":"perimeter(3, 4)","want":"14"},{"call":"perimeter(1, 1)","want":"4"},{"call":"perimeter(10, 0)","want":"20"}],"source":"// perimeter returns the distance around a rectangle.\n//\n// test: perimeter(3, 4) = 14\n// test: perimeter(1, 1) = 4\n// test: perimeter(10, 0) = 20\nfunc perimeter(width, height int) int {\n\treturn 2 * (width + height)\n}"},{"names":["percentOf"],"text":"// percentOf returns a percentage of an amount: percentOf(20, 50) is 20\n// percent of 50.\nfunc percentOf(percent, amount float64) float64 {\n\treturn percent * amount / 100\n}","imports":[],"checks":[{"call":"percentOf(20, 50)","want":"10"},{"call":"percentOf(50, 9)","want":"4.5"},{"call":"percentOf(100, 7)","want":"7"},{"call":"percentOf(0, 80)","want":"0"}],"source":"// percentOf returns a percentage of an amount: percentOf(20, 50) is 20\n// percent of 50.\n//\n// test: percentOf(20, 50) = 10\n// test: percentOf(50, 9) = 4.5\n// test: percentOf(100, 7) = 7\n// test: percentOf(0, 80) = 0\nfunc percentOf(percent, amount float64) float64 {\n\treturn percent * amount / 100\n}"},{"names":["sumBetween"],"text":"// sumBetween adds the whole numbers from a first number up to a last\n// number.\nfunc sumBetween(first, last int) int {\n\ttotal := 0\n\tfor number := first; number \u003c= last; number++ {\n\t\ttotal += number\n\t}\n\treturn total\n}","imports":[],"checks":[{"call":"sumBetween(1, 10)","want":"55"},{"call":"sumBetween(1, 100)","want":"5050"},{"call":"sumBetween(5, 5)","want":"5"},{"call":"sumBetween(3, 2)","want":"0"}],"source":"// sumBetween adds the whole numbers from a first number up to a last\n// number.\n//\n// test: sumBetween(1, 10) = 55\n// test: sumBetween(1, 100) = 5050\n// test: sumBetween(5, 5) = 5\n// test: sumBetween(3, 2) = 0\nfunc sumBetween(first, last int) int {\n\ttotal := 0\n\tfor number := first; number \u003c= last; number++ {\n\t\ttotal += number\n\t}\n\treturn total\n}"},{"names":["isPrime"],"text":"// isPrime reports whether a number is prime: it can be divided by 1 and by\n// itself, and by nothing else.\nfunc isPrime(n int) bool {\n\tif n \u003c 2 {\n\t\treturn false\n\t}\n\tfor divisor := 2; divisor*divisor \u003c= n; divisor++ {\n\t\tif n%divisor == 0 {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}","imports":[],"checks":[{"call":"isPrime(7)","want":"true"},{"call":"isPrime(9)","want":"false"},{"call":"isPrime(2)","want":"true"},{"call":"isPrime(1)","want":"false"},{"call":"isPrime(97)","want":"true"}],"source":"// isPrime reports whether a number is prime: it can be divided by 1 and by\n// itself, and by nothing else.\n//\n// test: isPrime(7) = true\n// test: isPrime(9) = false\n// test: isPrime(2) = true\n// test: isPrime(1) = false\n// test: isPrime(97) = true\nfunc isPrime(n int) bool {\n\tif n \u003c 2 {\n\t\treturn false\n\t}\n\tfor divisor := 2; divisor*divisor \u003c= n; divisor++ {\n\t\tif n%divisor == 0 {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}"},{"names":["isLeapYear"],"text":"// isLeapYear reports whether a year has 366 days.\nfunc isLeapYear(year int) bool {\n\treturn year%4 == 0 && (year%100 != 0 || year%400 == 0)\n}","imports":[],"checks":[{"call":"isLeapYear(2024)","want":"true"},{"call":"isLeapYear(2023)","want":"false"},{"call":"isLeapYear(1900)","want":"false"},{"call":"isLeapYear(2000)","want":"true"}],"source":"// isLeapYear reports whether a year has 366 days.\n//\n// test: isLeapYear(2024) = true\n// test: isLeapYear(2023) = false\n// test: isLeapYear(1900) = false\n// test: isLeapYear(2000) = true\nfunc isLeapYear(year int) bool {\n\treturn year%4 == 0 && (year%100 != 0 || year%400 == 0)\n}"},{"names":["letterGrade"],"text":"// letterGrade turns a score out of 100 into a letter.\nfunc letterGrade(score int) string {\n\tswitch {\n\tcase score >= 90:\n\t\treturn \"A\"\n\tcase score >= 80:\n\t\treturn \"B\"\n\tcase score >= 70:\n\t\treturn \"C\"\n\tcase score >= 60:\n\t\treturn \"D\"\n\t}\n\treturn \"F\"\n}","imports":[],"checks":[{"call":"letterGrade(95)","want":"\"A\""},{"call":"letterGrade(90)","want":"\"A\""},{"call":"letterGrade(85)","want":"\"B\""},{"call":"letterGrade(72)","want":"\"C\""},{"call":"letterGrade(65)","want":"\"D\""},{"call":"letterGrade(40)","want":"\"F\""}],"source":"// letterGrade turns a score out of 100 into a letter.\n//\n// test: letterGrade(95) = \"A\"\n// test: letterGrade(90) = \"A\"\n// test: letterGrade(85) = \"B\"\n// test: letterGrade(72) = \"C\"\n// test: letterGrade(65) = \"D\"\n// test: letterGrade(40) = \"F\"\nfunc letterGrade(score int) string {\n\tswitch {\n\tcase score >= 90:\n\t\treturn \"A\"\n\tcase score >= 80:\n\t\treturn \"B\"\n\tcase score >= 70:\n\t\treturn \"C\"\n\tcase score >= 60:\n\t\treturn \"D\"\n\t}\n\treturn \"F\"\n}"},{"names":["sayHello"],"text":"// sayHello prints a greeting.\nfunc sayHello() {\n\tfmt.Println(\"Hello, world!\")\n}","imports":["\"fmt\""],"checks":[]},{"names":["countUp"],"text":"// countUp prints the whole numbers from a first number up to a last\n// number, one per line.\nfunc countUp() {\n\tfor number := 1; number \u003c= 10; number++ {\n\t\tfmt.Println(number)\n\t}\n}","imports":["\"fmt\""],"checks":[]},{"names":["printTriangle"],"text":"// printTriangle draws a triangle of stars, one more star on each row.\nfunc printTriangle() {\n\tfor row := 1; row \u003c= 5; row++ {\n\t\tfmt.Println(strings.Repeat(\"*\", row))\n\t}\n}","imports":["\"fmt\"","\"strings\""],"checks":[]},{"names":["showDateAndTime"],"text":"// showDateAndTime prints today's date and the current time.\nfunc showDateAndTime() {\n\tnow := time.Now()\n\tfmt.Println(\"Today is\", now.Format(\"Monday, 2 January 2006\"))\n\tfmt.Println(\"The time is\", now.Format(\"15:04\"))\n}","imports":["\"time\"","\"fmt\""],"checks":[]},{"names":["greetByName"],"text":"// greetByName asks for a name and says hello to that person.\nfunc greetByName() {\n\tname := ask(\"What is your name? \")\n\tfmt.Printf(\"Hello, %s!\\n\", name)\n}","imports":["\"fmt\""],"checks":[]},{"names":["addTwoNumbers"],"text":"// addTwoNumbers asks for two whole numbers and prints their sum.\nfunc addTwoNumbers() {\n\tfirst := askNumber(\"First number: \")\n\tsecond := askNumber(\"Second number: \")\n\tfmt.Printf(\"%d + %d = %d\\n\", first, second, first+second)\n}","imports":["\"fmt\""],"checks":[]},{"names":["printTimesTable"],"text":"// printTimesTable asks for a number and prints its times table up to 10.\nfunc printTimesTable() {\n\tnumber := askNumber(\"Which times table? \")\n\tfor step := 1; step \u003c= 10; step++ {\n\t\tfmt.Printf(\"%d x %d = %d\\n\", number, step, number*step)\n\t}\n}","imports":["\"fmt\""],"checks":[]},{"names":["checkEvenOrOdd"],"text":"// checkEvenOrOdd asks for a whole number and says whether it is even or odd.\nfunc checkEvenOrOdd() {\n\tnumber := askNumber(\"Type a whole number: \")\n\tif number%2 == 0 {\n\t\tfmt.Println(number, \"is even.\")\n\t} else {\n\t\tfmt.Println(number, \"is odd.\")\n\t}\n}","imports":["\"fmt\""],"checks":[]},{"names":["reverseText"],"text":"// reverseText asks for some text and prints it backwards.\nfunc reverseText() {\n\tletters := []rune(ask(\"Type some text: \"))\n\tfor left, right := 0, len(letters)-1; left \u003c right; left, right = left+1, right-1 {\n\t\tletters[left], letters[right] = letters[right], letters[left]\n\t}\n\tfmt.Println(string(letters))\n}","imports":["\"fmt\""],"checks":[]},{"names":["countWords"],"text":"// countWords asks for a sentence and prints how many words it has.\nfunc countWords() {\n\tsentence := ask(\"Type a sentence: \")\n\tfmt.Println(\"Number of words:\", len(strings.Fields(sentence)))\n}","imports":["\"fmt\"","\"strings\""],"checks":[]},{"names":["convertCelsius"],"text":"// convertCelsius asks for a temperature in Celsius and prints it in Fahrenheit.\nfunc convertCelsius() {\n\tcelsius, err := strconv.ParseFloat(ask(\"Temperature in Celsius: \"), 64)\n\tif err != nil {\n\t\tfmt.Println(\"That is not a number.\")\n\t\treturn\n\t}\n\tfmt.Printf(\"%.1f°C is %.1f°F\\n\", celsius, celsius*9/5+32)\n}","imports":["\"strconv\"","\"fmt\""],"checks":[]},{"names":["echoUntilQuit"],"text":"// echoUntilQuit repeats every line the user types until they type quit.\nfunc echoUntilQuit() {\n\tfor {\n\t\tline := ask(\"Type something (or quit): \")\n\t\tif line == \"quit\" {\n\t\t\tfmt.Println(\"Goodbye!\")\n\t\t\treturn\n\t\t}\n\t\tfmt.Println(\"You typed:\", line)\n\t}\n}","imports":["\"fmt\""],"checks":[]},{"names":["subtractTwoNumbers"],"text":"// subtractTwoNumbers asks for two whole numbers and prints the difference.\nfunc subtractTwoNumbers() {\n\tfirst := askNumber(\"First number: \")\n\tsecond := askNumber(\"Number to take away: \")\n\tfmt.Printf(\"%d - %d = %d\\n\", first, second, subtract(first, second))\n}","imports":["\"fmt\""],"checks":[]},{"names":["multiplyTwoNumbers"],"text":"// multiplyTwoNumbers asks for two whole numbers and prints their product.\nfunc multiplyTwoNumbers() {\n\tfirst := askNumber(\"First number: \")\n\tsecond := askNumber(\"Second number: \")\n\tfmt.Printf(\"%d x %d = %d\\n\", first, second, multiply(first, second))\n}","imports":["\"fmt\""],"checks":[]},{"names":["divideTwoNumbers"],"text":"// divideTwoNumbers asks for two whole numbers and prints how many times the\n// second fits into the first, and what is left over.\nfunc divideTwoNumbers() {\n\ttotal := askNumber(\"Number to divide: \")\n\tparts := askNumber(\"Divide it by: \")\n\tif parts == 0 {\n\t\tfmt.Println(\"A number cannot be divided by 0.\")\n\t\treturn\n\t}\n\tfmt.Printf(\"%d divided by %d is %d, with %d left over\\n\", total, parts, divide(total, parts), remainder(total, parts))\n}","imports":["\"fmt\""],"checks":[]},{"names":["findLargest"],"text":"// findLargest asks for three whole numbers and prints the largest.\nfunc findLargest() {\n\tfirst := askNumber(\"First number: \")\n\tsecond := askNumber(\"Second number: \")\n\tthird := askNumber(\"Third number: \")\n\tfmt.Println(\"The largest is\", largest(largest(first, second), third))\n}","imports":["\"fmt\""],"checks":[]},{"names":["averageOfThree"],"text":"// averageOfThree asks for three scores and prints their average.\nfunc averageOfThree() {\n\tfirst := askNumber(\"First score: \")\n\tsecond := askNumber(\"Second score: \")\n\tthird := askNumber(\"Third score: \")\n\tfmt.Printf(\"The average is %.1f\\n\", average(first, second, third))\n}","imports":["\"fmt\""],"checks":[]},{"names":["rectangleArea"],"text":"// rectangleArea asks for the sides of a rectangle and prints its area and\n// the distance around it.\nfunc rectangleArea() {\n\twidth := askNumber(\"Width: \")\n\theight := askNumber(\"Height: \")\n\tfmt.Println(\"Area:\", area(width, height))\n\tfmt.Println(\"Perimeter:\", perimeter(width, height))\n}","imports":["\"fmt\""],"checks":[]},{"names":["squareNumber"],"text":"// squareNumber asks for a whole number and prints its square.\nfunc squareNumber() {\n\tnumber := askNumber(\"Type a whole number: \")\n\tfmt.Printf(\"%d squared is %d\\n\", number, square(number))\n}","imports":["\"fmt\""],"checks":[]},{"names":["factorialOf"],"text":"// factorialOf asks for a whole number and prints its factorial.\nfunc factorialOf() {\n\tnumber := askNumber(\"Type a whole number from 0 to 20: \")\n\tif number \u003c 0 || number > 20 {\n\t\tfmt.Println(\"That number is outside 0 to 20.\")\n\t\treturn\n\t}\n\tfmt.Printf(\"%d! = %d\\n\", number, factorial(number))\n}","imports":["\"fmt\""],"checks":[]},{"names":["checkPrime"],"text":"// checkPrime asks for a whole number and says whether it is a prime number.\nfunc checkPrime() {\n\tnumber := askNumber(\"Type a whole number: \")\n\tif isPrime(number) {\n\t\tfmt.Println(number, \"is a prime number.\")\n\t} else {\n\t\tfmt.Println(number, \"is not a prime number.\")\n\t}\n}","imports":["\"fmt\""],"checks":[]},{"names":["countDown"],"text":"// countDown prints the whole numbers from a first number down to a last\n// number, one per line.\nfunc countDown() {\n\tfor number := 10; number >= 1; number-- {\n\t\tfmt.Println(number)\n\t}\n}","imports":["\"fmt\""],"checks":[]},{"names":["changeDue"],"text":"// changeDue asks what something costs and how much was paid, and prints the\n// change.\nfunc changeDue() {\n\tprice := askNumber(\"Price: \")\n\tpaid := askNumber(\"Money paid: \")\n\tif paid \u003c price {\n\t\tfmt.Println(\"That is not enough money. You still owe\", subtract(price, paid))\n\t\treturn\n\t}\n\tfmt.Println(\"Your change is\", subtract(paid, price))\n}","imports":["\"fmt\""],"checks":[]},{"names":["gradeLetter"],"text":"// gradeLetter asks for a test score and prints the letter grade.\nfunc gradeLetter() {\n\tscore := askNumber(\"Score out of 100: \")\n\tfmt.Println(\"Your grade is\", letterGrade(score))\n}","imports":["\"fmt\""],"checks":[]},{"names":["checkLeapYear"],"text":"// checkLeapYear asks for a year and says whether it is a leap year.\nfunc checkLeapYear() {\n\tyear := askNumber(\"Year: \")\n\tif isLeapYear(year) {\n\t\tfmt.Println(year, \"is a leap year.\")\n\t} else {\n\t\tfmt.Println(year, \"is not a leap year.\")\n\t}\n}","imports":["\"fmt\""],"checks":[]},{"names":["sumUpTo"],"text":"// sumUpTo adds the whole numbers from a first number up to a last number\n// and prints the total.\nfunc sumUpTo() {\n\tfirst, last := 1, 100\n\tfmt.Println(\"The numbers from\", first, \"to\", last, \"add up to\", sumBetween(first, last))\n}","imports":["\"fmt\""],"checks":[]},{"names":["sayText"],"text":"// sayText prints one line of text.\nfunc sayText() {\n\tfmt.Println(\"Hello\")\n}","imports":["\"fmt\""],"checks":[]},{"names":["askText"],"text":"// askText asks a question, waits for the user to type a line, and remembers\n// it as the answer.\nfunc askText() {\n\tanswer = ask(\"What is your name?\" + \" \")\n}","imports":[],"checks":[]},{"names":["sayAnswer"],"text":"// sayAnswer prints a text followed by the last answer the user typed.\nfunc sayAnswer() {\n\tfmt.Println(\"Hello,\", answer)\n}","imports":["\"fmt\""],"checks":[]},{"names":["sayTextTimes"],"text":"// sayTextTimes prints a text a number of times. Its line is a call with two\n// inputs, and both come from the request.\nfunc sayTextTimes() {\n\tsayTimes(\"Hello\", 3)\n}","imports":[],"checks":[]},{"names":["sayTextCounted"],"text":"// sayTextCounted prints a text a number of times with the count in front of\n// each line.\nfunc sayTextCounted() {\n\tsayCounted(\"Hello\", 3)\n}","imports":[],"checks":[]},{"names":["sayTextNumber"],"text":"// sayTextNumber prints a text followed by a number from the request.\nfunc sayTextNumber() {\n\tfmt.Println(\"Total:\", 5)\n}","imports":["\"fmt\""],"checks":[]},{"names":["sayAnswerTimes"],"text":"// sayAnswerTimes prints a text and the last answer the user typed, a number\n// of times. The first input of sayTimes is put together from the text and\n// the answer.\nfunc sayAnswerTimes() {\n\tsayTimes(\"Hello,\"+\" \"+answer, 3)\n}","imports":[],"checks":[]},{"names":["sayTextSum"],"text":"// sayTextSum prints a text and the sum of two numbers from the request.\n// Its line calls add, a helper that gives back a result.\nfunc sayTextSum() {\n\tfmt.Println(\"Sum:\", add(2, 3))\n}","imports":["\"fmt\""],"checks":[]},{"names":["sayTextDifference"],"text":"// sayTextDifference prints a text and the first number of the request with\n// the second taken away.\nfunc sayTextDifference() {\n\tfmt.Println(\"Left:\", subtract(10, 3))\n}","imports":["\"fmt\""],"checks":[]},{"names":["sayTextProduct"],"text":"// sayTextProduct prints a text and two numbers of the request multiplied.\nfunc sayTextProduct() {\n\tfmt.Println(\"Product:\", multiply(4, 5))\n}","imports":["\"fmt\""],"checks":[]},{"names":["sayTextQuotient"],"text":"// sayTextQuotient prints a text and how many times the second number of the\n// request fits into the first.\nfunc sayTextQuotient() {\n\tfmt.Println(\"Each:\", divide(20, 4))\n}","imports":["\"fmt\""],"checks":[]},{"names":["sayTextSquare"],"text":"// sayTextSquare prints a text and the square of a number from the request.\nfunc sayTextSquare() {\n\tfmt.Println(\"Square:\", square(7))\n}","imports":["\"fmt\""],"checks":[]},{"names":["sayTextPower"],"text":"// sayTextPower prints a text and one number of the request raised to the\n// power of another.\nfunc sayTextPower() {\n\tfmt.Println(\"Power:\", power(2, 10))\n}","imports":["\"fmt\""],"checks":[]},{"names":["sayTextFactorial"],"text":"// sayTextFactorial prints a text and the factorial of a number from the\n// request.\nfunc sayTextFactorial() {\n\tfmt.Println(\"Ways:\", factorial(5))\n}","imports":["\"fmt\""],"checks":[]},{"names":["sayTextArea"],"text":"// sayTextArea prints a text and the area of a rectangle whose sides are in\n// the request.\nfunc sayTextArea() {\n\tfmt.Println(\"Area:\", area(3, 4))\n}","imports":["\"fmt\""],"checks":[]},{"names":["sayTextLargest"],"text":"// sayTextLargest prints a text and the bigger of two numbers from the\n// request. The result is one of the two numbers, so it is not in an output\n// line: the test lines of largest check it.\nfunc sayTextLargest() {\n\tfmt.Println(\"Biggest:\", largest(3, 9))\n}","imports":["\"fmt\""],"checks":[]},{"names":["sayTextAverage"],"text":"// sayTextAverage prints a text and the average of three numbers from the\n// request.\nfunc sayTextAverage() {\n\tfmt.Println(\"Average:\", average(4, 8, 9))\n}","imports":["\"fmt\""],"checks":[]},{"names":["sayTextPercent"],"text":"// sayTextPercent prints a text and a percentage of an amount. Both numbers\n// come from the request.\nfunc sayTextPercent() {\n\tfmt.Println(\"Tip:\", percentOf(20, 50))\n}","imports":["\"fmt\""],"checks":[]}],"names":["sayHello","countUp","printTriangle","showDateAndTime","greetByName","addTwoNumbers","printTimesTable","checkEvenOrOdd","reverseText","countWords","convertCelsius","echoUntilQuit","subtractTwoNumbers","multiplyTwoNumbers","divideTwoNumbers","findLargest","averageOfThree","rectangleArea","squareNumber","factorialOf","checkPrime","countDown","changeDue","gradeLetter","checkLeapYear","sumUpTo","sayText","askText","sayAnswer","sayTextTimes","sayTextCounted","sayTextNumber","sayAnswerTimes","sayTextSum","sayTextDifference","sayTextProduct","sayTextQuotient","sayTextSquare","sayTextPower","sayTextFactorial","sayTextArea","sayTextLargest","sayTextAverage","sayTextPercent"],"ofExample":[23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66],"needs":[[23],[24],[25],[26],[27,1,0],[28,2,1,0],[29,2,1,0],[30,2,1,0],[31,1,0],[32,1,0],[33,1,0],[34,1,0],[35,2,7,1,0],[36,2,8,1,0],[37,2,9,10,1,0],[38,2,14,1,0],[39,2,15,1,0],[40,2,16,17,1,0],[41,2,11,1,0],[42,2,13,1,0],[43,2,20,1,0],[44],[45,2,7,1,0],[46,2,22,1,0],[47,2,21,1,0],[48,19],[49],[50,3,1,0],[51,3],[52,4],[53,5],[54],[55,4,3],[56,6],[57,7],[58,8],[59,9],[60,11],[61,12],[62,13],[63,16],[64,14],[65,15],[66,18]],"blanks":[[{"text":true,"at":62,"size":15,"cues":[]}],[{"text":false,"at":126,"size":1,"min":0,"max":1000,"cues":["from"]},{"text":false,"at":139,"size":2,"min":0,"max":1000,"cues":["to"]}],[{"text":false,"at":116,"size":1,"min":1,"max":40,"cues":[]}],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[{"text":false,"at":146,"size":1,"min":0,"max":1000,"cues":["to"]},{"text":false,"at":132,"size":2,"min":0,"max":1000,"cues":["from"]}],[],[],[],[{"text":false,"at":132,"size":1,"min":0,"max":1000,"cues":["from","numbers"]},{"text":false,"at":135,"size":3,"min":0,"max":1000,"cues":["to"]}],[{"text":true,"at":66,"size":7,"cues":[]}],[{"text":true,"at":129,"size":20,"cues":[]}],[{"text":true,"at":103,"size":8,"cues":[]}],[{"text":true,"at":152,"size":7,"cues":[]},{"text":false,"at":161,"size":1,"min":1,"max":1000,"cues":["line","print","repeat","say","show"]}],[{"text":true,"at":127,"size":7,"cues":[]},{"text":false,"at":136,"size":1,"min":1,"max":1000,"cues":["count","print","say","show"]}],[{"text":true,"at":106,"size":8,"cues":[]},{"text":false,"at":116,"size":1,"min":0,"max":1000000,"cues":["and","by","number","print","value"]}],[{"text":true,"at":201,"size":8,"cues":[]},{"text":false,"at":222,"size":1,"min":1,"max":1000,"cues":["answer","answered"]}],[{"text":true,"at":164,"size":6,"cues":[]},{"text":false,"at":176,"size":1,"min":0,"max":1000000,"cues":["add","of","print","show"]},{"text":false,"at":179,"size":1,"min":0,"max":1000000,"cues":["+","and","plus","to"]}],[{"text":true,"at":142,"size":7,"cues":[]},{"text":false,"at":160,"size":2,"min":0,"max":1000000,"cues":["between","from","print","say","show"]},{"text":false,"at":164,"size":1,"min":0,"max":1000000,"cues":["-","and","away","minus","subtract"]}],[{"text":true,"at":112,"size":10,"cues":[]},{"text":false,"at":133,"size":1,"min":0,"max":1000,"cues":["multiply","of","print","write"]},{"text":false,"at":136,"size":1,"min":0,"max":1000,"cues":["and","by","times","x"]}],[{"text":true,"at":147,"size":7,"cues":[]},{"text":false,"at":163,"size":2,"min":0,"max":1000000,"cues":["divide","of","print","show"]},{"text":false,"at":167,"size":1,"min":1,"max":1000,"cues":["and","between","by"]}],[{"text":true,"at":112,"size":9,"cues":[]},{"text":false,"at":130,"size":1,"min":0,"max":1000,"cues":["of","print","square"]}],[{"text":true,"at":130,"size":8,"cues":[]},{"text":false,"at":146,"size":1,"min":0,"max":10,"cues":["print","raise","say","show"]},{"text":false,"at":149,"size":2,"min":0,"max":10,"cues":["of","power"]}],[{"text":true,"at":124,"size":7,"cues":[]},{"text":false,"at":143,"size":1,"min":0,"max":20,"cues":["factorial","of","say"]}],[{"text":true,"at":126,"size":7,"cues":[]},{"text":false,"at":140,"size":1,"min":0,"max":1000,"cues":["a","area","rectangle","room"]},{"text":false,"at":143,"size":1,"min":0,"max":1000,"cues":["and","by"]}],[{"text":true,"at":229,"size":10,"cues":[]},{"text":false,"at":249,"size":1,"min":0,"max":1000000,"cues":["of"]},{"text":false,"at":252,"size":1,"min":0,"max":1000000,"cues":["and"]}],[{"text":true,"at":123,"size":10,"cues":[]},{"text":false,"at":143,"size":1,"min":0,"max":1000,"cues":["of"]},{"text":false,"at":146,"size":1,"min":0,"max":1000,"cues":[]},{"text":false,"at":149,"size":1,"min":0,"max":1000,"cues":[]}],[{"text":true,"at":139,"size":6,"cues":[]},{"text":false,"at":157,"size":2,"min":0,"max":100,"cues":["out","print","show"]},{"text":false,"at":161,"size":2,"min":0,"max":1000000,"cues":["of"]}]],"pieces":[false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],"funcIds":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25],"pieceIds":[26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43],"inputs":[[],[],[],[],["Ada"],["3","4"],["7"],["9"],["hello"],["the quick brown fox"],["100"],["hello","quit"],["10","3"],["6","7"],["17","5"],["4","9","2"],["70","80","90"],["3","4"],["7"],["5"],["7"],[],["13","20"],["85"],["2024"],[],[],["Ada"],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]],"outputs":[["Hello, world!"],["1","10"],["*","*****"],["Today is","The time is"],["Hello, Ada!"],["3 + 4 = 7"],["7 x 1 = 7","7 x 10 = 70"],["9 is odd"],["olleh"],["Number of words: 4"],["212.0°F"],["You typed: hello","Goodbye!"],["10 - 3 = 7"],["6 x 7 = 42"],["17 divided by 5 is 3, with 2 left over"],["The largest is 9"],["The average is 80.0"],["Area: 12","Perimeter: 14"],["7 squared is 49"],["5! = 120"],["7 is a prime number."],["10","1"],["Your change is 7"],["Your grade is B"],["2024 is a leap year."],["from 1 to 100","add up to 5050"],["Hello"],["What is your name?"],["Hello,"],["Hello","Hello","Hello"],["1 Hello","2 Hello","3 Hello"],["Total: 5"],["Hello,","Hello,","Hello,"],["Sum:","5"],["Left:","7"],["Product:","20"],["Each:","5"],["Square:","49"],["Power:","1024"],["Ways:","120"],["Area:","12"],["Biggest:"],["Average:","7"],["Tip:","10"]],"pieceList":[{"name":"sayText","labels":["say \"Hello\"","print \"Hello\"","show \"Hello\" on the screen","display the message \"Hello\"","write the line \"Hello\"","tell the user \"Hello\"","echo \"Hello\""],"input":[],"output":["Hello"],"source":"// sayText prints one line of text.\n//\n// piece: yes\n// label: say \"Hello\"\n// label: print \"Hello\"\n// label: show \"Hello\" on the screen\n// label: display the message \"Hello\"\n// label: write the line \"Hello\"\n// label: tell the user \"Hello\"\n// label: echo \"Hello\"\n// blank: \"Hello\"\n// output: Hello\nfunc sayText() {\n\tfmt.Println(\"Hello\")\n}"},{"name":"askText","labels":["ask \"What is your name?\"","ask the user \"What is your name?\"","ask the question \"What is your name?\"","prompt the user with \"What is your name?\"","get the user's reply to \"What is your name?\""],"input":["Ada"],"output":["What is your name?"],"source":"// askText asks a question, waits for the user to type a line, and remembers\n// it as the answer.\n//\n// piece: yes\n// label: ask \"What is your name?\"\n// label: ask the user \"What is your name?\"\n// label: ask the question \"What is your name?\"\n// label: prompt the user with \"What is your name?\"\n// label: get the user's reply to \"What is your name?\"\n// blank: \"What is your name?\"\n// input: Ada\n// output: What is your name?\nfunc askText() {\n\tanswer = ask(\"What is your name?\" + \" \")\n}"},{"name":"sayAnswer","labels":["say \"Hello,\" with the answer","say \"Hello,\" and the answer","print \"Hello,\" and what they answered","show \"Hello,\" followed by the answer","answer back with \"Hello,\""],"input":[],"output":["Hello,"],"source":"// sayAnswer prints a text followed by the last answer the user typed.\n//\n// piece: yes\n// label: say \"Hello,\" with the answer\n// label: say \"Hello,\" and the answer\n// label: print \"Hello,\" and what they answered\n// label: show \"Hello,\" followed by the answer\n// label: answer back with \"Hello,\"\n// blank: \"Hello,\"\n// output: Hello,\nfunc sayAnswer() {\n\tfmt.Println(\"Hello,\", answer)\n}"},{"name":"sayTextTimes","labels":["say \"Hello\" 3 times","print \"Hello\" 3 times","repeat \"Hello\" 3 times","show \"Hello\" 3 times","write the line \"Hello\" 3 times","\"Hello\" 3 times","3 times say \"Hello\""],"input":[],"output":["Hello","Hello","Hello"],"source":"// sayTextTimes prints a text a number of times. Its line is a call with two\n// inputs, and both come from the request.\n//\n// piece: yes\n// label: say \"Hello\" 3 times\n// label: print \"Hello\" 3 times\n// label: repeat \"Hello\" 3 times\n// label: show \"Hello\" 3 times\n// label: write the line \"Hello\" 3 times\n// label: \"Hello\" 3 times\n// label: 3 times say \"Hello\"\n// blank: \"Hello\"\n// blank: 3 min 1\n// output: Hello\n// output: Hello\n// output: Hello\nfunc sayTextTimes() {\n\tsayTimes(\"Hello\", 3)\n}"},{"name":"sayTextCounted","labels":["count \"Hello\" 3 times","say \"Hello\" 3 times with the count","print \"Hello\" 3 times and number each line","number the lines and print \"Hello\" 3 times","show \"Hello\" 3 times with a count in front","print \"Hello\" 3 times and count each one","print \"Hello\" 3 times numbered"],"input":[],"output":["1 Hello","2 Hello","3 Hello"],"source":"// sayTextCounted prints a text a number of times with the count in front of\n// each line.\n//\n// piece: yes\n// label: count \"Hello\" 3 times\n// label: say \"Hello\" 3 times with the count\n// label: print \"Hello\" 3 times and number each line\n// label: number the lines and print \"Hello\" 3 times\n// label: show \"Hello\" 3 times with a count in front\n// label: print \"Hello\" 3 times and count each one\n// label: print \"Hello\" 3 times numbered\n// blank: \"Hello\"\n// blank: 3 min 1\n// output: 1 Hello\n// output: 2 Hello\n// output: 3 Hello\nfunc sayTextCounted() {\n\tsayCounted(\"Hello\", 3)\n}"},{"name":"sayTextNumber","labels":["print \"Total:\" 5","say \"Total:\" and the number 5","show \"Total:\" with the number 5","print \"Total:\" followed by 5","write \"Total:\" then the value 5","display \"Total:\" and 5"],"input":[],"output":["Total: 5"],"source":"// sayTextNumber prints a text followed by a number from the request.\n//\n// piece: yes\n// label: print \"Total:\" 5\n// label: say \"Total:\" and the number 5\n// label: show \"Total:\" with the number 5\n// label: print \"Total:\" followed by 5\n// label: write \"Total:\" then the value 5\n// label: display \"Total:\" and 5\n// blank: \"Total:\"\n// blank: 5 max 1000000\n// output: Total: 5\nfunc sayTextNumber() {\n\tfmt.Println(\"Total:\", 5)\n}"},{"name":"sayAnswerTimes","labels":["say \"Hello,\" with the answer 3 times","say \"Hello,\" and the answer 3 times","print \"Hello,\" and what they answered 3 times","repeat \"Hello,\" with the answer 3 times","show \"Hello,\" followed by the answer 3 times"],"input":[],"output":["Hello,","Hello,","Hello,"],"source":"// sayAnswerTimes prints a text and the last answer the user typed, a number\n// of times. The first input of sayTimes is put together from the text and\n// the answer.\n//\n// piece: yes\n// label: say \"Hello,\" with the answer 3 times\n// label: say \"Hello,\" and the answer 3 times\n// label: print \"Hello,\" and what they answered 3 times\n// label: repeat \"Hello,\" with the answer 3 times\n// label: show \"Hello,\" followed by the answer 3 times\n// blank: \"Hello,\"\n// blank: 3 min 1\n// output: Hello,\n// output: Hello,\n// output: Hello,\nfunc sayAnswerTimes() {\n\tsayTimes(\"Hello,\"+\" \"+answer, 3)\n}"},{"name":"sayTextSum","labels":["print \"Sum:\" 2 plus 3","say \"Sum:\" and add 2 and 3","show \"Sum:\" 2 + 3","print \"Sum:\" the sum of 2 and 3","write \"Sum:\" and add 2 to 3"],"input":[],"output":["Sum:","5"],"source":"// sayTextSum prints a text and the sum of two numbers from the request.\n// Its line calls add, a helper that gives back a result.\n//\n// piece: yes\n// label: print \"Sum:\" 2 plus 3\n// label: say \"Sum:\" and add 2 and 3\n// label: show \"Sum:\" 2 + 3\n// label: print \"Sum:\" the sum of 2 and 3\n// label: write \"Sum:\" and add 2 to 3\n// blank: \"Sum:\"\n// blank: 2 max 1000000\n// blank: 3 max 1000000\n// output: Sum:\n// output: 5\nfunc sayTextSum() {\n\tfmt.Println(\"Sum:\", add(2, 3))\n}"},{"name":"sayTextDifference","labels":["print \"Left:\" 10 minus 3","say \"Left:\" and subtract 3 from 10","show \"Left:\" 10 - 3","print \"Left:\" the difference between 10 and 3","say \"Left:\" 10 take away 3"],"input":[],"output":["Left:","7"],"source":"// sayTextDifference prints a text and the first number of the request with\n// the second taken away.\n//\n// piece: yes\n// label: print \"Left:\" 10 minus 3\n// label: say \"Left:\" and subtract 3 from 10\n// label: show \"Left:\" 10 - 3\n// label: print \"Left:\" the difference between 10 and 3\n// label: say \"Left:\" 10 take away 3\n// blank: \"Left:\"\n// blank: 10 max 1000000\n// blank: 3 max 1000000\n// output: Left:\n// output: 7\nfunc sayTextDifference() {\n\tfmt.Println(\"Left:\", subtract(10, 3))\n}"},{"name":"sayTextProduct","labels":["print \"Product:\" 4 x 5","say \"Product:\" and multiply 4 by 5","show \"Product:\" the product of 4 and 5","print \"Product:\" 4 multiplied by 5","write \"Product:\" 4 times 5"],"input":[],"output":["Product:","20"],"source":"// sayTextProduct prints a text and two numbers of the request multiplied.\n//\n// piece: yes\n// label: print \"Product:\" 4 x 5\n// label: say \"Product:\" and multiply 4 by 5\n// label: show \"Product:\" the product of 4 and 5\n// label: print \"Product:\" 4 multiplied by 5\n// label: write \"Product:\" 4 times 5\n// blank: \"Product:\"\n// blank: 4\n// blank: 5\n// output: Product:\n// output: 20\nfunc sayTextProduct() {\n\tfmt.Println(\"Product:\", multiply(4, 5))\n}"},{"name":"sayTextQuotient","labels":["print \"Each:\" 20 divided by 4","say \"Each:\" and divide 20 by 4","show \"Each:\" 20 shared between 4","print \"Each:\" the quotient of 20 and 4"],"input":[],"output":["Each:","5"],"source":"// sayTextQuotient prints a text and how many times the second number of the\n// request fits into the first.\n//\n// piece: yes\n// label: print \"Each:\" 20 divided by 4\n// label: say \"Each:\" and divide 20 by 4\n// label: show \"Each:\" 20 shared between 4\n// label: print \"Each:\" the quotient of 20 and 4\n// blank: \"Each:\"\n// blank: 20 max 1000000\n// blank: 4 min 1\n// output: Each:\n// output: 5\nfunc sayTextQuotient() {\n\tfmt.Println(\"Each:\", divide(20, 4))\n}"},{"name":"sayTextSquare","labels":["print \"Square:\" 7 squared","say \"Square:\" and square 7","show \"Square:\" the square of 7","print \"Square:\" 7 multiplied by itself"],"input":[],"output":["Square:","49"],"source":"// sayTextSquare prints a text and the square of a number from the request.\n//\n// piece: yes\n// label: print \"Square:\" 7 squared\n// label: say \"Square:\" and square 7\n// label: show \"Square:\" the square of 7\n// label: print \"Square:\" 7 multiplied by itself\n// blank: \"Square:\"\n// blank: 7\n// output: Square:\n// output: 49\nfunc sayTextSquare() {\n\tfmt.Println(\"Square:\", square(7))\n}"},{"name":"sayTextPower","labels":["print \"Power:\" 2 to the power of 10","say \"Power:\" 2 raised to the power 10","show \"Power:\" 2 to the power 10","print \"Power:\" and raise 2 to the power of 10"],"input":[],"output":["Power:","1024"],"source":"// sayTextPower prints a text and one number of the request raised to the\n// power of another.\n//\n// piece: yes\n// label: print \"Power:\" 2 to the power of 10\n// label: say \"Power:\" 2 raised to the power 10\n// label: show \"Power:\" 2 to the power 10\n// label: print \"Power:\" and raise 2 to the power of 10\n// blank: \"Power:\"\n// blank: 2 max 10\n// blank: 10 max 10\n// output: Power:\n// output: 1024\nfunc sayTextPower() {\n\tfmt.Println(\"Power:\", power(2, 10))\n}"},{"name":"sayTextFactorial","labels":["print \"Ways:\" the factorial of 5","say \"Ways:\" 5 factorial","show \"Ways:\" and work out the factorial of 5","print \"Ways:\" factorial 5"],"input":[],"output":["Ways:","120"],"source":"// sayTextFactorial prints a text and the factorial of a number from the\n// request.\n//\n// piece: yes\n// label: print \"Ways:\" the factorial of 5\n// label: say \"Ways:\" 5 factorial\n// label: show \"Ways:\" and work out the factorial of 5\n// label: print \"Ways:\" factorial 5\n// blank: \"Ways:\"\n// blank: 5 max 20\n// output: Ways:\n// output: 120\nfunc sayTextFactorial() {\n\tfmt.Println(\"Ways:\", factorial(5))\n}"},{"name":"sayTextArea","labels":["print \"Area:\" of a 3 by 4 rectangle","say \"Area:\" and the area of a room 3 by 4","show \"Area:\" the area 3 by 4","print \"Area:\" for a rectangle 3 wide and 4 high"],"input":[],"output":["Area:","12"],"source":"// sayTextArea prints a text and the area of a rectangle whose sides are in\n// the request.\n//\n// piece: yes\n// label: print \"Area:\" of a 3 by 4 rectangle\n// label: say \"Area:\" and the area of a room 3 by 4\n// label: show \"Area:\" the area 3 by 4\n// label: print \"Area:\" for a rectangle 3 wide and 4 high\n// blank: \"Area:\"\n// blank: 3\n// blank: 4\n// output: Area:\n// output: 12\nfunc sayTextArea() {\n\tfmt.Println(\"Area:\", area(3, 4))\n}"},{"name":"sayTextLargest","labels":["print \"Biggest:\" of 3 and 9","say \"Biggest:\" the larger of 3 and 9","show \"Biggest:\" the largest of 3 and 9","print \"Biggest:\" the maximum of 3 and 9"],"input":[],"output":["Biggest:"],"source":"// sayTextLargest prints a text and the bigger of two numbers from the\n// request. The result is one of the two numbers, so it is not in an output\n// line: the test lines of largest check it.\n//\n// piece: yes\n// label: print \"Biggest:\" of 3 and 9\n// label: say \"Biggest:\" the larger of 3 and 9\n// label: show \"Biggest:\" the largest of 3 and 9\n// label: print \"Biggest:\" the maximum of 3 and 9\n// blank: \"Biggest:\"\n// blank: 3 max 1000000\n// blank: 9 max 1000000\n// output: Biggest:\nfunc sayTextLargest() {\n\tfmt.Println(\"Biggest:\", largest(3, 9))\n}"},{"name":"sayTextAverage","labels":["print \"Average:\" of 4 8 and 9","say \"Average:\" the average of 4 and 8 and 9","show \"Average:\" the mean of 4 8 9","print \"Average:\" and work out the average of 4 8 and 9"],"input":[],"output":["Average:","7"],"source":"// sayTextAverage prints a text and the average of three numbers from the\n// request.\n//\n// piece: yes\n// label: print \"Average:\" of 4 8 and 9\n// label: say \"Average:\" the average of 4 and 8 and 9\n// label: show \"Average:\" the mean of 4 8 9\n// label: print \"Average:\" and work out the average of 4 8 and 9\n// blank: \"Average:\"\n// blank: 4\n// blank: 8\n// blank: 9\n// output: Average:\n// output: 7\nfunc sayTextAverage() {\n\tfmt.Println(\"Average:\", average(4, 8, 9))\n}"},{"name":"sayTextPercent","labels":["print \"Tip:\" 20 percent of 50","say \"Tip:\" and work out 20 percent of 50","show \"Tip:\" 20 % of 50","print \"Tip:\" 20 per cent of 50"],"input":[],"output":["Tip:","10"],"source":"// sayTextPercent prints a text and a percentage of an amount. Both numbers\n// come from the request.\n//\n// piece: yes\n// label: print \"Tip:\" 20 percent of 50\n// label: say \"Tip:\" and work out 20 percent of 50\n// label: show \"Tip:\" 20 % of 50\n// label: print \"Tip:\" 20 per cent of 50\n// blank: \"Tip:\"\n// blank: 20 max 100\n// blank: 50 max 1000000\n// output: Tip:\n// output: 10\nfunc sayTextPercent() {\n\tfmt.Println(\"Tip:\", percentOf(20, 50))\n}"}]}</script>
 <script type="application/json" id="data-families">"# Word families: the words on one line count as the same word.\n#\n# The trainer already knows regular word forms. From \"count\" in a label it\n# makes counts, counted and counting. This file is for the rest:\n#\n#   - Words that mean the same. The first word names the family.\n#   - Words that must stay apart. A line with one word keeps that word on\n#     its own, so the word-form rules can't attach it to another word.\n#\n# Run \"./run.sh words\" to see every family the model ends up with.\n\n# Words that mean the same in requests for these examples\nreverse flip backwards backward\nrepeat echo\nadd plus\nhello hi\nquit stop exit\nstar asterisk\ntext string\ntime clock\ncelsius centigrade\n\n# \"times\" would be taken for a form of \"time\" (the clock). Here it means\n# multiply, so it goes in that family.\nmultiply times multiplication\n\n# \"evening\" would be taken for \"even\" + \"ing\". It has nothing to do with\n# even numbers, so it stays on its own.\nevening\n"</script>
-<script type="application/json" id="data-code">[{"name":"sayHello","labels":["say hello","print hello world","write a hello world program","show a greeting on the screen","display a welcome message"],"input":[],"output":["Hello, world!"],"source":"// sayHello prints a greeting.\n//\n// label: say hello\n// label: print hello world\n// label: write a hello world program\n// label: show a greeting on the screen\n// label: display a welcome message\n// blank: \"Hello, world!\"\n// output: Hello, world!\nfunc sayHello() {\n\tfmt.Println(\"Hello, world!\")\n}"},{"name":"countUp","labels":["count from 1 to 10","print the numbers one to ten","show a list of numbers from 1 up to 10","count to ten","counting numbers"],"input":[],"output":["1","10"],"source":"// countUp prints the whole numbers from a first number up to a last\n// number, one per line.\n//\n// label: count from 1 to 10\n// label: print the numbers one to ten\n// label: show a list of numbers from 1 up to 10\n// label: count to ten\n// label: counting numbers\n// blank: 1\n// blank: 10\n// output: 1\n// output: 10\nfunc countUp() {\n\tfor number := 1; number \u003c= 10; number++ {\n\t\tfmt.Println(number)\n\t}\n}"},{"name":"printTriangle","labels":["print a triangle of stars","draw a triangle made of stars","show a star pattern","print a pyramid shape with asterisks"],"input":[],"output":["*","*****"],"source":"// printTriangle draws a triangle of stars, one more star on each row.\n//\n// label: print a triangle of stars\n// label: draw a triangle made of stars\n// label: show a star pattern\n// label: print a pyramid shape with asterisks\n// blank: 5 min 1 max 40\n// output: *\n// output: *****\nfunc printTriangle() {\n\tfor row := 1; row \u003c= 5; row++ {\n\t\tfmt.Println(strings.Repeat(\"*\", row))\n\t}\n}"},{"name":"showDateAndTime","labels":["print the current date and time","show what time it is now","display today's date","what is the time","tell me the date"],"input":[],"output":["Today is","The time is"],"source":"// showDateAndTime prints today's date and the current time.\n//\n// label: print the current date and time\n// label: show what time it is now\n// label: display today's date\n// label: what is the time\n// label: tell me the date\n// output: Today is\n// output: The time is\nfunc showDateAndTime() {\n\tnow := time.Now()\n\tfmt.Println(\"Today is\", now.Format(\"Monday, 2 January 2006\"))\n\tfmt.Println(\"The time is\", now.Format(\"15:04\"))\n}"},{"name":"greetByName","labels":["ask for a name and say hello","greet the user by name","read the user's name and print a greeting","what is your name","ask who the person is and welcome them"],"input":["Ada"],"output":["Hello, Ada!"],"source":"// greetByName asks for a name and says hello to that person.\n//\n// label: ask for a name and say hello\n// label: greet the user by name\n// label: read the user's name and print a greeting\n// label: what is your name\n// label: ask who the person is and welcome them\n// input: Ada\n// output: Hello, Ada!\nfunc greetByName() {\n\tname := ask(\"What is your name? \")\n\tfmt.Printf(\"Hello, %s!\\n\", name)\n}"},{"name":"addTwoNumbers","labels":["ask for two numbers and print their sum","add two numbers typed by the user","read two numbers and show the total","sum of two numbers","adding numbers together"],"input":["3","4"],"output":["3 + 4 = 7"],"source":"// addTwoNumbers asks for two whole numbers and prints their sum.\n//\n// label: ask for two numbers and print their sum\n// label: add two numbers typed by the user\n// label: read two numbers and show the total\n// label: sum of two numbers\n// label: adding numbers together\n// input: 3\n// input: 4\n// output: 3 + 4 = 7\nfunc addTwoNumbers() {\n\tfirst := askNumber(\"First number: \")\n\tsecond := askNumber(\"Second number: \")\n\tfmt.Printf(\"%d + %d = %d\\n\", first, second, first+second)\n}"},{"name":"printTimesTable","labels":["ask for a number and print its times table","show the multiplication table for a number","multiply a number by 1 to 10","print a times table"],"input":["7"],"output":["7 x 1 = 7","7 x 10 = 70"],"source":"// printTimesTable asks for a number and prints its times table up to 10.\n//\n// label: ask for a number and print its times table\n// label: show the multiplication table for a number\n// label: multiply a number by 1 to 10\n// label: print a times table\n// input: 7\n// output: 7 x 1 = 7\n// output: 7 x 10 = 70\nfunc printTimesTable() {\n\tnumber := askNumber(\"Which times table? \")\n\tfor step := 1; step \u003c= 10; step++ {\n\t\tfmt.Printf(\"%d x %d = %d\\n\", number, step, number*step)\n\t}\n}"},{"name":"checkEvenOrOdd","labels":["ask for a number and say if it is even or odd","check whether a number is even","is the number odd or even","tell me if a number is odd"],"input":["9"],"output":["9 is odd"],"source":"// checkEvenOrOdd asks for a whole number and says whether it is even or odd.\n//\n// label: ask for a number and say if it is even or odd\n// label: check whether a number is even\n// label: is the number odd or even\n// label: tell me if a number is odd\n// input: 9\n// output: 9 is odd\nfunc checkEvenOrOdd() {\n\tnumber := askNumber(\"Type a whole number: \")\n\tif number%2 == 0 {\n\t\tfmt.Println(number, \"is even.\")\n\t} else {\n\t\tfmt.Println(number, \"is odd.\")\n\t}\n}"},{"name":"reverseText","labels":["ask for a word and print it backwards","reverse the text the user types","read a sentence and show it in reverse","spell a word backwards"],"input":["hello"],"output":["olleh"],"source":"// reverseText asks for some text and prints it backwards.\n//\n// label: ask for a word and print it backwards\n// label: reverse the text the user types\n// label: read a sentence and show it in reverse\n// label: spell a word backwards\n// input: hello\n// output: olleh\nfunc reverseText() {\n\tletters := []rune(ask(\"Type some text: \"))\n\tfor left, right := 0, len(letters)-1; left \u003c right; left, right = left+1, right-1 {\n\t\tletters[left], letters[right] = letters[right], letters[left]\n\t}\n\tfmt.Println(string(letters))\n}"},{"name":"countWords","labels":["ask for a sentence and count the words","count how many words the user types","read a line of text and print the number of words","word count"],"input":["the quick brown fox"],"output":["Number of words: 4"],"source":"// countWords asks for a sentence and prints how many words it has.\n//\n// label: ask for a sentence and count the words\n// label: count how many words the user types\n// label: read a line of text and print the number of words\n// label: word count\n// input: the quick brown fox\n// output: Number of words: 4\nfunc countWords() {\n\tsentence := ask(\"Type a sentence: \")\n\tfmt.Println(\"Number of words:\", len(strings.Fields(sentence)))\n}"},{"name":"convertCelsius","labels":["convert celsius to fahrenheit","ask for a temperature and convert it to fahrenheit","change degrees celsius into fahrenheit","temperature converter"],"input":["100"],"output":["212.0°F"],"source":"// convertCelsius asks for a temperature in Celsius and prints it in Fahrenheit.\n//\n// label: convert celsius to fahrenheit\n// label: ask for a temperature and convert it to fahrenheit\n// label: change degrees celsius into fahrenheit\n// label: temperature converter\n// input: 100\n// output: 212.0°F\nfunc convertCelsius() {\n\tcelsius, err := strconv.ParseFloat(ask(\"Temperature in Celsius: \"), 64)\n\tif err != nil {\n\t\tfmt.Println(\"That is not a number.\")\n\t\treturn\n\t}\n\tfmt.Printf(\"%.1f°C is %.1f°F\\n\", celsius, celsius*9/5+32)\n}"},{"name":"echoUntilQuit","labels":["repeat what the user types until they type quit","echo every line back","keep reading lines and print each one","copy my input to the screen until I say stop"],"input":["hello","quit"],"output":["You typed: hello","Goodbye!"],"source":"// echoUntilQuit repeats every line the user types until they type quit.\n//\n// label: repeat what the user types until they type quit\n// label: echo every line back\n// label: keep reading lines and print each one\n// label: copy my input to the screen until I say stop\n// input: hello\n// input: quit\n// output: You typed: hello\n// output: Goodbye!\nfunc echoUntilQuit() {\n\tfor {\n\t\tline := ask(\"Type something (or quit): \")\n\t\tif line == \"quit\" {\n\t\t\tfmt.Println(\"Goodbye!\")\n\t\t\treturn\n\t\t}\n\t\tfmt.Println(\"You typed:\", line)\n\t}\n}"}]</script>
+<script type="application/json" id="data-code">[{"name":"sayHello","labels":["say hello","print hello world","write a hello world program","show a greeting on the screen","display a welcome message"],"input":[],"output":["Hello, world!"],"source":"// sayHello prints a greeting.\n//\n// label: say hello\n// label: print hello world\n// label: write a hello world program\n// label: show a greeting on the screen\n// label: display a welcome message\n// blank: \"Hello, world!\"\n// output: Hello, world!\nfunc sayHello() {\n\tfmt.Println(\"Hello, world!\")\n}"},{"name":"countUp","labels":["count from 1 to 10","print the numbers one to ten","show a list of numbers from 1 up to 10","count to ten","counting numbers"],"input":[],"output":["1","10"],"source":"// countUp prints the whole numbers from a first number up to a last\n// number, one per line.\n//\n// label: count from 1 to 10\n// label: print the numbers one to ten\n// label: show a list of numbers from 1 up to 10\n// label: count to ten\n// label: counting numbers\n// blank: 1\n// blank: 10\n// output: 1\n// output: 10\nfunc countUp() {\n\tfor number := 1; number \u003c= 10; number++ {\n\t\tfmt.Println(number)\n\t}\n}"},{"name":"printTriangle","labels":["print a triangle of stars","draw a triangle made of stars","show a star pattern","print a pyramid shape with asterisks"],"input":[],"output":["*","*****"],"source":"// printTriangle draws a triangle of stars, one more star on each row.\n//\n// label: print a triangle of stars\n// label: draw a triangle made of stars\n// label: show a star pattern\n// label: print a pyramid shape with asterisks\n// blank: 5 min 1 max 40\n// output: *\n// output: *****\nfunc printTriangle() {\n\tfor row := 1; row \u003c= 5; row++ {\n\t\tfmt.Println(strings.Repeat(\"*\", row))\n\t}\n}"},{"name":"showDateAndTime","labels":["print the current date and time","show what time it is now","display today's date","what is the time","tell me the date"],"input":[],"output":["Today is","The time is"],"source":"// showDateAndTime prints today's date and the current time.\n//\n// label: print the current date and time\n// label: show what time it is now\n// label: display today's date\n// label: what is the time\n// label: tell me the date\n// output: Today is\n// output: The time is\nfunc showDateAndTime() {\n\tnow := time.Now()\n\tfmt.Println(\"Today is\", now.Format(\"Monday, 2 January 2006\"))\n\tfmt.Println(\"The time is\", now.Format(\"15:04\"))\n}"},{"name":"greetByName","labels":["ask for a name and say hello","greet the user by name","read the user's name and print a greeting","what is your name","ask who the person is and welcome them"],"input":["Ada"],"output":["Hello, Ada!"],"source":"// greetByName asks for a name and says hello to that person.\n//\n// label: ask for a name and say hello\n// label: greet the user by name\n// label: read the user's name and print a greeting\n// label: what is your name\n// label: ask who the person is and welcome them\n// input: Ada\n// output: Hello, Ada!\nfunc greetByName() {\n\tname := ask(\"What is your name? \")\n\tfmt.Printf(\"Hello, %s!\\n\", name)\n}"},{"name":"addTwoNumbers","labels":["ask for two numbers and print their sum","add two numbers typed by the user","read two numbers and show the total","sum of two numbers","adding numbers together"],"input":["3","4"],"output":["3 + 4 = 7"],"source":"// addTwoNumbers asks for two whole numbers and prints their sum.\n//\n// label: ask for two numbers and print their sum\n// label: add two numbers typed by the user\n// label: read two numbers and show the total\n// label: sum of two numbers\n// label: adding numbers together\n// input: 3\n// input: 4\n// output: 3 + 4 = 7\nfunc addTwoNumbers() {\n\tfirst := askNumber(\"First number: \")\n\tsecond := askNumber(\"Second number: \")\n\tfmt.Printf(\"%d + %d = %d\\n\", first, second, first+second)\n}"},{"name":"printTimesTable","labels":["ask for a number and print its times table","show the multiplication table for a number","multiply a number by 1 to 10","print a times table","times table up to ten"],"input":["7"],"output":["7 x 1 = 7","7 x 10 = 70"],"source":"// printTimesTable asks for a number and prints its times table up to 10.\n//\n// label: ask for a number and print its times table\n// label: show the multiplication table for a number\n// label: multiply a number by 1 to 10\n// label: print a times table\n// label: times table up to ten\n// input: 7\n// output: 7 x 1 = 7\n// output: 7 x 10 = 70\nfunc printTimesTable() {\n\tnumber := askNumber(\"Which times table? \")\n\tfor step := 1; step \u003c= 10; step++ {\n\t\tfmt.Printf(\"%d x %d = %d\\n\", number, step, number*step)\n\t}\n}"},{"name":"checkEvenOrOdd","labels":["ask for a number and say if it is even or odd","check whether a number is even","is the number odd or even","tell me if a number is odd"],"input":["9"],"output":["9 is odd"],"source":"// checkEvenOrOdd asks for a whole number and says whether it is even or odd.\n//\n// label: ask for a number and say if it is even or odd\n// label: check whether a number is even\n// label: is the number odd or even\n// label: tell me if a number is odd\n// input: 9\n// output: 9 is odd\nfunc checkEvenOrOdd() {\n\tnumber := askNumber(\"Type a whole number: \")\n\tif number%2 == 0 {\n\t\tfmt.Println(number, \"is even.\")\n\t} else {\n\t\tfmt.Println(number, \"is odd.\")\n\t}\n}"},{"name":"reverseText","labels":["ask for a word and print it backwards","reverse the text the user types","read a sentence and show it in reverse","spell a word backwards"],"input":["hello"],"output":["olleh"],"source":"// reverseText asks for some text and prints it backwards.\n//\n// label: ask for a word and print it backwards\n// label: reverse the text the user types\n// label: read a sentence and show it in reverse\n// label: spell a word backwards\n// input: hello\n// output: olleh\nfunc reverseText() {\n\tletters := []rune(ask(\"Type some text: \"))\n\tfor left, right := 0, len(letters)-1; left \u003c right; left, right = left+1, right-1 {\n\t\tletters[left], letters[right] = letters[right], letters[left]\n\t}\n\tfmt.Println(string(letters))\n}"},{"name":"countWords","labels":["ask for a sentence and count the words","count how many words the user types","read a line of text and print the number of words","word count"],"input":["the quick brown fox"],"output":["Number of words: 4"],"source":"// countWords asks for a sentence and prints how many words it has.\n//\n// label: ask for a sentence and count the words\n// label: count how many words the user types\n// label: read a line of text and print the number of words\n// label: word count\n// input: the quick brown fox\n// output: Number of words: 4\nfunc countWords() {\n\tsentence := ask(\"Type a sentence: \")\n\tfmt.Println(\"Number of words:\", len(strings.Fields(sentence)))\n}"},{"name":"convertCelsius","labels":["convert celsius to fahrenheit","ask for a temperature and convert it to fahrenheit","change degrees celsius into fahrenheit","temperature converter"],"input":["100"],"output":["212.0°F"],"source":"// convertCelsius asks for a temperature in Celsius and prints it in Fahrenheit.\n//\n// label: convert celsius to fahrenheit\n// label: ask for a temperature and convert it to fahrenheit\n// label: change degrees celsius into fahrenheit\n// label: temperature converter\n// input: 100\n// output: 212.0°F\nfunc convertCelsius() {\n\tcelsius, err := strconv.ParseFloat(ask(\"Temperature in Celsius: \"), 64)\n\tif err != nil {\n\t\tfmt.Println(\"That is not a number.\")\n\t\treturn\n\t}\n\tfmt.Printf(\"%.1f°C is %.1f°F\\n\", celsius, celsius*9/5+32)\n}"},{"name":"echoUntilQuit","labels":["repeat what the user types until they type quit","echo every line back","keep reading lines and print each one","copy my input to the screen until I say stop"],"input":["hello","quit"],"output":["You typed: hello","Goodbye!"],"source":"// echoUntilQuit repeats every line the user types until they type quit.\n//\n// label: repeat what the user types until they type quit\n// label: echo every line back\n// label: keep reading lines and print each one\n// label: copy my input to the screen until I say stop\n// input: hello\n// input: quit\n// output: You typed: hello\n// output: Goodbye!\nfunc echoUntilQuit() {\n\tfor {\n\t\tline := ask(\"Type something (or quit): \")\n\t\tif line == \"quit\" {\n\t\t\tfmt.Println(\"Goodbye!\")\n\t\t\treturn\n\t\t}\n\t\tfmt.Println(\"You typed:\", line)\n\t}\n}"},{"name":"subtractTwoNumbers","labels":["ask for two numbers and print the difference","subtract one number from another","take a number away from another number","difference between two numbers","subtracting numbers"],"input":["10","3"],"output":["10 - 3 = 7"],"source":"// subtractTwoNumbers asks for two whole numbers and prints the difference.\n//\n// label: ask for two numbers and print the difference\n// label: subtract one number from another\n// label: take a number away from another number\n// label: difference between two numbers\n// label: subtracting numbers\n// input: 10\n// input: 3\n// output: 10 - 3 = 7\nfunc subtractTwoNumbers() {\n\tfirst := askNumber(\"First number: \")\n\tsecond := askNumber(\"Number to take away: \")\n\tfmt.Printf(\"%d - %d = %d\\n\", first, second, subtract(first, second))\n}"},{"name":"multiplyTwoNumbers","labels":["ask for two numbers and print their product","multiply two numbers typed by the user","read two numbers and show the product","product of two numbers","the product of two numbers typed in"],"input":["6","7"],"output":["6 x 7 = 42"],"source":"// multiplyTwoNumbers asks for two whole numbers and prints their product.\n//\n// label: ask for two numbers and print their product\n// label: multiply two numbers typed by the user\n// label: read two numbers and show the product\n// label: product of two numbers\n// label: the product of two numbers typed in\n// input: 6\n// input: 7\n// output: 6 x 7 = 42\nfunc multiplyTwoNumbers() {\n\tfirst := askNumber(\"First number: \")\n\tsecond := askNumber(\"Second number: \")\n\tfmt.Printf(\"%d x %d = %d\\n\", first, second, multiply(first, second))\n}"},{"name":"divideTwoNumbers","labels":["ask for two numbers and divide the first by the second","divide one number by another","division with a remainder","share a number equally between people","quotient and remainder of two numbers"],"input":["17","5"],"output":["17 divided by 5 is 3, with 2 left over"],"source":"// divideTwoNumbers asks for two whole numbers and prints how many times the\n// second fits into the first, and what is left over.\n//\n// label: ask for two numbers and divide the first by the second\n// label: divide one number by another\n// label: division with a remainder\n// label: share a number equally between people\n// label: quotient and remainder of two numbers\n// input: 17\n// input: 5\n// output: 17 divided by 5 is 3, with 2 left over\nfunc divideTwoNumbers() {\n\ttotal := askNumber(\"Number to divide: \")\n\tparts := askNumber(\"Divide it by: \")\n\tif parts == 0 {\n\t\tfmt.Println(\"A number cannot be divided by 0.\")\n\t\treturn\n\t}\n\tfmt.Printf(\"%d divided by %d is %d, with %d left over\\n\", total, parts, divide(total, parts), remainder(total, parts))\n}"},{"name":"findLargest","labels":["ask for three numbers and print the largest","find the biggest of three numbers","pick the largest of three numbers","maximum of three numbers","show the highest number the user types"],"input":["4","9","2"],"output":["The largest is 9"],"source":"// findLargest asks for three whole numbers and prints the largest.\n//\n// label: ask for three numbers and print the largest\n// label: find the biggest of three numbers\n// label: pick the largest of three numbers\n// label: maximum of three numbers\n// label: show the highest number the user types\n// input: 4\n// input: 9\n// input: 2\n// output: The largest is 9\nfunc findLargest() {\n\tfirst := askNumber(\"First number: \")\n\tsecond := askNumber(\"Second number: \")\n\tthird := askNumber(\"Third number: \")\n\tfmt.Println(\"The largest is\", largest(largest(first, second), third))\n}"},{"name":"averageOfThree","labels":["ask for three numbers and print the average","average of three test scores","work out the mean of three numbers","find my average grade","the mean of my scores"],"input":["70","80","90"],"output":["The average is 80.0"],"source":"// averageOfThree asks for three scores and prints their average.\n//\n// label: ask for three numbers and print the average\n// label: average of three test scores\n// label: work out the mean of three numbers\n// label: find my average grade\n// label: the mean of my scores\n// input: 70\n// input: 80\n// input: 90\n// output: The average is 80.0\nfunc averageOfThree() {\n\tfirst := askNumber(\"First score: \")\n\tsecond := askNumber(\"Second score: \")\n\tthird := askNumber(\"Third score: \")\n\tfmt.Printf(\"The average is %.1f\\n\", average(first, second, third))\n}"},{"name":"rectangleArea","labels":["ask for the width and height and print the area","area of a rectangle","work out the area and perimeter of a room","how big is a rectangle","rectangle calculator"],"input":["3","4"],"output":["Area: 12","Perimeter: 14"],"source":"// rectangleArea asks for the sides of a rectangle and prints its area and\n// the distance around it.\n//\n// label: ask for the width and height and print the area\n// label: area of a rectangle\n// label: work out the area and perimeter of a room\n// label: how big is a rectangle\n// label: rectangle calculator\n// input: 3\n// input: 4\n// output: Area: 12\n// output: Perimeter: 14\nfunc rectangleArea() {\n\twidth := askNumber(\"Width: \")\n\theight := askNumber(\"Height: \")\n\tfmt.Println(\"Area:\", area(width, height))\n\tfmt.Println(\"Perimeter:\", perimeter(width, height))\n}"},{"name":"squareNumber","labels":["ask for a number and print its square","square a number","the square of a number","multiply a number by itself","what is a number squared"],"input":["7"],"output":["7 squared is 49"],"source":"// squareNumber asks for a whole number and prints its square.\n//\n// label: ask for a number and print its square\n// label: square a number\n// label: the square of a number\n// label: multiply a number by itself\n// label: what is a number squared\n// input: 7\n// output: 7 squared is 49\nfunc squareNumber() {\n\tnumber := askNumber(\"Type a whole number: \")\n\tfmt.Printf(\"%d squared is %d\\n\", number, square(number))\n}"},{"name":"factorialOf","labels":["ask for a number and print its factorial","factorial of a number","work out a factorial","find the factorial of a whole number"],"input":["5"],"output":["5! = 120"],"source":"// factorialOf asks for a whole number and prints its factorial.\n//\n// label: ask for a number and print its factorial\n// label: factorial of a number\n// label: work out a factorial\n// label: find the factorial of a whole number\n// input: 5\n// output: 5! = 120\nfunc factorialOf() {\n\tnumber := askNumber(\"Type a whole number from 0 to 20: \")\n\tif number \u003c 0 || number > 20 {\n\t\tfmt.Println(\"That number is outside 0 to 20.\")\n\t\treturn\n\t}\n\tfmt.Printf(\"%d! = %d\\n\", number, factorial(number))\n}"},{"name":"checkPrime","labels":["ask for a number and say if it is prime","check whether a number is a prime number","is the number prime","prime number checker"],"input":["7"],"output":["7 is a prime number."],"source":"// checkPrime asks for a whole number and says whether it is a prime number.\n//\n// label: ask for a number and say if it is prime\n// label: check whether a number is a prime number\n// label: is the number prime\n// label: prime number checker\n// input: 7\n// output: 7 is a prime number.\nfunc checkPrime() {\n\tnumber := askNumber(\"Type a whole number: \")\n\tif isPrime(number) {\n\t\tfmt.Println(number, \"is a prime number.\")\n\t} else {\n\t\tfmt.Println(number, \"is not a prime number.\")\n\t}\n}"},{"name":"countDown","labels":["count down from 10 to 1","print a countdown from 10 to 1","count down to 1","countdown","counting down","count backwards from 10 to 1"],"input":[],"output":["10","1"],"source":"// countDown prints the whole numbers from a first number down to a last\n// number, one per line.\n//\n// label: count down from 10 to 1\n// label: print a countdown from 10 to 1\n// label: count down to 1\n// label: countdown\n// label: counting down\n// label: count backwards from 10 to 1\n// blank: 1\n// blank: 10\n// output: 10\n// output: 1\nfunc countDown() {\n\tfor number := 10; number >= 1; number-- {\n\t\tfmt.Println(number)\n\t}\n}"},{"name":"changeDue","labels":["ask for the price and the money paid and print the change","work out the change at the shop","how much change do I get back","change from a purchase","shop till that gives change"],"input":["13","20"],"output":["Your change is 7"],"source":"// changeDue asks what something costs and how much was paid, and prints the\n// change.\n//\n// label: ask for the price and the money paid and print the change\n// label: work out the change at the shop\n// label: how much change do I get back\n// label: change from a purchase\n// label: shop till that gives change\n// input: 13\n// input: 20\n// output: Your change is 7\nfunc changeDue() {\n\tprice := askNumber(\"Price: \")\n\tpaid := askNumber(\"Money paid: \")\n\tif paid \u003c price {\n\t\tfmt.Println(\"That is not enough money. You still owe\", subtract(price, paid))\n\t\treturn\n\t}\n\tfmt.Println(\"Your change is\", subtract(paid, price))\n}"},{"name":"gradeLetter","labels":["ask for a test score and print the letter grade","turn a score into a grade","what grade is my score","letter grade for a test","grade calculator for school"],"input":["85"],"output":["Your grade is B"],"source":"// gradeLetter asks for a test score and prints the letter grade.\n//\n// label: ask for a test score and print the letter grade\n// label: turn a score into a grade\n// label: what grade is my score\n// label: letter grade for a test\n// label: grade calculator for school\n// input: 85\n// output: Your grade is B\nfunc gradeLetter() {\n\tscore := askNumber(\"Score out of 100: \")\n\tfmt.Println(\"Your grade is\", letterGrade(score))\n}"},{"name":"checkLeapYear","labels":["ask for a year and say if it is a leap year","check whether a year is a leap year","is it a leap year","leap year checker"],"input":["2024"],"output":["2024 is a leap year."],"source":"// checkLeapYear asks for a year and says whether it is a leap year.\n//\n// label: ask for a year and say if it is a leap year\n// label: check whether a year is a leap year\n// label: is it a leap year\n// label: leap year checker\n// input: 2024\n// output: 2024 is a leap year.\nfunc checkLeapYear() {\n\tyear := askNumber(\"Year: \")\n\tif isLeapYear(year) {\n\t\tfmt.Println(year, \"is a leap year.\")\n\t} else {\n\t\tfmt.Println(year, \"is not a leap year.\")\n\t}\n}"},{"name":"sumUpTo","labels":["sum of all the numbers from 1 to 100","total of all the numbers 1 to 100","add every number from 1 to 100","all the numbers from 1 to 100 added up"],"input":[],"output":["from 1 to 100","add up to 5050"],"source":"// sumUpTo adds the whole numbers from a first number up to a last number\n// and prints the total.\n//\n// label: sum of all the numbers from 1 to 100\n// label: total of all the numbers 1 to 100\n// label: add every number from 1 to 100\n// label: all the numbers from 1 to 100 added up\n// blank: 1\n// blank: 100\n// output: from 1 to 100\n// output: add up to 5050\nfunc sumUpTo() {\n\tfirst, last := 1, 100\n\tfmt.Println(\"The numbers from\", first, \"to\", last, \"add up to\", sumBetween(first, last))\n}"}]</script>
 
 <script>
 'use strict';
@@ -1446,15 +1631,39 @@ const voteWords = text => words(text).filter(w => !JOINING.has(w));
 // will carry its own text, so it is left out.
 const labelWords = label => voteWords(quotedIn(label).rest);
 
-// To the vote among the pieces every number looks the same: "3 times" and
-// "50 times" are the same words, so a label with one number in it teaches
-// the piece for all numbers.
-const ANY_NUMBER = '0';
-const numbersAsOne = ws => ws.map(w => wholeNumber(w) !== null ? ANY_NUMBER : w);
+// The words of a label that vote among the functions: the voting words
+// outside the quotes, without the numbers. A number in a label shows where a
+// request will carry its own, so it is no sign of what is asked for: "count
+// from 1 to 10" must not make every request with a 10 in it look like
+// counting.
+const functionWords = label => labelWords(label).filter(w => wholeNumber(w) === null);
+
+// howMany is the word that stands for the numbers next to a text in the vote
+// among the pieces. That vote does not see which numbers they are. It sees
+// how many there are: "3 times" and "50 times" are the same words, and
+// "2 plus 3" has two numbers where "3 times" has one. So a label with the
+// piece's own numbers in it teaches the piece for all numbers, and a piece
+// that takes two numbers is not taken for one that takes one.
+const howMany = count => '#' + count;
+
+// isHowMany returns how many numbers a howMany word stands for, or null.
+const isHowMany = word => word.startsWith('#') ? wholeNumber(word.slice(1)) : null;
+
+// numbersNextToText says in words what a howMany word stands for.
+const numbersNextToText = count => count === 1 ? 'one number next to a text' : count + ' numbers next to a text';
+
+// countNumbers returns the words without the numbers, and at the end the
+// word that says how many numbers there were.
+function countNumbers(ws) {
+  const out = ws.filter(w => wholeNumber(w) === null);
+  if (out.length < ws.length) out.push(howMany(ws.length - out.length));
+  return out;
+}
 const numbersIn = ws => ws.filter(w => wholeNumber(w) !== null);
 
-// The words of a label that vote among the pieces.
-const pieceWords = label => numbersAsOne(labelWords(label));
+// The words of a label that vote among the pieces: the voting words outside
+// the quotes, with the numbers counted.
+const pieceWords = label => countNumbers(labelWords(label));
 
 // The u of "qu" is not a vowel: quit doubles its t like any short word.
 const isVowel = (w, i) => 'aeiou'.includes(w[i]) && !(w[i] === 'u' && i > 0 && w[i - 1] === 'q');
@@ -1680,15 +1889,26 @@ function placeValues(name, source, blanks, ws, quoted) {
 const DIVIDERS = new Set(['then', 'and', ',', ';', '.']);
 
 // pickPiece runs the vote among the pieces on some words of a request.
-const pickPiece = (vote, ws) => pickWords(vote, numbersAsOne(ws));
+const pickPiece = (vote, ws) => pickWords(vote, countNumbers(ws));
 
-// counted reads the word after a number in its plural when that is the
-// spelling the pieces know: "1 time" is read like "1 times".
+// The numbers that can be written as a word next to a text. "one" is not
+// among them: it is too often no number, as in "each one".
+const SPELLED = new Map([['two', '2'], ['three', '3'], ['four', '4'], ['five', '5'], ['six', '6'], ['seven', '7'], ['eight', '8'], ['nine', '9'], ['ten', '10']]);
+
+// counted gets the words around a text ready for the writer. A number from
+// two to ten that is written as a word is read as that number. The word
+// after a number is read in its plural when that is the spelling the pieces
+// know, and "one" in front of such a word is read as 1: "1 time" and "one
+// time" are read like "1 times".
 function counted(vote, ws) {
+  ws.forEach((w, i) => { if (SPELLED.has(w)) ws[i] = SPELLED.get(w); });
   for (let i = 1; i < ws.length; i++) {
-    if (wholeNumber(ws[i - 1]) === null || vote.index.has(ws[i])) continue;
+    if ((wholeNumber(ws[i - 1]) === null && ws[i - 1] !== 'one') || vote.index.has(ws[i])) continue;
     const plural = forms(ws[i]);
-    if (plural.length && vote.index.has(plural[0])) ws[i] = plural[0];
+    if (plural.length && vote.index.has(plural[0])) {
+      ws[i] = plural[0];
+      if (ws[i - 1] === 'one') ws[i - 1] = '1';
+    }
   }
   return ws;
 }
@@ -1718,8 +1938,9 @@ function wantsNewCode(m, vote, request) {
 // { piece, values } per text, and listed names each piece with its values.
 //
 // The words around a text decide: those after the last divider in front of
-// it, and those behind it up to the next divider. To the vote every number
-// is the same word; the number itself goes into the piece's blank.
+// it, and those behind it up to the next divider. The vote sees how many
+// numbers stand there, not which; the numbers themselves go into the piece's
+// blanks.
 function newCode(vote, pieces, request) {
   const { texts, gaps } = textsIn(request);
   const around = texts.map(() => []);
@@ -1827,13 +2048,202 @@ function program(plan, steps) {
   return out + order.map(u => '\n' + (source.get(u) ?? plan.units[u].text) + '\n').join('');
 }
 
+// ---------- test programs ----------
+// The same steps as tests.go in the project.
+
+// testName returns the name of the test for a helper: area -> TestArea.
+function testName(name) {
+  const first = [...name][0] || '', upper = first.toUpperCase();
+  return 'Test' + ([...upper].length === 1 ? upper : first) + name.slice(first.length);
+}
+
+// goUnquote reads a Go text in double quotes: "a \"b\"" is a "b".
+function goUnquote(literal) {
+  const bytes = [], simple = { a: 7, b: 8, f: 12, n: 10, r: 13, t: 9, v: 11, '\\': 92, '"': 34 };
+  const put = text => bytes.push(...new TextEncoder().encode(text));
+  const body = literal.slice(1, -1);
+  try {
+    for (let i = 0; i < body.length; i++) {
+      if (body[i] !== '\\') {
+        const ch = String.fromCodePoint(body.codePointAt(i));
+        put(ch);
+        i += ch.length - 1;
+        continue;
+      }
+      const c = body[++i];
+      if (c in simple) bytes.push(simple[c]);
+      else if (c === 'x') { bytes.push(parseInt(body.substr(i + 1, 2), 16)); i += 2; }
+      else if (c === 'u') { put(String.fromCodePoint(parseInt(body.substr(i + 1, 4), 16))); i += 4; }
+      else if (c === 'U') { put(String.fromCodePoint(parseInt(body.substr(i + 1, 8), 16))); i += 8; }
+      else { bytes.push(parseInt(body.substr(i, 3), 8) & 255); i += 2; }
+    }
+    return new TextDecoder().decode(new Uint8Array(bytes));
+  } catch {
+    return body;
+  }
+}
+
+// carryLine rewrites one output line for a program whose blanks hold other
+// values than the example's own. texts has { old, now } for each text blank
+// and numbers gives, for each number blank's own number, the number that is
+// there now. It returns the new line, or null when the line does not carry
+// over: it shows none of the blanks' values, or it has a number that the
+// function worked out, which is only true for the example as written.
+function carryLine(line, texts, numbers) {
+  let out = '', shows = false;
+  scan:
+  for (let i = 0; i < line.length;) {
+    for (const t of texts) {
+      if (t.old !== '' && line.startsWith(t.old, i)) {
+        out += t.now;
+        i += t.old.length;
+        shows = true;
+        continue scan;
+      }
+    }
+    if (line[i] < '0' || line[i] > '9') { out += line[i++]; continue; }
+    let end = i;
+    while (end < line.length && line[end] >= '0' && line[end] <= '9') end++;
+    const n = wholeNumber(line.slice(i, end));
+    if (!numbers.has(n)) return null;
+    out += numbers.get(n);
+    i = end;
+    shows = true;
+  }
+  return shows ? out : null;
+}
+
+// expected returns the lines to look for in the output of example e when
+// its blanks are set to values: the new source text for each blank, or ''
+// where the blank keeps its own. As written, those are the example's output
+// lines. With other values, they are the output lines that carry over, with
+// the new values in them.
+function expected(plan, e, values) {
+  const source = plan.units[plan.ofExample[e]].text, texts = [], numbers = new Map();
+  let changed = false;
+  plan.blanks[e].forEach((b, i) => {
+    const was = source.substr(b.at, b.size), now = values && values[i] ? values[i] : was;
+    if (now !== was) changed = true;
+    if (b.text) texts.push({ old: goUnquote(was), now: goUnquote(now) });
+    else numbers.set(wholeNumber(was), now);
+  });
+  if (!changed) return plan.outputs[e];
+  // A longer text is looked for first, in case one text is the start of another.
+  texts.sort((a, b) => b.old.length - a.old.length);
+  const out = [];
+  for (const line of plan.outputs[e]) {
+    const carried = carryLine(line, texts, numbers);
+    // Two lines that have become the same line only need printing once.
+    if (carried !== null && out[out.length - 1] !== carried) out.push(carried);
+  }
+  return out;
+}
+
+// script returns what the test of a program does: the lines it types into
+// the program, and the lines the program must then print, in that order.
+function script(plan, steps) {
+  const typed = [], want = [];
+  for (const s of steps) {
+    const { e, values } = typeof s === 'number' ? { e: s, values: null } : s;
+    typed.push(...plan.inputs[e]);
+    want.push(...expected(plan, e, values));
+  }
+  return { typed, want };
+}
+
+// quoteLine writes one line of text as a Go string.
+const quoteLine = text => '"' + text.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\t/g, '\\t') + '"';
+
+// list writes a list of texts as Go source, one to a line.
+const list = (name, lines) => lines.length
+  ? `\t${name} := []string{\n${lines.map(line => `\t\t${quoteLine(line)},\n`).join('')}\t}\n`
+  : `\t${name} := []string{}\n`;
+
+// helperTest writes the test function for one helper from its test lines.
+function helperTest(name, checks) {
+  const test = testName(name);
+  let out = `\n// ${test} checks ${name} with the examples from the training data.\nfunc ${test}(t *testing.T) {\n`;
+  for (const k of checks) {
+    const message = k.call.replace(/%/g, '%%') + ' = %v, want ' + k.want.replace(/%/g, '%%');
+    out += `\tif got := ${k.call}; got != ${k.want} {\n\t\tt.Errorf(${quoteLine(message)}, got)\n\t}\n`;
+  }
+  return out + '}\n';
+}
+
+const TEST_PROGRAM_HEAD = String.raw`package main
+
+import (
+	"context"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+)
+
+// TestProgram builds the program, types the input lines into it and checks
+// that it prints the output lines, in this order.
+func TestProgram(t *testing.T) {
+`;
+
+const TEST_PROGRAM_BODY = String.raw`
+	exe := filepath.Join(t.TempDir(), "program.exe")
+	if out, err := exec.Command("go", "build", "-o", exe, ".").CombinedOutput(); err != nil {
+		t.Fatalf("the program does not build: %v\n%s", err, out)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	run := exec.CommandContext(ctx, exe)
+	run.Stdin = strings.NewReader(strings.Join(append(typed, ""), "\n"))
+	out, err := run.CombinedOutput()
+	if ctx.Err() != nil {
+		t.Fatalf("the program was still running after 10 seconds. It printed:\n%s", out)
+	}
+	if err != nil {
+		t.Fatalf("the program stopped with an error: %v. It printed:\n%s", err, out)
+	}
+	printed := strings.ReplaceAll(string(out), "\r\n", "\n")
+	rest := printed
+	for _, line := range want {
+		at := strings.Index(rest, line)
+		if at < 0 {
+			t.Fatalf("the program should print %q, but it printed:\n%s", line, printed)
+		}
+		rest = rest[at+len(line):]
+	}
+}
+`;
+
+// testedHelpers lists the helpers of a program that have test lines, in the
+// order of the file.
+function testedHelpers(plan, steps) {
+  const used = new Set();
+  for (const s of steps) for (const u of plan.needs[typeof s === 'number' ? s : s.e]) used.add(u);
+  return plan.units.map((_, u) => u).filter(u => used.has(u) && plan.units[u].checks.length);
+}
+
+// testProgram writes the test program for the program that program() gives
+// for the same steps: main_test.go for main.go.
+function testProgram(plan, steps) {
+  const { typed, want } = script(plan, steps);
+  let out = TEST_PROGRAM_HEAD + '\t// The lines typed into the program, and the lines it must then print.\n' + list('typed', typed);
+  if (!want.length) out += '\t// No output line of the training data is known to hold for these values,\n\t// so this test only checks that the program runs to its end.\n';
+  out += list('want', want) + TEST_PROGRAM_BODY;
+  for (const u of testedHelpers(plan, steps)) out += helperTest(plan.units[u].names[0], plan.units[u].checks);
+  return out;
+}
+
+// testNames lists the tests that testProgram writes for the steps.
+const testNames = (plan, steps) => ['TestProgram', ...testedHelpers(plan, steps).map(u => testName(plan.units[u].names[0]))];
+
 // piecesOf lists the pieces of a plan the way newCode wants them.
 const piecesOf = plan => plan.pieceIds.map(e => ({ name: plan.names[e], source: plan.units[plan.ofExample[e]].text, blanks: plan.blanks[e] }));
 
 // writeProgram turns requests into one program, as "write" does. A request
 // goes to the chooser, which picks one function and fills its blanks, or to
 // the writer, which writes new code from the texts in quotes. It returns
-// { text, notes } or { problem }.
+// { text, test, tests, notes, steps } or { problem }: text is the program,
+// test its test program, and tests the names of the tests in it.
 function writeProgram(model, plan, requests) {
   const steps = [], notes = [], values = new Map();
   for (const request of requests) {
@@ -1857,7 +2267,7 @@ function writeProgram(model, plan, requests) {
     steps.push({ e, values: filled.values });
     notes.push({ request, found, blanks: filled.note });
   }
-  return { text: program(plan, steps), notes, steps };
+  return { text: program(plan, steps), test: testProgram(plan, steps), tests: testNames(plan, steps), notes, steps };
 }
 
 // ---------- the model, continued ----------
@@ -1866,8 +2276,8 @@ function writeProgram(model, plan, requests) {
 // Without familyLines every different word gets its own row of points. With
 // them, even an empty list, the spellings of a word family share one row.
 // wordsOf says which words of a text vote: all of them, or, with labelWords,
-// all but the joining words and the text in quotes. pieceWords also turns
-// every number into the same word.
+// all but the joining words and the text in quotes. functionWords leaves
+// the numbers out as well, and pieceWords counts them.
 function newModel(examples, familyLines, wordsOf = words) {
   const index = new Map(), data = [];
   let names = null;
@@ -1932,7 +2342,8 @@ function ask(m, text) {
   const all = words(text);
   const known = all.filter(w => m.index.has(w));
   const feats = known.map(w => m.index.get(w));
-  const unknown = [...new Set(all.filter(w => !m.index.has(w) && !(m.joiningOut && JOINING.has(w))))];
+  // Joining words and numbers do not vote, so they are not listed as unknown.
+  const unknown = [...new Set(all.filter(w => !m.index.has(w) && !(m.joiningOut && (JOINING.has(w) || wholeNumber(w) !== null))))];
   if (!feats.length) return { known, unknown, feats, share: null, best: -1 };
   const share = shares(m, feats);
   return { known, unknown, feats, share, best: share.indexOf(Math.max(...share)) };
@@ -1947,11 +2358,12 @@ const FAMILY_LINES = parseFamilies(FAMILIES_FILE).lines;
 const PLAN = JSON.parse($('data-plan').textContent);
 PLAN.needs = PLAN.needs.map(list => new Set(list));
 PLAN.units.forEach(u => { u.imports = new Set(u.imports); });
+const TESTED = PLAN.units.filter(u => u.checks.length); // the helpers that have test lines
 const PIECES = PLAN.pieceList;
 
-// Two small models, as in the project: one chooses among the 12 functions,
-// the other chooses among the pieces when new code is written.
-const coder = practice(newModel(CODE.map(c => c.labels), FAMILY_LINES, labelWords), ROUNDS);
+// Two small models, as in the project: one chooses among the functions, the
+// other chooses among the pieces when new code is written.
+const coder = practice(newModel(CODE.map(c => c.labels), FAMILY_LINES, functionWords), ROUNDS);
 const pieceVote = practice(newModel(PIECES.map(c => c.labels), FAMILY_LINES, pieceWords), ROUNDS);
 
 // The page's ask() in the shape the project's code expects.
@@ -1984,17 +2396,18 @@ function writeCode(text) {
       const source = PLAN.units[PLAN.ofExample[step.e]].text;
       return { name: PLAN.names[step.e], values: PLAN.blanks[step.e].map((b, j) => step.values[j] !== '' ? { text: step.values[j] } : { text: source.substr(b.at, b.size), kept: true }) };
     });
-    return { r, isNew, program: made.text, written };
+    return { r, isNew, program: made.text, test: made.test, tests: made.tests, script: script(PLAN, made.steps), written };
   }
   const [first, second] = made.notes[0].blanks.split('; ');
   const values = first.startsWith('blanks: ') ? first.slice(8).replace(/->/g, '\u2192') : '';
-  return { r, program: made.text, values, changed: values.includes('\u2192'), unused: !!(values ? second : first) };
+  return { r, program: made.text, test: made.test, tests: made.tests, script: script(PLAN, made.steps), values, changed: values.includes('\u2192'), unused: !!(values ? second : first) };
 }
 
 // Draws what the code model makes of a request: the function it picks or the
 // new code it writes, what went into the blanks, and the program. options:
-// meters shows the three closest functions, and brief keeps the notes short
-// for the chapters that come before blanks and new code are explained.
+// meters shows the three closest functions, brief keeps the notes short for
+// the chapters that come before blanks and new code are explained, and tests
+// adds the test program.
 function showProgram(out, text, options = {}) {
   if (!text.trim()) return out.replaceChildren(el('p', 'text-soft', 'Type a request above.'));
   const w = writeCode(text);
@@ -2011,7 +2424,7 @@ function showProgram(out, text, options = {}) {
     if (options.meters) {
       const ranked = w.r.share.map((share, i) => ({ name: CODE[i].name, share, i })).sort((a, b) => b.share - a.share).slice(0, 3);
       kids.push(meters(ranked.map(x => ({ name: x.name, share: x.share, win: x.i === w.r.best, code: true }))),
-        el('p', 'mt-1 text-sm text-soft', 'The three closest of the 12 functions.'));
+        el('p', 'mt-1 text-sm text-soft', `The three closest of the ${CODE.length} functions.`));
       const note = unknownNote(w.r);
       if (note) kids.push(note);
     }
@@ -2027,7 +2440,7 @@ function showProgram(out, text, options = {}) {
     for (const piece of w.written) {
       const li = el('li', '');
       li.append(el('span', 'font-mono', piece.name), ' with ');
-      piece.values.forEach((value, j) => li.append(j ? ' and ' : '', el('span', 'font-mono', value.text), value.kept ? ' (its own number, because the request has none in digits)' : ''));
+      piece.values.forEach((value, j) => li.append(j ? ' and ' : '', el('span', 'font-mono', value.text), value.kept ? ' (its own number, because the request has none it can read)' : ''));
       list.append(li);
     }
     kids.push(el('p', 'mt-2', 'One piece for each text, in your order:'), list);
@@ -2050,7 +2463,32 @@ function showProgram(out, text, options = {}) {
   pre.setAttribute('aria-label', 'The program');
   const copy = button('Copy', 'btn mt-2', () => copyText(w.program, copy));
   kids.push(el('p', 'mt-4 font-bold', w.written ? 'The program it wrote' : 'The program it hands back'), pre, copy);
+  if (options.tests) kids.push(...testNotes(w));
   out.replaceChildren(...kids);
+}
+
+// testNotes says what the test program of a request does: what it types into
+// the program, what it looks for, and which tests it holds. Then comes the
+// file itself.
+function testNotes(w) {
+  const { typed, want } = w.script;
+  const list = el('ul', 'mt-2 space-y-1');
+  const row = (label, lines, none) => {
+    const li = el('li', '');
+    li.append(el('strong', '', label));
+    if (!lines.length) li.append(none);
+    lines.forEach((line, i) => li.append(i ? ', ' : '', el('span', 'font-mono', line)));
+    list.append(li);
+  };
+  row('It types: ', typed, 'nothing');
+  row('It looks for: ', want, 'no line. It only checks that the program runs to its end');
+  row('Tests in the file: ', w.tests, '');
+  const pre = el('pre', 'cmd max-h-72', w.test);
+  pre.style.tabSize = 4;
+  pre.tabIndex = 0;
+  pre.setAttribute('aria-label', 'The test program');
+  const copy = button('Copy', 'btn mt-2', () => copyText(w.test, copy));
+  return [el('p', 'mt-6 font-bold', 'Its test program, main_test.go'), list, pre, copy];
 }
 
 // ---------- shared pieces of the demos ----------
@@ -2430,7 +2868,7 @@ $('fam-word').oninput = e => { familyWord = e.target.value; drawFamily(); };
 chips($('fam-chips'), ['counting', 'flipped', 'quitting', 'copies', 'times', 'evening', 'helloed'], t => { familyWord = t; drawFamily(); });
 
 // The lab's tests and one that word forms break.
-const FAMILY_TESTS = [...LAB_TESTS, ['printTimesTable', 'show me the 5 times table']];
+const FAMILY_TESTS = [...LAB_TESTS, ['printTimesTable', 'practice my 7 times']];
 const FAMILY_MODES = [['Plain model', undefined], ['+ word forms', []], ['+ families file', FAMILY_LINES]];
 const familyModels = [];
 let familyMode = 0;
@@ -2483,6 +2921,7 @@ function drawVote() {
     const li = el('li', '');
     li.append(el('strong', 'font-mono', w));
     if (JOINING.has(w)) li.append(' is a joining word. It does not vote.');
+    else if (wholeNumber(w) !== null) li.append(' is a number. Numbers do not vote among the functions.');
     else if (!coder.index.has(w)) li.append(' is not a word the model knows. It counts as 0.');
     else {
       const name = coder.names[coder.index.get(w)];
@@ -2492,12 +2931,20 @@ function drawVote() {
   }
   const r = ask(coder, rest);
   const verdict = el('p', 'mt-3 text-lg', r.best < 0 ? 'No word here has a vote, so the model says it does not know.' : 'The model picks: ');
-  if (r.best >= 0) verdict.append(el('strong', 'font-mono', CODE[r.best].name));
-  out.replaceChildren(list, verdict);
+  if (r.best >= 0) verdict.append(el('strong', 'font-mono', CODE[r.best].name), `, ${percent(r.share[r.best])} sure`);
+  // The model of chapter 9, where every word votes, for comparison.
+  const old = ask(familyModels[2] ??= practice(newModel(CODE.map(c => c.labels), FAMILY_LINES), ROUNDS), rest);
+  const before = el('p', 'mt-1 text-soft', 'With every word voting, as in chapter 9: ');
+  if (old.best < 0) before.append('it does not know.');
+  else {
+    before.append(el('span', 'font-mono', CODE[old.best].name), `, ${percent(old.share[old.best])} sure.`);
+    if (r.best >= 0 && old.best !== r.best) before.append(el('strong', '', ' The small words changed the answer.'));
+  }
+  out.replaceChildren(list, verdict, before);
 }
 
 $('ask-vote').oninput = e => { voteRequest = e.target.value; drawVote(); };
-chips($('vote-chips'), ['a calculator that adds', 'please make me a program that adds two numbers', 'is it an even number', 'what is the time'], t => { voteRequest = t; drawVote(); });
+chips($('vote-chips'), ['a calculator that adds', 'a program that repeats', 'make a list for me', 'is it an even number', 'count from 1 to 10'], t => { voteRequest = t; drawVote(); });
 
 let orderRequest = 'count to 20 from 5';
 
@@ -2531,12 +2978,57 @@ function drawCount() {
 }
 
 $('ask-count').oninput = e => { countRequest = e.target.value; drawCount(); };
-chips($('count-chips'), [countRequest, 'count "sheep" 5 times', 'print "Total:" 12', 'ask "Your name?" then say "Hello," with the answer 2 times', 'say "A" 2 times and "B" 5 times', 'say "Hi" three times', 'print "Temp:" -5'], t => { countRequest = t; drawCount(); });
+chips($('count-chips'), [countRequest, 'count "sheep" 5 times', 'print "Total:" 12', 'ask "Your name?" then say "Hello," with the answer 2 times', 'say "A" 2 times and "B" 5 times', 'say "Hi" three times', 'say "Hi" twelve times', 'print "Temp:" -5'], t => { countRequest = t; drawCount(); });
 // The helper and the piece shown in the text come from the training data.
 $('helper-function').textContent = PLAN.units.find(u => u.text.includes('func sayTimes(')).text;
 $('number-piece').textContent = PIECES.find(c => c.name === 'sayTextTimes').source;
 
-// ---------- chapter 13: what is in the repo ----------
+// ---------- chapter 11: math helpers, results, test programs ----------
+
+// A helper as it is written in the training file, and the test that is
+// written from its test lines.
+function drawHelper() {
+  const u = TESTED[$('helper-pick').value], name = u.names[0];
+  const source = el('pre', 'cmd', u.source), test = el('pre', 'cmd max-h-72', helperTest(name, u.checks).trim());
+  for (const pre of [source, test]) { pre.style.tabSize = 4; pre.tabIndex = 0; }
+  source.setAttribute('aria-label', 'The helper in the training file');
+  test.setAttribute('aria-label', 'The test written from its test lines');
+  const note = el('p', 'mt-2 text-sm text-soft');
+  note.append(el('span', 'font-mono', testName(name)), ' goes into the test program of every program that uses ', el('span', 'font-mono', name), '.');
+  $('helper-result').replaceChildren(
+    el('p', 'font-bold', 'In the training file'), source,
+    el('p', 'mt-4 font-bold', `The test written from its ${u.checks.length} test lines`), test, note);
+}
+
+$('helper-pick').append(...TESTED.map((u, i) => new Option(u.names[0], i)));
+$('helper-pick').value = TESTED.findIndex(u => u.names[0] === 'area');
+$('helper-pick').onchange = drawHelper;
+$('tested-helper').textContent = TESTED.find(u => u.names[0] === 'area').source;
+$('result-piece').textContent = PIECES.find(c => c.name === 'sayTextArea').source;
+
+let mathRequest = 'show "Area:" the area of 6 by 4';
+
+function drawMath() {
+  const input = $('ask-math');
+  if (input.value !== mathRequest) input.value = mathRequest;
+  showProgram($('math-result'), mathRequest);
+}
+
+$('ask-math').oninput = e => { mathRequest = e.target.value; drawMath(); };
+chips($('math-chips'), [mathRequest, 'print "Sum:" 2 plus 3', 'print "Tip:" 20 percent of 50', 'print "Sum:" 2 plus 3 then "Left:" 9 minus 4', 'ask "Your name?" then say "Hello," with the answer 2 times and print "Score:" 7 squared', 'print "Sum:" two plus three', 'print "Each:" 20 divided by 0'], t => { mathRequest = t; drawMath(); });
+
+let testRequest = 'count to 20';
+
+function drawTests() {
+  const input = $('ask-test');
+  if (input.value !== testRequest) input.value = testRequest;
+  showProgram($('test-result'), testRequest, { tests: true });
+}
+
+$('ask-test').oninput = e => { testRequest = e.target.value; drawTests(); };
+chips($('test-chips'), [testRequest, 'show "Area:" the area of 6 by 4', 'find the area of a rectangle', 'ask for a name and say hello', 'say "Hi" 3 times', 'count from 10 to 1'], t => { testRequest = t; drawTests(); });
+
+// ---------- chapter 14: what is in the repo ----------
 
 const REPO = [
   ['Start here', [
@@ -2560,21 +3052,23 @@ const REPO = [
   ['The code writer, in code-training/', [
     ['code-training/README.md', 'How to set up and use the code writer.'],
     ['code-training/TUTORIAL.md', 'How full-size models learn to write code, with sources.'],
-    ['code-training/snippets.html', 'A page for editing functions, pieces, labels, blanks and word families, with a labeling guide.'],
-    ['code-training/examples/functions.go', 'The training data: 12 sample functions and 7 pieces, with labels, blanks, tests and shared helpers.'],
+    ['code-training/TEMPLATES.md', 'Sample templates for your own functions, helpers with test lines, and pieces.'],
+    ['code-training/snippets.html', 'A page for editing functions, pieces, labels, blanks, test lines and word families, with templates and a labeling guide.'],
+    ['code-training/examples/functions.go', 'The training data: 26 sample functions and 18 pieces, with labels, blanks and checks, and 23 shared helpers, 17 of them with test lines.'],
     ['code-training/examples/families.txt', 'Words that mean the same, one family per line.'],
-    ['code-training/requests.txt', 'Ninety-six requests the model is not trained on, for scoring it.'],
-    ['code-training/new-code.txt', 'Sixty-eight requests for new code, each with the pieces it should be written with.'],
-    ['code-training/main.go', 'The commands: train, write, run, chat, score, words.'],
+    ['code-training/requests.txt', '166 requests the model is not trained on, for scoring it.'],
+    ['code-training/new-code.txt', '128 requests for new code, each with the pieces it should be written with.'],
+    ['code-training/main.go', 'The commands: train, write, tests, build, run, chat, score, words.'],
     ['code-training/matcher.go', 'Words vote: picks the function for a request.'],
     ['code-training/families.go', 'Word forms and word families: which spellings count as one word.'],
     ['code-training/blanks.go', 'Puts a number or quoted text from the request into a function.'],
-    ['code-training/writer.go', 'Writes new code: one piece for every text in quotes, with its number.'],
+    ['code-training/writer.go', 'Writes new code: one piece for every text in quotes, with its numbers.'],
     ['code-training/code.go', 'Reads the functions and writes the programs.'],
-    ['code-training/check.go', 'Compiles and runs every program during training.'],
+    ['code-training/tests.go', 'Writes the test program that comes with every program.'],
+    ['code-training/check.go', 'Compiles and runs every program and every test line during training.'],
     ['code-training/gguf.go', 'Saves the model as a GGUF file and reads it back.'],
     ['code-training/ollama.go', "Compares Ollama's answers with the program's."],
-    ['code-training/main_test.go, features_test.go', 'Automatic tests for the program.'],
+    ['code-training/main_test.go, features_test.go, tests_test.go', 'Automatic tests for the program.'],
     ['code-training/go.mod', 'Tells Go this folder is one project.'],
     ['code-training/code-model.gguf', 'The model trained from the sample functions.'],
     ['code-training/Modelfile', 'Tells Ollama how to load code-model.gguf.'],
@@ -2768,6 +3262,13 @@ document.querySelectorAll('main pre.cmd').forEach(pre => {
 // ---------- chapters ----------
 
 const chapters = [...document.querySelectorAll('.chapter')];
+// A chapter was added after chapter 10. A place saved before that moves along.
+if (store.get('layout', 1) < 2) {
+  const moved = n => n >= 10 ? n + 1 : n;
+  store.set('chapter', moved(store.get('chapter', 0)));
+  store.set('visited', store.get('visited', []).map(moved));
+  store.set('layout', 2);
+}
 const visited = new Set(store.get('visited', []));
 let current = 0;
 
@@ -2819,7 +3320,7 @@ $('welcome-again').onclick = () => {
 };
 
 // The GitHub button opens the repo when its address is set, and the list of
-// files in chapter 13 when it is not.
+// files in chapter 14 when it is not.
 document.querySelectorAll('[data-github]').forEach(link => {
   if (REPO_URL) {
     link.href = REPO_URL;
@@ -2830,7 +3331,7 @@ document.querySelectorAll('[data-github]').forEach(link => {
   }
 });
 
-// ---------- chapter 14: the quiz ----------
+// ---------- chapter 15: the quiz ----------
 
 // The first option of each question is the right one. They are shuffled on screen.
 // ch is the chapter that covers the question.
@@ -2844,8 +3345,8 @@ const QUIZ = [
   { ch: 6, q: 'What are the "input:" and "output:" lines above a function for?', options: ['Training types the input into the program and checks that it prints the output', 'They are shown to the user as instructions each time the finished program starts', 'They tell the computer how much memory the program is allowed to use', 'They are notes for people, and the trainer skips over them'], why: 'They are a test. Training runs every program with its input lines and stops if the output lines do not appear.' },
   { ch: 7, q: 'Which is the best label for a function that counts the words in a sentence?', options: ['count how many words the user types', 'countWords function using strings.Fields', 'ask for a number and print the result', 'do the thing'], why: 'A good label is a request in everyday words, and it contains the telling words: "count" and "words".' },
   { ch: 8, q: 'A request on your test list picks the wrong function. What is the best fix?', options: ['Add a label that says the same thing in different words, then train again', 'Copy the test request into the labels word for word, then train again', 'Delete the request from the test list so that the score goes back up', 'Train again a few more times without changing any of the examples'], why: 'New wording teaches the model new words. Copying the test request only hides the problem, like handing out the answers before a class test.' },
-  { ch: 11, q: 'What does it mean to run a model locally?', options: ['It runs on your own computer, so your text stays with you and no one charges per request', 'It runs on a company\u2019s computers near you, and you pay for each hour that you use it', 'It runs only on a computer that has a costly graphics card built for AI work', 'It runs only while the computer is cut off from the internet and from other machines'], why: 'Locally means on your own machine. These models are small enough for an ordinary laptop.' },
-  { ch: 12, q: 'How do full-size models mainly learn to write code?', options: ['By reading huge amounts of code and learning to predict what comes next', 'Programmers write down a rule for every situation the model might meet', 'They memorize about a dozen functions and hand them back unchanged', 'They search the internet for a finished answer each time you ask'], why: 'They are given examples and a score, never the rules. Predicting the next token on enormous amounts of code is where most of the learning happens. Request and answer pairs and tests come after.' },
+  { ch: 12, q: 'What does it mean to run a model locally?', options: ['It runs on your own computer, so your text stays with you and no one charges per request', 'It runs on a company\u2019s computers near you, and you pay for each hour that you use it', 'It runs only on a computer that has a costly graphics card built for AI work', 'It runs only while the computer is cut off from the internet and from other machines'], why: 'Locally means on your own machine. These models are small enough for an ordinary laptop.' },
+  { ch: 13, q: 'How do full-size models mainly learn to write code?', options: ['By reading huge amounts of code and learning to predict what comes next', 'Programmers write down a rule for every situation the model might meet', 'They memorize about a dozen functions and hand them back unchanged', 'They search the internet for a finished answer each time you ask'], why: 'They are given examples and a score, never the rules. Predicting the next token on enormous amounts of code is where most of the learning happens. Request and answer pairs and tests come after.' },
   { ch: 6, q: 'What can the tiny code writer in this project not do?', options: ['Write a function that nobody gave it', 'Pick the function that best matches a request', 'Add the helper code a function needs', 'Say when it knows none of the words'], why: 'It picks from the functions it was given. A request can change a blank in one, such as a number, and nothing more. That is also why its programs have all passed their tests.' },
   { ch: 9, q: 'A label contains the word "count". With word families, which other words does the model now know?', options: ['counts, counted and counting', 'tally, total and add up', 'counter, account and discount', 'number, digit and figure'], why: 'The trainer adds the regular forms of a word: the same word with -s, -ed and -ing. Other words that mean the same have to be listed in the families file.' },
   { ch: 9, q: 'Why does the families file have a line with only the word "evening" on it?', options: ['So the spelling rules cannot treat it as a form of "even"', 'So the model answers every request that is about evenings', 'So that "evening" gets twice the points of other words', 'So the trainer knows where the list of families ends'], why: 'even + ing spells "evening", but it has nothing to do with even numbers. A word on a line of its own is kept apart from every other family.' },
@@ -2854,7 +3355,11 @@ const QUIZ = [
   { ch: 10, q: 'In "count to 20 from 5", how does the program know that 5 is the start?', options: ['The labels show that the start comes after the word "from"', 'The smaller number is always the start and the bigger one the end', 'It tries both ways and keeps the program that prints more lines', 'It cannot know, so it asks you which of the numbers you meant'], why: 'One label says "count from 1 to 10". The trainer learns which word stands in front of each number, and puts your numbers where the same words point.' },
   { ch: 10, q: 'What is a piece?', options: ['A tiny example whose lines go into main once for every text in quotes', 'A part of the model file that Ollama loads when it needs more words', 'A stored function that is handed back unchanged when a label matches', 'A word that was cut into smaller parts so that the model can read it'], why: 'A piece has one blank for text and the line "piece: yes". New code is made by writing one piece into main for each text in your request.' },
   { ch: 10, q: 'You ask: say "Hi" then ask "Your name?". What makes the second text a question?', options: ['The word "ask" stands right in front of that text', 'The text ends with a question mark, and that always decides', 'The second text in a request is always treated as a question', 'Ollama compares the text with a list of well-known questions'], why: 'The words around each text choose its piece. This is one of the two places where the order of your words matters.' },
-  { ch: 12, q: 'What is the main difference between your code model and a big model such as Claude or Gemini?', options: ['Yours chooses a finished answer. A big one writes it piece by piece', 'Yours learns from examples. A big one has all its rules typed in by hand', 'Yours predicts the next token. A big one can only match whole words', 'Yours needs the internet to answer. A big one runs on any laptop'], why: 'Your model is a chooser: it picks one of 12 tested functions. A big model is a writer: it builds its answer one token at a time, which lets it write new code and also lets it be wrong.' },
+  { ch: 13, q: 'What is the main difference between your code model and a big model such as Claude or Gemini?', options: ['Yours chooses a finished answer. A big one writes it piece by piece', 'Yours learns from examples. A big one has all its rules typed in by hand', 'Yours predicts the next token. A big one can only match whole words', 'Yours needs the internet to answer. A big one runs on any laptop'], why: 'Your model is a chooser: it picks one of 26 tested functions. A big model is a writer: it builds its answer one token at a time, which lets it write new code and also lets it be wrong.' },
+  { ch: 11, q: 'What is the line "// test: area(3, 4) = 12" above a helper for?', options: ['Training calls the helper with 3 and 4 and stops if the result is not 12', 'It is a request that should produce the area function when someone types it', 'It tells the program to print 12 whenever someone asks for an area', 'It is a note for people, and the trainer skips over it'], why: 'A test line is a call and the result it must give. Training runs every test line, and each one also goes into the test programs.' },
+  { ch: 11, q: 'You ask: show "Area:" the area of 6 by 4. What is written into main?', options: ['A line that prints the text and calls the area helper with 6 and 4', 'A line that prints the text and the number 24, worked out by the model', 'A call to a stored function that asks the user for two numbers', 'Nothing. A request with two numbers is always refused'], why: 'The piece has a line that calls the helper. Your text and your numbers go into its blanks, and the helper works out the result when the program runs.' },
+  { ch: 11, q: 'What does TestProgram in main_test.go do?', options: ['It builds the program, types in the input lines and looks for the output lines', 'It asks the model the same request again and compares the two answers', 'It counts the lines of the program to make sure none are missing', 'It sends the program to Ollama, which checks it for mistakes'], why: 'TestProgram runs the real program with the input lines of its examples and looks for their output lines in what it prints.' },
+  { ch: 11, q: 'A program passes its test program. What do you know now?', options: ['It does what the training data says. It can still be the wrong program for your request', 'The model picked exactly the function that you had in mind when you typed', 'It gives the right result for every number that anyone could ever type in', 'It will run faster than a program that was written without any tests'], why: 'The tests check the output lines of the examples and the test lines of the helpers. They cannot know what you meant, so read the line that says what was picked.' },
 ];
 const NEEDED = Math.ceil(PASS_SHARE * QUIZ.length);
 let quiz = null;
@@ -2964,7 +3469,7 @@ function drawQuizResult() {
   title.focus({ preventScroll: true });
 }
 
-// ---------- chapter 15: the certificate ----------
+// ---------- chapter 16: the certificate ----------
 
 const TUTORIAL_NAME = 'Teach a tiny model and run it on your own computer';
 
@@ -3138,6 +3643,9 @@ drawVote();
 drawOrder();
 drawNew();
 drawCount();
+drawHelper();
+drawMath();
+drawTests();
 drawQuiz(false);
 $('repo-here').append(repoMap());
 

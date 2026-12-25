@@ -11,14 +11,18 @@ package main
 // text three times. Which piece a text gets is decided by a second small
 // vote, among the pieces only, on the words that stand around that text.
 // Word order matters here: in 'ask "Name?" and say "Hi"', "ask" belongs to
-// the first text and "say" to the second. To this vote every number is the
-// same word, so 'say "Hi" 3 times' and 'say "Hi" 50 times' choose the same
-// piece. The number itself then goes into the piece's blank, the same way a
-// function's blanks are filled.
+// the first text and "say" to the second. This vote does not see which
+// numbers stand next to a text, only how many: 'say "Hi" 3 times' and 'say
+// "Hi" 50 times' choose the same piece, and 'print "Sum:" 2 plus 3', with
+// two numbers, is not taken for a piece that has room for one. The numbers
+// themselves then go into the piece's blanks, the same way a function's
+// blanks are filled.
 //
 // A piece's line can call a helper that takes inputs, such as
 // sayTimes("Hello", 3). The writer writes that call with the text and the
-// number of the request as its inputs, and the helper comes along.
+// number of the request as its inputs, and the helper comes along. The
+// helper can also give back a result, such as add(2, 3), and the line can
+// print it.
 //
 // The model file run by Ollama or llama.cpp holds the chooser only, so new
 // code is written by this program and by the two pages.
@@ -33,7 +37,7 @@ var dividers = wordSet("then and , ; .")
 
 // pickPiece runs the vote among the pieces on some words of a request.
 func (c *code) pickPiece(ws []string) (int, []float64, error) {
-	return c.pieceVote.pickWords(numbersAsOne(ws))
+	return c.pieceVote.pickWords(countNumbers(ws))
 }
 
 // choosePiece runs the vote among the pieces on a label.
@@ -41,11 +45,24 @@ func (c *code) choosePiece(label string) (int, []float64, error) {
 	return c.pickPiece(labelWords(label))
 }
 
-// counted reads the word after a number in its plural when that is the
-// spelling the pieces know: "1 time" is read like "1 times".
+// spelled holds the numbers that can be written as a word next to a text.
+// "one" is not among them: it is too often no number, as in "each one".
+var spelled = map[string]string{"two": "2", "three": "3", "four": "4", "five": "5",
+	"six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10"}
+
+// counted gets the words around a text ready for the writer. A number from
+// two to ten that is written as a word is read as that number. The word
+// after a number is read in its plural when that is the spelling the pieces
+// know, and "one" in front of such a word is read as 1: "1 time" and "one
+// time" are read like "1 times".
 func (c *code) counted(ws []string) []string {
+	for i, w := range ws {
+		if digits, ok := spelled[w]; ok {
+			ws[i] = digits
+		}
+	}
 	for i := 1; i < len(ws); i++ {
-		if _, afterNumber := wholeNumber(ws[i-1]); !afterNumber {
+		if _, afterNumber := wholeNumber(ws[i-1]); !afterNumber && ws[i-1] != "one" {
 			continue
 		}
 		if _, known := c.pieceVote.index[ws[i]]; known {
@@ -54,6 +71,9 @@ func (c *code) counted(ws []string) []string {
 		if plural := forms(ws[i]); len(plural) > 0 {
 			if _, known := c.pieceVote.index[plural[0]]; known {
 				ws[i] = plural[0]
+				if ws[i-1] == "one" {
+					ws[i-1] = "1"
+				}
 			}
 		}
 	}
