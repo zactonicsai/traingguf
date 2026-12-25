@@ -448,6 +448,7 @@ negative	awful mess</pre>
       <p>If a fix breaks a different test, the new label shares a word with another function. Reword it and try again. That is why you rerun the whole list every time.</p>
       <button type="button" class="more" data-pop="answerkey">More: why not just copy the test request?</button>
       <button type="button" class="more" data-pop="passmark">More: what score is good enough?</button>
+      <button type="button" class="more" data-pop="triggers">More: see which word leads where</button>
 
       <p class="remember"><strong>Remember:</strong> never train on your test list. A score only means something on examples the model has not seen.</p>
     </section>
@@ -712,12 +713,14 @@ hello hi</pre>
       <div data-os="unix"><pre class="cmd">bash setup.sh
 bash run.sh train
 bash run.sh predict "It broke, I want a refund"
-bash run.sh score</pre></div>
+bash run.sh score
+bash run.sh triggers</pre></div>
       <div data-os="win"><pre class="cmd">.\setup.bat
 .\run.bat train
 .\run.bat predict "It broke, I want a refund"
-.\run.bat score</pre></div>
-      <p>Setup checks for Go and offers to install it. The last command tests the model on sentences it was not trained on.</p>
+.\run.bat score
+.\run.bat triggers</pre></div>
+      <p>Setup checks for Go and offers to install it. The <code>score</code> line tests the model on sentences it was not trained on. The last line lists every word the model knows, under the label that word leads to on its own.</p>
 
       <h3>3. The code model</h3>
       <div data-os="unix"><pre class="cmd">cd code-training
@@ -729,15 +732,18 @@ bash run.sh 'ask "Your name?" and say "Hello," with the answer'
 bash run.sh 'count "sheep" 5 times'
 bash run.sh 'show "Area:" the area of 6 by 4'
 bash run.sh build "find the area of a rectangle"
-bash run.sh words flipping</pre></div>
+bash run.sh words flipping
+bash run.sh triggers</pre></div>
       <div data-os="win"><pre class="cmd">cd code-training
 .\setup.bat
 .\train.bat
 .\run.bat "ask for a name and say hello"
 .\run.bat "count to 20 from 5"
 .\run.bat build "find the area of a rectangle"
-.\run.bat words flipping</pre></div>
-      <p>The <code>run</code> lines with a request write the program and its test program, save them as <code>generated/main.go</code> and <code>generated/main_test.go</code>, run the tests, and then run the program so you can try it. "count to 20 from 5" fills two blanks. The line with <code>build</code> stops after the tests, so nothing waits for you to type. The last line shows which word family "flipping" belongs to.</p>
+.\run.bat words flipping
+.\run.bat triggers</pre></div>
+      <p>The <code>run</code> lines with a request write the program and its test program, save them as <code>generated/main.go</code> and <code>generated/main_test.go</code>, run the tests, and then run the program so you can try it. "count to 20 from 5" fills two blanks. The line with <code>build</code> stops after the tests, so nothing waits for you to type. The line with <code>words</code> shows which word family "flipping" belongs to. The last line lists every trigger word: each word the model reacts to, under the function or piece it leads to on its own.</p>
+      <button type="button" class="more" data-pop="triggers">More: see which word leads where</button>
       <p data-os="unix">The three lines with texts in quotes write new code. The whole request sits inside single quotes so that the terminal passes the double quotes on.</p>
       <p data-os="win">To write new code on Windows, start the chat with <code>.\run.bat</code> alone and type the request there, for example: <code>ask "Your name?" and say "Hello," with the answer</code> or <code>show "Area:" the area of 6 by 4</code></p>
 
@@ -1427,6 +1433,34 @@ First number: Second number: 3 + 4 = -1</pre>
   <p>In this project the sample code model gets 162 of its 166 test requests right with the upgrades from chapters 9 and 10, and 152 without them. The writer of chapters 10 and 11 has a list of its own: 126 of its 128 requests are written as expected. The sample sentence model gets 6 of 9.</p>
   <p>Three of the four misses are the same mix-up: a request for the sum of a run of numbers, such as "sum the numbers from 1 to 20", picks the function that adds two numbers. Single words cannot tell those two apart well.</p>
   <p>A high score on a short list is not a promise. "flip a coin" is not on the list, and the model is sure it means: reverse a text.</p>
+</template>
+<template id="pop-triggers" data-title="Which word leads where?">
+  <div data-step="The list of trigger words">
+    <p>A trigger word is a word the model reacts to. One command lists all of them. In the <code>code-training</code> folder, type <code>bash run.sh triggers</code>. On Windows, type <code>.\run.bat triggers</code>.</p>
+    <p>Each word stands under the function it leads to when it is the only word of the request that the model knows:</p>
+    <pre class="cmd">gradeLetter: asks for a test score and prints the letter grade
+  grade          100%  graded grades grading
+  score           62%  scored scores scoring
+  letter          60%  lettered lettering letters
+  test            53%  tested testing tests
+  school          40%  schooled schooling schools
+  turn            22%  turned turning turns</pre>
+    <p>The percentage says how sure the model is with that word alone. "grade" is enough on its own. "test" is weaker, and other words can outvote it: "test if a number is prime" gets the prime function.</p>
+    <p>The words behind the percentage are other spellings that count as the same word.</p>
+  </div>
+  <div data-step="Look a word up">
+    <p>Put words after the command to look them up. This is the answer for "what" and "minus":</p>
+    <pre class="cmd">word           function                  new code
+what           showDateAndTime 71%       sayAnswer 38%
+minus          -                         sayTextDifference 100%</pre>
+    <p>The dash means that no function has a label with "minus". So in "what is 100 minus 1" only "what" votes, and the request gets the clock.</p>
+    <p>The last column is for new code, the programs written from texts in quotes. There "minus" is a strong word.</p>
+  </div>
+  <div data-step="What the list cannot tell you">
+    <p>The list shows every word alone. A real request is a vote of all its words.</p>
+    <p>Use the list to find the cause of a miss. Then fix the labels, train, and run the whole test list again.</p>
+    <p>The sentence model has the same command in the main folder. Its list shows every word under a label: "broke" under negative, and the question mark under question.</p>
+  </div>
 </template>
 <template id="pop-whylocal" data-title="Why run it locally?">
   <ul>
@@ -3043,7 +3077,8 @@ const REPO = [
     ['main.go', 'The program: reads the file, trains, predicts.'],
     ['gguf.go', 'Saves the model as a GGUF file and reads it back.'],
     ['ollama.go', 'Writes the Ollama Modelfile and scores a model.'],
-    ['main_test.go, ollama_test.go', 'Automatic tests for the program.'],
+    ['triggers.go', 'Lists every word the model knows, under the label it leads to.'],
+    ['main_test.go, ollama_test.go, triggers_test.go', 'Automatic tests for the program.'],
     ['go.mod', 'Tells Go this folder is one project.'],
     ['model.gguf', 'The model trained from the sample sentences.'],
     ['Modelfile', 'Tells Ollama how to load model.gguf.'],
@@ -3058,17 +3093,18 @@ const REPO = [
     ['code-training/examples/families.txt', 'Words that mean the same, one family per line.'],
     ['code-training/requests.txt', '166 requests the model is not trained on, for scoring it.'],
     ['code-training/new-code.txt', '128 requests for new code, each with the pieces it should be written with.'],
-    ['code-training/main.go', 'The commands: train, write, tests, build, run, chat, score, words.'],
+    ['code-training/main.go', 'The commands: train, write, tests, build, run, chat, score, words, triggers.'],
     ['code-training/matcher.go', 'Words vote: picks the function for a request.'],
     ['code-training/families.go', 'Word forms and word families: which spellings count as one word.'],
     ['code-training/blanks.go', 'Puts a number or quoted text from the request into a function.'],
     ['code-training/writer.go', 'Writes new code: one piece for every text in quotes, with its numbers.'],
     ['code-training/code.go', 'Reads the functions and writes the programs.'],
     ['code-training/tests.go', 'Writes the test program that comes with every program.'],
+    ['code-training/triggers.go', 'Lists every trigger word, under the function or piece it leads to.'],
     ['code-training/check.go', 'Compiles and runs every program and every test line during training.'],
     ['code-training/gguf.go', 'Saves the model as a GGUF file and reads it back.'],
     ['code-training/ollama.go', "Compares Ollama's answers with the program's."],
-    ['code-training/main_test.go, features_test.go, tests_test.go', 'Automatic tests for the program.'],
+    ['code-training/main_test.go, features_test.go, tests_test.go, triggers_test.go', 'Automatic tests for the program.'],
     ['code-training/go.mod', 'Tells Go this folder is one project.'],
     ['code-training/code-model.gguf', 'The model trained from the sample functions.'],
     ['code-training/Modelfile', 'Tells Ollama how to load code-model.gguf.'],

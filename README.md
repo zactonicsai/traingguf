@@ -14,7 +14,7 @@ New here? Open [tutorial.html](tutorial.html) in a browser. It is a beginner's t
 
 ## Why build your own model first
 
-- **You know how it will respond.** It answers with one of your labels or `unknown`, and the same sentence always gets the same answer.
+- **You know how it will respond.** It answers with one of your labels or `unknown`, and the same sentence always gets the same answer. `bash run.sh triggers` lists every word it knows with the label that word leads to.
 - **It runs on the CPU you have.** The sample model is 11 KB and answers in milliseconds. There is no graphics card to buy and no charge per request.
 - **It gives you a number to beat.** If a bigger model does not score higher on your own test file, you do not need it.
 
@@ -90,11 +90,44 @@ bash run.sh predict "It broke, I want a refund"
 bash run.sh predict "It broke" mymodel.gguf
 bash run.sh score                              # test.txt: how many get the right label
 bash run.sh score mytest.txt mymodel.gguf
+bash run.sh triggers                           # every word the model knows, and the label it leads to
+bash run.sh triggers mymodel.gguf
 ```
 
 Relative file names are looked up in this folder. Training again overwrites the GGUF file.
 
 "Training accuracy" is measured on the same sentences the model learned from, so it looks better than real results. To judge it fairly, use `score`. It reads `test.txt`, which has the same format as `training.txt` but holds sentences the model was not trained on.
+
+## List the trigger words
+
+A trigger word is a word the model reacts to. This command lists every word the model knows, under the label a sentence gets when that word is the only known word in it:
+
+```
+$ bash run.sh triggers
+Trigger words: every word the model knows, and the label it leads to.
+
+A sentence with one of these words alone gets the label the word is listed
+under. The percentage says how sure the model is with that word alone. In a
+longer sentence every known word votes, so a word can be outvoted by the
+others.
+
+negative
+  after           91.0%
+  broke           91.0%
+  days            91.0%
+  two             91.0%
+...
+question
+  ?               99.9%
+  can             88.8%
+  how             87.7%
+...
+76 trigger words, for 3 labels.
+```
+
+The list for the sample fits on two screens, so you can read what the model learned before anyone depends on it. Some of it makes sense: "broke" leads to negative, and a question mark to question. Some of it is an accident of a small training file: "two" and "after" lead to negative only because the sample has one sentence with them, "This broke after two days". A word under a label it has nothing to do with means the model needs more sentences with that word.
+
+`bash run.sh predict "two"` gives the same label and the same percentage. To see how several words vote together, use `predict` with the whole sentence.
 
 ## Use it in Ollama
 
@@ -154,6 +187,7 @@ Tested with llama.cpp built from source on 23 December 2026 (version 1.2.0-dev).
 1. Add sentences or labels to `training.txt`, by hand or with `editor.html`.
 2. Run `bash run.sh train`, then `bash run.sh score`. If you use Ollama, run `bash ollama-setup.sh` instead: it retrains, reloads the model and prints the same score.
 3. Compare the score with the previous one.
+4. Read `bash run.sh triggers` again. It shows which label each of your new words leads to.
 
 What helps most:
 
@@ -199,6 +233,8 @@ The code model has upgrades that the sentence labeler does not have:
 - **Numbers and function inputs in new code.** `say "Hi" 3 times` is written as `sayTimes("Hi", 3)`: a call to a helper function with two inputs, both taken from the request. A new kind of line is taught by adding examples to the training file, with no change to the program.
 - **Math functions and results.** Fourteen functions work something out, such as an area, an average or a grade. New code can print a result too: `show "Area:" the area of 6 by 4` is written as `fmt.Println("Area:", area(6, 4))`. The working-out sits in helper functions that carry their own test lines, such as `area(3, 4) = 12`.
 - **A test program for every program.** `bash run.sh build "find the area of a rectangle"` writes `main.go` and `main_test.go` and runs the tests. A program that does not print what its examples promise is stopped before it runs.
+
+The code model can list its trigger words too. There `bash run.sh triggers` shows every word under the function, or the line of new code, that it leads to.
 
 Its tutorial also compares the model with the big ones, such as Claude and Gemini, and lists eight steps for growing it.
 
@@ -246,7 +282,8 @@ The demos train the two sample models in the browser, the same way the Go progra
 | `main.go` | Reads the training file, trains the labeler, predicts |
 | `gguf.go` | Writes the labeler into `model.gguf` as a language model, and reads it back |
 | `ollama.go` | Writes the Modelfile and scores an Ollama model |
-| `main_test.go`, `ollama_test.go` | Automated tests |
+| `triggers.go` | Lists every word the model knows under the label it leads to |
+| `main_test.go`, `ollama_test.go`, `triggers_test.go` | Automated tests |
 | `go.mod` | Go project file |
 | `training.txt` | Sample data |
 | `test.txt` | Unseen sentences for scoring |

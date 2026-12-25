@@ -15,3 +15,4 @@ echo
 echo; echo 'Next: ./run.sh "ask for a name and say hello"'
 echo "      ./run.sh 'say \"Hi\" 3 times'"
 echo "      ./run.sh build 'show \"Area:\" the area of 6 by 4'    (writes the program and its tests, runs the tests)"
+echo "      ./run.sh triggers    (lists every trigger word and what it leads to)"

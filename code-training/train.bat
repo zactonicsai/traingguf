@@ -23,6 +23,7 @@ echo.
 echo Next: run.bat "ask for a name and say hello"
 echo       or start run.bat and type:  say "Hi" 3 times
 echo       or:  run.bat build "find the area of a rectangle"    (writes the program and its tests, runs the tests)
+echo       or:  run.bat triggers    (lists every trigger word and what it leads to)
 if "%~1"=="" pause
 exit /b 0
 

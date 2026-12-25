@@ -256,3 +256,16 @@ askNumberText "Side?", sayNumberSquared "Area:"	ask "Side?" for a number, then p
 ```
 
 When a request fails, add a label that says it in other words. Do not copy the test request into the labels: the score would go up and the model would be no better.
+
+To see what your new words lead to, look them up after training. With all eight templates added:
+
+```
+$ bash run.sh triggers goodbye double dashes shout
+word           function                  new code
+goodbye        sayGoodbye 99%            -
+double         doubleNumber 100%         sayTextDouble 100%
+dashes         printDashes 100%          sayTextUnderlined 100%
+shout          -                         sayTextLoud 99%
+```
+
+Each word should name your own function or piece, with a high percentage. `bash run.sh triggers` alone lists every word. [README.md](README.md#listing-the-trigger-words) explains the list.

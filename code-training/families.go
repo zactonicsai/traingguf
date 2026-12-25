@@ -30,8 +30,10 @@ const familiesFile = "examples/families.txt"
 // their votes say little about which function is wanted, and now and then
 // they outvote the word that matters, as the "a" did in "a calculator that
 // adds".
-var joiningWords = wordSet(`a an the of to and for in on it is me my i that
-	this with at by from as be are then`)
+const joiningList = `a an the of to and for in on it is me my i that
+	this with at by from as be are then`
+
+var joiningWords = wordSet(joiningList)
 
 // Other small words vote like any word but get no forms: "what" must not
 // grow into "whats", "whated" and "whating".

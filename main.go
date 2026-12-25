@@ -3,11 +3,13 @@
 //
 //	go run . train training.txt model.gguf
 //	go run . predict model.gguf "some sentence"
+//	go run . triggers model.gguf
 //
 // Each line of the training file is: label<TAB>sentence
 //
 // gguf.go packs the labeler into the GGUF file as a one-layer language model.
 // ollama.go writes Ollama Modelfiles and scores Ollama models.
+// triggers.go lists every word the model knows and the label it leads to.
 package main
 
 import (
@@ -52,12 +54,15 @@ func main() {
 		err = runModelfile(os.Args[2], os.Args[3], os.Args[4])
 	case len(os.Args) == 4 && os.Args[1] == "score":
 		err = runScore(ollamaURL, os.Args[2], os.Args[3])
+	case len(os.Args) == 3 && os.Args[1] == "triggers":
+		err = runTriggers(os.Args[2], os.Stdout)
 	default:
 		err = fmt.Errorf(`usage:
   txt2gguf train <training.txt> <model.gguf>
   txt2gguf predict <model.gguf> "sentence"
   txt2gguf modelfile <training.txt> <Modelfile> <model.gguf or base model>
-  txt2gguf score <model.gguf or ollama model> <labeled.txt>`)
+  txt2gguf score <model.gguf or ollama model> <labeled.txt>
+  txt2gguf triggers <model.gguf>`)
 	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "error:", err)

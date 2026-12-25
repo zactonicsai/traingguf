@@ -6,6 +6,7 @@ rem run.bat build "request" [...]       the same, but stop after the tests (noth
 rem run.bat write "request" [...]       only print the program:  run.bat write "say hello" > hello.go
 rem run.bat tests "request" [...]       only print its test program
 rem run.bat words [word ...]            list the word families the model knows, or look words up
+rem run.bat triggers [word ...]         list every trigger word and what it leads to, or look words up
 setlocal
 cd /d "%~dp0"
 set "PATH=%PATH%;%ProgramFiles%\Go\bin"
@@ -26,6 +27,7 @@ if /i "%~1"=="write" goto write
 if /i "%~1"=="tests" goto write
 if /i "%~1"=="build" goto write
 if /i "%~1"=="words" goto write
+if /i "%~1"=="triggers" goto write
 codegen.exe run %*
 exit /b %errorlevel%
 

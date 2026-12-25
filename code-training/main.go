@@ -12,14 +12,16 @@
 //	codegen chat                         ask for one program after another
 //	codegen score                        test the model on requests.txt and new-code.txt
 //	codegen words [word ...]             list the word families the model knows
+//	codegen triggers [word ...]          list every trigger word and what it leads to
 //	codegen check-ollama <ollama model>  compare an Ollama model's answers with this program's
 //
 // matcher.go picks the function, families.go decides which spellings count
 // as the same word, code.go writes the program, blanks.go fills in numbers
 // and text from the request, writer.go writes new code for text in quotes
 // (with numbers, and calls to helpers that take inputs), tests.go writes a
-// test program for every program, check.go proves the programs work,
-// gguf.go stores it all in a file Ollama can load.
+// test program for every program, triggers.go lists which word leads to
+// what, check.go proves the programs work, gguf.go stores it all in a file
+// Ollama can load.
 package main
 
 import (
@@ -52,6 +54,7 @@ const usage = `usage:
   codegen chat                         ask for one program after another
   codegen score                        test the model on ` + requestsFile + ` and ` + newCodeFile + `
   codegen words [word ...]             list the word families the model knows
+  codegen triggers [word ...]          list every trigger word and what it leads to
   codegen check-ollama <ollama model>  compare an Ollama model's answers with this program's`
 
 func main() {
@@ -82,6 +85,8 @@ func run(args []string) error {
 		return runScore(modelFile, requestsFile, newCodeFile)
 	case args[0] == "words":
 		return runWords(modelFile, rest)
+	case args[0] == "triggers":
+		return runTriggers(modelFile, rest, os.Stdout)
 	case args[0] == "check-ollama" && len(rest) == 1:
 		return runCheckOllama(ollamaURL, rest[0], modelFile, requestsFile)
 	}
@@ -387,12 +392,23 @@ func runChat(modelPath string) error {
 	}
 	fmt.Println("Describe what the program should do, for example: ask for a name and say hello")
 	fmt.Println(`For new code, put the text in double quotes, for example: say "Hi" 3 times`)
+	fmt.Println("To list the trigger words, type: triggers. To look words up, type them after it.")
 	fmt.Println("Press Enter on an empty line to quit.")
 	for {
 		fmt.Print("\n> ")
 		request, ok := readLine()
 		if !ok || request == "" {
 			return nil
+		}
+		// "triggers" lists the trigger words, and with words after it looks
+		// those up.
+		if first := strings.Fields(request)[0]; strings.EqualFold(first, "triggers") {
+			if rest := strings.TrimSpace(request[len(first):]); rest == "" {
+				listTriggers(os.Stdout, m, c)
+			} else {
+				lookUpTriggers(os.Stdout, m, c, []string{rest})
+			}
+			continue
 		}
 		steps, err := plan(m, c, []string{request}, os.Stdout)
 		if err != nil {

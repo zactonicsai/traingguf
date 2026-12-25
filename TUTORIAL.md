@@ -87,6 +87,32 @@ score: 6 of 9 correct (67%)
 
 Read the wrong ones. "Everyone at work loves it" fails because the model has seen "love" but never "loves", and the one time it saw "work" was in a complaint. It matches exact words and does not understand meaning. More training sentences fix that. A cleverer setting does not.
 
+You can also read everything the model learned. This lists every word it knows, under the label that word leads to on its own:
+
+```
+bash run.sh triggers
+```
+
+```
+negative
+  after           91.0%
+  broke           91.0%
+  days            91.0%
+  two             91.0%
+...
+positive
+  was             97.6%
+  happy           92.4%
+...
+question
+  ?               99.9%
+  can             88.8%
+...
+76 trigger words, for 3 labels.
+```
+
+"broke" under negative makes sense. "two" is there only because the sample has one sentence with it, "This broke after two days". The list also explains the wrong answer above: of the five words in "Everyone at work loves it" the model knows two, "work" and "it", and both stand under negative.
+
 This is what the small model buys you: you can check every case that matters before anyone depends on it.
 
 ## Step 3: Test it on your own CPU

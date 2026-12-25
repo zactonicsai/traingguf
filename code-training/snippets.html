@@ -98,6 +98,17 @@
     </section>
   </div>
 
+  <section class="mt-10 min-w-0" aria-labelledby="trigTitle">
+    <h2 id="trigTitle" class="text-lg font-semibold">Trigger words</h2>
+    <p class="mt-1 max-w-2xl text-sm text-slate-600">Trains, then lists every word the model reacts to under the function or piece it leads to when it stands alone, with how sure the model then is. It is the list <span class="code">run.sh triggers</span> prints once you train on this file. Type words or a whole request to see what each word leads to.</p>
+    <form id="trigForm" class="mt-3 flex max-w-2xl flex-wrap gap-2">
+      <input id="trigWord" aria-label="Words or a request to look up" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder='empty for the whole list, or: say "Hi" 3 times' class="min-w-0 flex-1 basis-64 rounded border border-slate-300 bg-white px-3 py-2 text-sm">
+      <button id="trigBtn" class="rounded border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-100">List the trigger words</button>
+    </form>
+    <p id="trigStatus" role="status" class="mt-3 max-w-2xl text-sm text-slate-700"></p>
+    <div id="trigResult" class="text-sm"></div>
+  </section>
+
   <article class="mt-14 max-w-3xl border-t border-slate-300 pt-8">
     <h2 class="text-xl font-semibold tracking-tight">How to label a function</h2>
     <p class="mt-3 leading-7 text-slate-700">A label is a request someone might type. The model does not understand the request. It counts words: every word in a label votes for that label's function, and the function with the most votes wins. Good labels give each function words of its own.</p>
@@ -214,6 +225,13 @@ func sayTextArea() {
 
     <h3 class="mt-8 font-semibold">Start from a template</h3>
     <p class="mt-1 leading-7 text-slate-700"><em>Add from a template</em>, under the list of functions, has eight ready examples: a function that prints, a helper with test lines, a function that asks and answers, a function with a blank, a piece, a piece with a number, a piece that prints a result, and two pieces that ask for a number and work with it. Each adds its code, labels and check to this page, with the helper it needs. Change the names and the words to make it yours. They are the blocks of <span class="code">TEMPLATES.md</span> in this folder.</p>
+
+    <h3 class="mt-8 font-semibold">Read the trigger words after a change</h3>
+    <p class="mt-1 leading-7 text-slate-700"><em>List the trigger words</em>, above this guide, shows every word the model reacts to, under the function it leads to when it is the only known word of a request. <span class="code">run.sh triggers</span> prints the same list from the trained model. The percentage is how sure the model is with that word alone.</p>
+    <pre class="code mt-2 overflow-x-auto border-l-2 border-teal-600 bg-white px-3 py-2 text-[13px] leading-6 text-teal-800">checkPrime: asks for a whole number and says whether it is a prime number
+  prime          100%  primed primes priming
+  checker         24%  checkered checkering checkers</pre>
+    <p class="mt-2 leading-7 text-slate-700">Read the list after you add a function. Its telling word should stand at the top of its own list with a high percentage, as <span class="code">prime</span> does here. A word with a low percentage, such as <span class="code">checker</span>, is shared with other functions and is easily outvoted. A word under the wrong function shows which label to change, and a function with no strong word needs a label with a word no other function uses.</p>
 
     <h3 class="mt-8 font-semibold">Test with requests you did not train on</h3>
     <p class="mt-1 leading-7 text-slate-700">Keep a list of requests in <span class="code">requests.txt</span> that are not labels, and look at the score after every change. When a request fails, add a label that says it differently. Copying the test request into the labels makes the score look better without making the model better. The writer has a list of its own, <span class="code">new-code.txt</span>: each line names the pieces a request should be written with, and their values.</p>
@@ -1349,6 +1367,181 @@ function writeProgram(model, plan, requests) {
     notes.push({ request, found, blanks: filled.note });
   }
   return { text: program(plan, steps), test: testProgram(plan, steps), tests: testNames(plan, steps), notes, steps };
+}
+
+// ---------- trigger words (triggers.go) ----------
+
+// How wide the lists are printed.
+const LINE_WIDTH = 78;
+
+const runes = s => [...s].length;
+const padTo = (s, width) => s + ' '.repeat(Math.max(0, width - runes(s)));
+
+// A share of 1 as a whole percentage.
+const wholePercent = share => Number((100 * share).toFixed(0));
+
+// alone returns the answer a word family picks when it is the only known
+// word of a request, and how sure the vote then is.
+function alone(m, id) {
+  const p = probabilities(m, [id]);
+  const answer = p.indexOf(Math.max(...p));
+  return { answer, percent: wholePercent(p[answer]) };
+}
+
+// triggersOf sorts the word families of a vote by the answer each one picks
+// on its own. It returns one list per answer, the surest word first.
+function triggersOf(m) {
+  const members = m.vocab.map(() => []);
+  [...m.index.keys()].filter(s => s !== m.vocab[m.index.get(s)]).sort().forEach(s => members[m.index.get(s)].push(s));
+  const groups = Array.from({ length: m.classes }, () => []);
+  m.vocab.forEach((word, id) => {
+    const { answer, percent } = alone(m, id);
+    groups[answer].push({ word, also: members[id], percent });
+  });
+  groups.forEach(group => group.sort((a, b) => b.percent - a.percent || (a.word < b.word ? -1 : a.word > b.word ? 1 : 0)));
+  return groups;
+}
+
+// surestPair finds the two word families that together are surest of an
+// answer. It is for an answer that no single word leads to.
+function surestPair(m, answer) {
+  let pair = null, surest = 0;
+  for (let a = 0; a < m.vocab.length; a++) {
+    for (let b = a + 1; b < m.vocab.length; b++) {
+      const p = probabilities(m, [a, b]);
+      if (p.indexOf(Math.max(...p)) === answer && p[answer] > surest) { pair = [a, b]; surest = p[answer]; }
+    }
+  }
+  return pair && { first: pair[0], second: pair[1], percent: wholePercent(surest) };
+}
+
+// about says what an example does, in the words of its comment. Only the
+// first sentence is used.
+function about(decl, name) {
+  const said = [];
+  for (const line of decl.split('\n')) {
+    const text = line.replace(/^\/\//, '').trim();
+    if (!line.startsWith('//') || !text) break;
+    said.push(...text.split(/\s+/));
+  }
+  let text = said.join(' ');
+  if (text.startsWith(name + ' ')) text = text.slice(name.length + 1);
+  const end = text.indexOf('. ');
+  if (end >= 0) text = text.slice(0, end);
+  return text.endsWith('.') ? text.slice(0, -1) : text;
+}
+
+// wrapped breaks a text into lines of at most LINE_WIDTH characters. start
+// is put in front of the first line, and the later lines are moved in to
+// line up with the text of the first.
+function wrapped(start, text) {
+  const indent = ' '.repeat(runes(start));
+  let line = start, out = '';
+  text.split(/\s+/).filter(Boolean).forEach((w, i) => {
+    if (i === 0) line += w;
+    else if (runes(line) + 1 + runes(w) > LINE_WIDTH) { out += line + '\n'; line = indent + w; }
+    else line += ' ' + w;
+  });
+  return (out + line).replace(/ +$/, '');
+}
+
+// A count word of the pieces is printed as what it stands for.
+const numbersWord = count => count === 1 ? '1 number' : count + ' numbers';
+function shown(word, inRow) {
+  const count = isHowMany(word);
+  if (count === null) return word;
+  return inRow ? `(${numbersWord(count)})` : numbersWord(count);
+}
+
+const TRIGGERS_INTRO = `Trigger words: every word the model reacts to, and what it leads to.
+
+Functions. A request with one of these words alone gets the function the
+word is listed under. The percentage says how sure the model is with that
+word alone. In a longer request every known word votes, so a word can be
+outvoted by the others.
+`;
+
+const NEVER_VOTE = `These joining words never vote. A number does not vote either: it fills a
+blank. A punctuation mark or a symbol is a word of its own.
+`;
+
+const PIECES_INTRO = `
+New code. A request with a text in double quotes is written line by line
+from pieces. A word that stands alone next to the text gets the piece it is
+listed under. Use words of this second list around the text: a word that is
+only in the first list hands the whole request to the functions.
+`;
+
+const COUNTS_NOTE = `
+(1 number), (2 numbers) and so on: how many numbers stand next to the text
+votes like a word. Which numbers they are does not matter to the vote. The
+numbers two to ten can be written as words there, and count as numbers.
+`;
+
+// triggerGroup prints one answer with the words that lead to it.
+function triggerGroup(m, answer, name, does, group) {
+  let out = '\n' + wrapped('', does ? `${name}: ${does}` : name) + '\n';
+  for (const t of group) {
+    out += wrapped(`  ${padTo(shown(t.word, true), 14)} ${String(t.percent).padStart(3)}%  `, t.also.join(' ')) + '\n';
+  }
+  if (group.length) return out;
+  const pair = surestPair(m, answer);
+  return out + (pair
+    ? `  (no single word leads here. The surest pair: ${shown(m.vocab[pair.first], false)} + ${shown(m.vocab[pair.second], false)}, ${pair.percent}%)\n`
+    : '  (no single word and no pair of words leads here)\n');
+}
+
+// listTriggers prints every trigger word of a model under what it leads
+// to, as "triggers" does: first the functions, then the pieces of new code.
+function listTriggers(model, plan) {
+  const { m, vote } = model;
+  const group = (v, ids) => (words, answer) => {
+    const e = ids[answer], name = plan.names[e];
+    return triggerGroup(v, answer, name, about(plan.units[plan.ofExample[e]].text, name), words);
+  };
+  let out = TRIGGERS_INTRO + triggersOf(m).map(group(m, plan.funcIds)).join('');
+  out += `\n${m.vocab.length} trigger words in ${m.index.size} spellings, for ${plan.funcIds.length} functions.\n`;
+  out += `\n${wrapped('No trigger: ', [...JOINING].join(' '))}\n${NEVER_VOTE}`;
+  if (!vote) return out;
+  const counts = vote.vocab.filter(w => isHowMany(w) !== null).length;
+  out += PIECES_INTRO + triggersOf(vote).map(group(vote, plan.pieceIds)).join('');
+  out += `\n${vote.vocab.length - counts} trigger words in ${vote.index.size - counts} spellings, for ${plan.pieceIds.length} pieces.\n`;
+  return counts ? out + COUNTS_NOTE : out;
+}
+
+// lookUpRows says what each word of the given words or requests leads to
+// on its own. A row is { word, fn, newCode }: what the word leads to among
+// the functions and in new code, "-" where it is not known. A word that
+// leads nowhere has { word, note } instead.
+function lookUpRows(model, plan, ask) {
+  const { m, vote } = model;
+  const leads = (v, ids, w) => {
+    if (!v.index.has(w)) return '-';
+    const { answer, percent } = alone(v, v.index.get(w));
+    return `${plan.names[ids[answer]]} ${percent}%`;
+  };
+  const word = w => {
+    if (JOINING.has(w)) return { word: w, note: '(a joining word: it never votes)' };
+    if (wholeNumber(w) !== null) return { word: w, note: vote ? '(a number: it fills a blank, and next to a text the numbers are counted)' : '(a number: it fills a blank)' };
+    const fn = leads(m, plan.funcIds, w);
+    const newCode = SPELLED.has(w) ? `(read as the number ${SPELLED.get(w)})` : vote ? leads(vote, plan.pieceIds, w) : '-';
+    return fn === '-' && (newCode === '-' || !vote) ? { word: w, note: '(not a word the model knows)' } : { word: w, fn, newCode };
+  };
+  const rows = [];
+  for (const request of ask) {
+    const { texts, gaps } = textsIn(request);
+    gaps.forEach((gap, i) => {
+      rows.push(...words(gap).map(word));
+      if (i < texts.length) rows.push({ word: quoteText(texts[i]), note: '(a text in quotes: it fills a blank and never votes)' });
+    });
+  }
+  return rows;
+}
+
+// lookUpTriggers is the look-up as text, as "triggers" with words prints it.
+function lookUpTriggers(model, plan, ask) {
+  const row = (word, fn, newCode) => `${padTo(word, 14)} ${padTo(fn, 25)} ${model.vote ? newCode : ''}`.replace(/ +$/, '') + '\n';
+  return row('word', 'function', 'new code') + lookUpRows(model, plan, ask).map(r => r.note ? row(r.word, r.note, '') : row(r.word, r.fn, r.newCode)).join('');
 }
 
 const FILE_HEADER = `// Training data for the code writer.
@@ -2744,6 +2937,8 @@ function refresh() {
   state.found = findProblems(state, state.plan);
   $('tryResult').replaceChildren();
   $('checkResult').replaceChildren();
+  $('trigResult').replaceChildren();
+  $('trigStatus').textContent = '';
   renderList();
   renderFamilies();
 }
@@ -3066,6 +3261,25 @@ function trained() {
 
 const blocked = () => el('p', 'text-red-800', 'Fix the problems listed under the functions first. Training would refuse these examples.');
 
+// A box with one file, a button to copy it and a link to save it.
+function fileBox(text, fileName, what, height) {
+  const pre = el('pre', `code mt-3 ${height} overflow-auto rounded border border-slate-300 bg-white p-3 text-[13px] leading-6`, text);
+  pre.tabIndex = 0;
+  pre.setAttribute('aria-label', what[0].toUpperCase() + what.slice(1));
+  const copy = el('button', 'rounded border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-100', 'Copy ' + what);
+  copy.type = 'button';
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; }
+    catch { copy.textContent = 'Select the text and copy it'; }
+  };
+  const save = el('a', 'rounded border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-100', 'Download ' + fileName);
+  save.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+  save.download = fileName;
+  const actions = el('div', 'mt-2 flex flex-wrap gap-2');
+  actions.append(copy, save);
+  return [pre, actions];
+}
+
 function renderSteps() {
   $('steps').replaceChildren(...state.steps.map((value, i) => {
     const row = el('div', 'flex gap-2');
@@ -3119,24 +3333,6 @@ $('tryForm').onsubmit = e => {
     if (blanks) note.append(el('span', 'code block text-[13px] text-teal-800', blanks));
     return note;
   });
-  // A box with one file, a button to copy it and a link to save it.
-  const fileBox = (text, fileName, what, height) => {
-    const pre = el('pre', `code mt-3 ${height} overflow-auto rounded border border-slate-300 bg-white p-3 text-[13px] leading-6`, text);
-    pre.tabIndex = 0;
-    pre.setAttribute('aria-label', what[0].toUpperCase() + what.slice(1));
-    const copy = el('button', 'rounded border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-100', 'Copy ' + what);
-    copy.type = 'button';
-    copy.onclick = async () => {
-      try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; }
-      catch { copy.textContent = 'Select the text and copy it'; }
-    };
-    const save = el('a', 'rounded border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-slate-100', 'Download ' + fileName);
-    save.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
-    save.download = fileName;
-    const actions = el('div', 'mt-2 flex flex-wrap gap-2');
-    actions.append(copy, save);
-    return [pre, actions];
-  };
   const tests = el('p', 'mt-1 text-slate-700', 'It has ');
   written.tests.forEach((name, i) => tests.append(i ? (i === written.tests.length - 1 ? ' and ' : ', ') : '', el('span', 'code', name)));
   tests.append(written.tests.length > 1
@@ -3173,6 +3369,47 @@ $('checkBtn').onclick = () => {
     : [];
   result.replaceChildren(summary, ...rows, ...spread);
 };
+
+// ---------- trigger words ----------
+
+// With nothing typed, the whole list. With words or a request, what each
+// word leads to.
+$('trigForm').onsubmit = e => {
+  e.preventDefault();
+  const result = $('trigResult'), status = $('trigStatus');
+  const model = trained();
+  if (!model) {
+    status.textContent = '';
+    return result.replaceChildren(blocked());
+  }
+  const ask = $('trigWord').value.trim();
+  if (ask) {
+    // One entry per word. It also fits a narrow screen, where a table of
+    // three columns would not.
+    const list = el('ul', 'code mt-3 max-w-2xl divide-y divide-slate-200 rounded border border-slate-300 bg-white text-[13px] leading-6');
+    list.setAttribute('aria-label', 'What each word leads to');
+    for (const r of lookUpRows(model, state.plan, [ask])) {
+      const item = el('li', 'px-3 py-2');
+      item.append(el('strong', 'block break-words font-semibold text-slate-900', r.word));
+      if (r.note) item.append(el('span', 'block text-slate-600', r.note.slice(1, -1)));
+      else {
+        const leads = el('dl', 'grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-2');
+        leads.append(el('dt', 'text-slate-600', 'function'), el('dd', 'break-words', r.fn));
+        if (model.vote) leads.append(el('dt', 'text-slate-600', 'new code'), el('dd', 'break-words', r.newCode));
+        item.append(leads);
+      }
+      list.append(item);
+    }
+    status.textContent = `What each word leads to when it stands alone${model.vote ? ': among the functions, and in new code next to a text in quotes' : ''}. A dash means the word is not known there.`;
+    return result.replaceChildren(list);
+  }
+  const counts = model.vote ? model.vote.vocab.filter(w => isHowMany(w) !== null).length : 0;
+  status.textContent = `${plural(model.m.vocab.length, 'trigger word')} for ${plural(state.plan.funcIds.length, 'function')}` +
+    (model.vote ? `, and ${model.vote.vocab.length - counts} for ${plural(state.plan.pieceIds.length, 'piece')}` : '') + '.';
+  result.replaceChildren(...fileBox(listTriggers(model, state.plan), 'triggers.txt', 'the trigger words', 'max-h-[32rem]'));
+};
+
+$('trigWord').oninput = () => { $('trigBtn').textContent = $('trigWord').value.trim() ? 'Look up' : 'List the trigger words'; };
 
 window.addEventListener('beforeunload', e => { if (state.dirty) e.preventDefault(); });
 

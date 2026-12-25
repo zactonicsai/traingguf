@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"go/format"
 	"io"
 	"os"
@@ -286,7 +287,8 @@ func TestTemplates(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	var code, requests []string
+	const lookUp = "\n$ bash run.sh triggers "
+	var code, requests, lookUps []string
 	for i, part := range strings.Split(string(page), "```") {
 		switch {
 		case i%2 == 0: // outside a block
@@ -294,10 +296,12 @@ func TestTemplates(t *testing.T) {
 			code = append(code, strings.TrimPrefix(part, "go\n"))
 		case strings.HasPrefix(part, "text\n"):
 			requests = append(requests, strings.Split(strings.TrimSpace(strings.TrimPrefix(part, "text\n")), "\n")...)
+		case strings.HasPrefix(part, lookUp):
+			lookUps = append(lookUps, strings.TrimPrefix(part, lookUp))
 		}
 	}
-	if len(code) != 8 || len(requests) != 7 {
-		t.Fatalf("found %d code blocks and %d test requests in TEMPLATES.md", len(code), len(requests))
+	if len(code) != 8 || len(requests) != 7 || len(lookUps) != 1 {
+		t.Fatalf("found %d code blocks, %d test requests and %d look-ups in TEMPLATES.md", len(code), len(requests), len(lookUps))
 	}
 	c := mustParse(t, string(source)+"\n"+strings.Join(code, "\n"))
 	if c.funcs != 29 || len(c.examples) != 52 {
@@ -334,6 +338,15 @@ func TestTemplates(t *testing.T) {
 		}
 		if got != want {
 			t.Errorf("%s\n   got %s\n  want %s", request, got, want)
+		}
+	}
+	// The look-up of trigger words on the page is what the program prints.
+	for _, shown := range lookUps {
+		ask, want, _ := strings.Cut(shown, "\n")
+		var out bytes.Buffer
+		lookUpTriggers(&out, m, c, strings.Fields(ask))
+		if out.String() != want {
+			t.Errorf("triggers %s prints\n%s\nand TEMPLATES.md shows\n%s", ask, out.String(), want)
 		}
 	}
 	// What the page says is written, is written.

@@ -39,6 +39,7 @@ The model learns from `examples/functions.go`, which holds 26 example functions.
 - [Math functions and test lines](#math-functions-and-test-lines): 14 functions that work something out, built on 17 helpers. Each helper carries its own checks, such as `area(3, 4) = 12`, and training runs them.
 - [Results in new code](#results-in-new-code): `show "Area:" the area of 6 by 4` is written as `fmt.Println("Area:", area(6, 4))`. The numbers come from your request, and the helper works out the result.
 - [A test program for every program](#a-test-program-for-every-program): `bash run.sh build "find the area of a rectangle"` writes `main.go` and `main_test.go`, and runs the tests.
+- [The trigger words](#listing-the-trigger-words): `bash run.sh triggers` lists every word the model reacts to, and the function or line of new code that word leads to.
 
 To add examples of your own, start from the sample templates in [TEMPLATES.md](TEMPLATES.md).
 
@@ -105,6 +106,7 @@ bash run.sh build "count to ten"                   # the same, but stop after th
 bash run.sh write "count to ten" > count.go        # only write the program
 bash run.sh tests "count to ten"                   # only write its test program
 bash run.sh                                        # chat: describe a program, see it, test it, run it
+bash run.sh triggers                               # every trigger word and what it leads to
 ```
 
 `run.sh` saves the program as `generated/main.go` and its test program as `generated/main_test.go`. It runs the tests, and then the program. [A test program for every program](#a-test-program-for-every-program) explains the second file. `run.sh` also shows which function matched and how sure the match is:
@@ -438,6 +440,95 @@ Every spelling in a family shares the same points. See [Word families](#word-fam
 
 The second line says which vote uses the word: the one among the functions, the one among the [pieces](#pieces), or both. It explains where a request with text in quotes goes. A word that only the functions use keeps the request with the chooser, so no new code is written. "times" is listed under "multiply" because `families.txt` puts those words in one family. The pieces know it through that family too, from their labels with "3 times".
 
+### Listing the trigger words
+
+A trigger word is a word the model reacts to. This command lists every one of them under the function it leads to:
+
+```
+$ bash run.sh triggers
+Trigger words: every word the model reacts to, and what it leads to.
+
+Functions. A request with one of these words alone gets the function the
+word is listed under. The percentage says how sure the model is with that
+word alone. In a longer request every known word votes, so a word can be
+outvoted by the others.
+
+sayHello: prints a greeting
+  hello           99%  helloed helloes helloing hi
+  world           85%  worlded worlding worlds
+  message         81%  messaged messages messaging
+...
+checkPrime: asks for a whole number and says whether it is a prime number
+  prime          100%  primed primes priming
+  checker         24%  checkered checkering checkers
+...
+146 trigger words in 547 spellings, for 26 functions.
+
+No trigger: a an the of to and for in on it is me my i that this with at by
+            from as be are then
+These joining words never vote. A number does not vote either: it fills a
+blank. A punctuation mark or a symbol is a word of its own.
+...
+```
+
+How to read it:
+
+- **The heading** is the result: a function, and the first sentence of its comment in `functions.go`.
+- **The word** in front is the name of a [word family](#word-families). **The words behind the percentage** are the family's other spellings, and they lead to the same place. Many of them are made by spelling rules and are not real words, such as "helloed".
+- **The percentage** is how sure the model is when that word is the only word of the request that it knows. `bash run.sh write prime` picks `checkPrime` and prints the same number as its match.
+- **A high percentage** means the word belongs to that function alone. **A low one** means other functions share the word, and any other known word can outvote it. "checker" alone gets `checkPrime` at 24%, and "a checker for even numbers" gets `checkEvenOrOdd`.
+- The words after **No trigger** never vote. A number does not vote either. It goes into a [blank](#blanks-numbers-and-text-from-the-request).
+
+The list for the sample is 347 lines long. To keep it in a file: `bash run.sh triggers > triggers.txt`.
+
+The second half of the list is for [new code](#new-code-for-text-in-quotes). It has the words that choose a [piece](#pieces) for a text in quotes:
+
+```
+sayTextNumber: prints a text followed by a number from the request
+  (1 number)      97%
+  value           59%  valued values valuing
+  followed        46%
+
+sayAnswerTimes: prints a text and the last answer the user typed, a number of
+times
+  (no single word leads here. The surest pair: answer + multiply, 97%)
+```
+
+- `(1 number)` is not a word to type. It stands for one number next to the text. The vote among the pieces counts the numbers, and that count votes like a word. It never works alone: a request for new code needs at least one word of this second list.
+- A piece that **no single word leads to** shows the two words that are surest together. "times" is a spelling of "multiply", so `say "You said:" with the answer 3 times` gets this piece.
+- Around a text in quotes, use words of the second list only. A word that is only in the first list hands the whole request to the functions: `hello "Hi"` gets `sayHello`, with "Hi" in its blank.
+
+**Look words up.** Put words, or a whole request, after the command. Each word is shown with what it leads to on its own: among the functions, and in new code.
+
+```
+$ bash run.sh triggers 'say "Hi" 3 times'
+word           function                  new code
+say            sayHello 29%              sayText 97%
+"Hi"           (a text in quotes: it fills a blank and never votes)
+3              (a number: it fills a blank, and next to a text the numbers are counted)
+times          printTimesTable 100%      sayTextTimes 60%
+```
+
+A dash means the word is not known there. The look-up is the quick way to see why a request went wrong:
+
+```
+$ bash run.sh triggers what is 100 minus 1
+word           function                  new code
+what           showDateAndTime 71%       sayAnswer 38%
+is             (a joining word: it never votes)
+100            (a number: it fills a blank, and next to a text the numbers are counted)
+minus          -                         sayTextDifference 100%
+1              (a number: it fills a blank, and next to a text the numbers are counted)
+```
+
+"minus" has a dash under function, because no label of a function has that word. "what" is the only word that votes, so the request gets the clock.
+
+**In the chat**, type `triggers` for the list, or `triggers` and some words to look them up. On Windows that is the easy way to look up a request with quotes in it.
+
+**On the snippets page**, *List the trigger words* shows the same list for the examples in the page, before you train.
+
+**What the list does not tell you.** It shows each word alone, and a request is a vote of several words. `bash run.sh write` with the whole request shows what the words get together. So the list shows the cause of a wrong answer, and it does not show the cure. In a test, the label `one number minus another` was added to `subtractTwoNumbers`. "minus" then led to subtracting at 76%, and "what is 100 minus 1" still got the clock, 36% to 23%, because "what" kept pulling. A second label, `what is one number minus another`, fixed that request and broke another one: the score on `requests.txt` fell from 162 to 161 of 166. After a change to the labels, run `bash train.sh`, which trains and prints the score, and then read the list again.
+
 ### Several functions in one program
 
 Give one request per function. `main` calls them in that order.
@@ -448,7 +539,7 @@ bash run.sh "ask for a name and say hello" "add two numbers" "what time is it"
 
 ### When it does not know
 
-If none of the words in a request appear in the labels, it says so and writes nothing. If only some words are known, it still picks the closest function, so read the match line. A low percentage means it is guessing.
+If none of the words in a request appear in the labels, it says so and writes nothing. If only some words are known, it still picks the closest function, so read the match line. A low percentage means it is guessing. `bash run.sh triggers` lists the words it does know.
 
 ## The training file
 
@@ -885,9 +976,10 @@ Open `snippets.html` by double-clicking it. Nothing is installed or uploaded. Th
 - **Word families:** edit, import and export `families.txt`, and look up which family a word is in and whether the functions, the pieces or both use it.
 - **Try a request:** trains inside the page and shows the program you would get, with blanks filled in or new code written, including programs with several functions. Under the program is its test program. Both can be copied or downloaded.
 - **Check the labels:** lists labels that pick the wrong function.
+- **Trigger words:** trains inside the page and shows the list that `bash run.sh triggers` prints, for the examples as they are in the page. Type words or a request to look them up. The list can be copied or downloaded.
 - **How to label a function:** the labeling guide, with examples.
 
-The page picks the same function as the Go program, fills blanks the same way, and writes the same new code and the same test program. It cannot compile Go, so only training proves that a new function works, and only `go test` runs a test program. The page checks the shape of a test line. Whether the result is right is found by training.
+The page picks the same function as the Go program, fills blanks the same way, and writes the same new code, the same test program and the same list of trigger words. It cannot compile Go, so only training proves that a new function works, and only `go test` runs a test program. The page checks the shape of a test line. Whether the result is right is found by training.
 
 ## Labeling in short
 
@@ -902,6 +994,7 @@ The model counts words. Each word in a label votes for that label's function.
 - Put the word that sets the function apart, such as "sum" or "even", in most of its labels.
 - Keep labels short, and give the functions a similar number of labels.
 - Keep `requests.txt` and `new-code.txt` separate. When a test request fails, add a label that says it differently. Do not copy the test request.
+- After a change, read [the trigger words](#listing-the-trigger-words). A function's telling word should stand at the top of its own list.
 
 The full guide is at the bottom of `snippets.html`.
 
@@ -971,6 +1064,8 @@ Read the whole table with care. The `families.txt` lines and the changes to the 
 | print the time 3 times | Picks `printTimesTable` | "times" is in the multiply family. The vote does not see that "3 times" means: do it three times. |
 | say hello and count to ten | Picks `countUp` | One request gives one function. Give two requests instead. |
 | count from 10 to 1 | Picks `countUp` and fills in 10 and 1 | The program counts up, so it prints nothing. Its test program fails and says so. Ask for "count down from 10 to 1". |
+
+`bash run.sh triggers` with the request after it shows which word did it. [Listing the trigger words](#listing-the-trigger-words) has the second row as its example.
 
 **Word pairs were tested and left out.** A common way to give a vote a sense of word order is to count pairs of neighbouring words, so that "times table" counts as one thing. Two ways were tried when the sample had twelve functions: a bonus for every pair that a function's labels have, and pairs trained together with the single words. Both got 94 or 95 of the 96 test requests of that time, where single words got 96. The request they lost: "multiplying a number by one through ten" moved from the times table to the counting function. On 50 other requests the pairs changed 1 to 6 answers, with one clear gain: "ask for a sentence" moved to the function that counts words.
 
@@ -1073,7 +1168,7 @@ As in Ollama, llama.cpp knows the word families. It does not fill blanks, does n
 | `was still running after 10s` | A loop never ends, or the function waits for more than the `input:` lines give it. |
 | `share the label` | Two functions have the same label. Change one. |
 | `must be written as func name()` | Remove the parameters and the result, and ask the user for the values instead. |
-| `I don't know how to write ... yet` | No word in the request is in any label. Add a function, or a label that uses those words. |
+| `I don't know how to write ... yet` | No word in the request is in any label. Add a function, or a label that uses those words. `bash run.sh triggers` lists the words it knows. |
 | `has 2 blanks for numbers, but the request has 3 numbers` | Leave only the numbers that should go into the program, written in digits. |
 | `takes a number from 1 to 40` | The number in the request is outside the blank's range. Change the request, or the blank's `min` and `max`. |
 | `blank 10 is not in the function's code` | A `blank:` line must name a number or a text that the code uses. |
@@ -1087,7 +1182,7 @@ As in Ollama, llama.cpp knows the word families. It does not fill blanks, does n
 | `has no blank for a number, so it cannot use` | The request has a number next to a text, and the piece chosen for that text takes none. Leave the number out, or say what it is for, as in "3 times". |
 | `takes 2 numbers, but the words around ... have 3` | Leave only the numbers that belong to that text. Ask for a stored function, such as counting, in a request of its own. |
 | `the request has the number -5, which cannot go into a program here` | Write whole numbers from 0 up, in digits only: no minus sign, no point and no comma. |
-| `(not new code: the stored function ...)` in the score | A word outside the quotes is used by the functions only. `bash run.sh words` followed by the words of the request shows which one. Give a piece a label with that word. |
+| `(not new code: the stored function ...)` in the score | A word outside the quotes is used by the functions only. `bash run.sh triggers` followed by the request shows which one: it has a dash under new code. Give a piece a label with that word. |
 | `The pieces must work together in one main` | A piece cannot run twice in a row, usually because it makes a variable with `:=`. Set a variable that a helper declares. |
 | `the text in quotes was not used` | The chosen function has no blank for text. To print or ask a text, start the request with a word such as "say" or "ask". |
 | `one program can use ... with one set of values` | Two requests for the same function gave different numbers. Ask for it once. |
@@ -1101,17 +1196,18 @@ As in Ollama, llama.cpp knows the word families. It does not fill blanks, does n
 | `examples/families.txt` | Words that mean the same, one family per line |
 | `requests.txt` | Requests the model is not trained on, for scoring |
 | `new-code.txt` | Requests for new code, each with the pieces it should be written with, for scoring the writer |
-| `main.go` | The commands: train, write, tests, build, run, chat, score, words |
+| `main.go` | The commands: train, write, tests, build, run, chat, score, words, triggers |
 | `matcher.go` | Picks the function for a request |
 | `families.go` | Word forms and word families: which spellings count as one word |
 | `blanks.go` | Puts numbers and quoted text from a request into a function |
 | `writer.go` | Writes new code: one piece for every text in quotes, with its numbers |
 | `code.go` | Reads the examples and writes programs |
 | `tests.go` | Writes the test program that comes with every program |
+| `triggers.go` | Lists every trigger word under the function or piece it leads to |
 | `check.go` | Compiles and runs every program and every test line during training |
 | `gguf.go` | Stores the model as a GGUF file that Ollama and llama.cpp can load |
 | `ollama.go` | Compares Ollama's answers with this program's |
-| `main_test.go`, `features_test.go`, `tests_test.go` | Automated tests |
+| `main_test.go`, `features_test.go`, `tests_test.go`, `triggers_test.go` | Automated tests |
 | `code-model.gguf` | The model trained from the sample functions |
 | `Modelfile` | Loads `code-model.gguf` into Ollama |
 | `snippets.html` | Browser page for editing functions, labels, blanks, test lines and word families, with templates and the labeling guide |

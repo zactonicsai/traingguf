@@ -41,6 +41,7 @@ A big model is a **writer**. It predicts one token, adds it to the text, and pre
 | Tokens | A whole word in, a whole program out | Small pieces of words, in and out ([Sennrich et al., 2015][bpe]) |
 | A word it never saw | Counts as zero | Is cut into pieces it has seen |
 | How it goes wrong | It picks the wrong function | It can write code that looks right and is not |
+| Reading what it learned | Easy. `bash run.sh triggers` prints every word it reacts to and what that word leads to, on a few pages. | Hard. Finding out what the numbers inside a network do is a research field of its own, called interpretability ([Olah et al., 2020][circuits]). |
 
 ### How the training differs
 
@@ -191,6 +192,7 @@ That is also why it can be confidently wrong. It produces code that looks like w
 | Check the small parts on their own | `test:` lines on the helpers, such as `area(3, 4) = 12` |
 | Hand over a test with the code | `main_test.go`, written with every program and run by `run.sh` |
 | Test on unseen problems | `requests.txt`, never copied into the labels |
+| Look at what the model learned | `bash run.sh triggers`: every word it reacts to, and what that word leads to |
 | Keep private data out | No names, keys or customer text in `functions.go` |
 
 ## Where to go from here
@@ -225,6 +227,7 @@ Keep `requests.txt` and `new-code.txt` as the measure at every step. If a bigger
 - [Sennrich et al., 2015][bpe]. Neural Machine Translation of Rare Words with Subword Units. Cutting words into pieces.
 - [Mikolov et al., 2013][word2vec]. Efficient Estimation of Word Representations in Vector Space. Words as lists of numbers.
 - [all-MiniLM-L6-v2 model card][minilm]. A small sentence embedding model.
+- [Olah et al., 2020][circuits]. Zoom In: An Introduction to Circuits. Reading what the numbers inside a neural network do.
 
 [codex]: https://arxiv.org/abs/2107.03374
 [stack]: https://arxiv.org/abs/2211.15533
@@ -241,3 +244,4 @@ Keep `requests.txt` and `new-code.txt` as the measure at every step. If a bigger
 [bpe]: https://arxiv.org/abs/1508.07909
 [word2vec]: https://arxiv.org/abs/1301.3781
 [minilm]: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
+[circuits]: https://distill.pub/2020/circuits/zoom-in/

@@ -6,6 +6,7 @@
 # ./run.sh write "request" [...]       only print the program:  ./run.sh write "say hello" > hello.go
 # ./run.sh tests "request" [...]       only print its test program
 # ./run.sh words [word ...]            list the word families the model knows, or look words up
+# ./run.sh triggers [word ...]         list every trigger word and what it leads to, or look words up
 set -euo pipefail
 cd "$(dirname "$0")"
 export PATH="$PWD/../.tools/go/bin:$PATH:/usr/local/go/bin"
@@ -15,6 +16,6 @@ go build -o codegen .
 
 case "${1:-}" in
   "")    ./codegen chat ;;
-  write|tests|build|words) ./codegen "$@" ;;
+  write|tests|build|words|triggers) ./codegen "$@" ;;
   *)     ./codegen run "$@" ;;
 esac
